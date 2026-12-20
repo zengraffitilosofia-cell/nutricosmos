@@ -444,7 +444,7 @@ function calcularResultado(estado, datos) {
     document.getElementById('legend-tipo').textContent = D.textos_ui.titulo_p1;
 
     var grupo = document.getElementById('grupo-tipo');
-    if (grupo.children.length === 0) {
+    if (!grupo.querySelector('input')) {
       for (var i = 0; i < D.tipos.length; i++) {
         var t = D.tipos[i];
         var label = document.createElement('label');
@@ -549,7 +549,9 @@ function calcularResultado(estado, datos) {
         document.getElementById('texto-elegir-tipo').textContent = D.textos_ui.elige_tipo;
         document.getElementById('legend-elegir-tipo').textContent = D.textos_ui.elige_tipo;
         var grupo = document.getElementById('grupo-elegir-tipo');
+        var legend = grupo.querySelector('legend');
         grupo.textContent = '';
+        if (legend) grupo.appendChild(legend);
         for (var i = 0; i < estado.tiposPosibles.length; i++) {
           var clave = estado.tiposPosibles[i];
           var tipoObj = buscarTipo(clave);
