@@ -15,7 +15,16 @@
     "empezar_de_nuevo": "Empezar de nuevo",
     "estimacion": "Es una estimación. ¿Es tu piel?",
     "elige_tipo": "Elige el tipo que más se parezca a tu piel",
-    "puede_interesarte": "Puede interesarte"
+    "puede_interesarte": "Puede interesarte",
+    "continuar": "Continuar",
+    "ver_resultado": "Ver mi resultado",
+    "cambiar_tipo": "No, quiero cambiar",
+    "titulo_p1": "Tu tipo de piel",
+    "titulo_p2": "Tu piel",
+    "titulo_p3": "Antes de empezar",
+    "titulo_p4": "Tus hábitos",
+    "titulo_p5": "Tu resultado",
+    "riesgo_envejecimiento": "Riesgo de envejecimiento por hábitos"
   },
 
   "niveles_evidencia": {
@@ -380,7 +389,15 @@
         "dieta_base_resumida": true
       }
     },
-    "con_bloqueo": ["AV-TCA"]
+    "con_bloqueo": ["AV-TCA"],
+    "titulos_bloques": {
+      "prioridades": "Tus prioridades",
+      "otros_cambios": "Otros cambios",
+      "dieta_base": "Dieta base",
+      "tipo_piel": "Tu tipo de piel",
+      "que_limitar": "Qué limitar",
+      "fuentes": "Fuentes"
+    }
   },
 
   "avisos": {

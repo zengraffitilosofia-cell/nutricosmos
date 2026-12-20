@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutricosmética</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div id="error-carga" class="error" hidden>
+  <p>No se ha podido cargar la página. Comprueba tu conexión y recarga.</p>
+</div>
+
+<main id="app" hidden>
+
+  <section id="pantalla-p0" class="pantalla">
+    <div class="pantalla-contenido centro">
+      <img src="logo.svg" alt="" class="logo" width="96" height="96">
+      <div id="aviso-inicio" class="aviso" role="note"></div>
+      <button id="btn-empezar" type="button" class="btn-primario"></button>
+    </div>
+  </section>
+
+  <section id="pantalla-p1" class="pantalla" hidden aria-labelledby="titulo-p1">
+    <div class="pantalla-contenido">
+      <button id="btn-atras-p1" type="button" class="btn-atras"></button>
+      <h2 id="titulo-p1" tabindex="-1"></h2>
+      <fieldset id="grupo-tipo" class="grupo-opciones">
+        <legend id="legend-tipo" class="sr-only"></legend>
+      </fieldset>
+      <label class="campo-sensible" id="campo-sensible">
+        <input type="checkbox" id="cb-sensible">
+        <span id="label-sensible"></span>
+      </label>
+      <div class="acciones-pantalla">
+        <button id="btn-no-lo-se" type="button" class="btn-secundario"></button>
+        <button id="btn-continuar-p1" type="button" class="btn-primario" disabled></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-p1a" class="pantalla" hidden aria-labelledby="titulo-p1a">
+    <div class="pantalla-contenido">
+      <button id="btn-atras-p1a" type="button" class="btn-atras"></button>
+      <h2 id="titulo-p1a" tabindex="-1"></h2>
+      <p id="instrucciones-autotest" class="instrucciones"></p>
+      <div id="preguntas-autotest"></div>
+      <button id="btn-continuar-p1a" type="button" class="btn-primario" disabled></button>
+    </div>
+  </section>
+
+  <section id="pantalla-p2" class="pantalla" hidden aria-labelledby="titulo-p2">
+    <div class="pantalla-contenido">
+      <button id="btn-atras-p2" type="button" class="btn-atras"></button>
+      <h2 id="titulo-p2" tabindex="-1"></h2>
+      <div id="info-tipo-nombre" class="tipo-nombre"></div>
+      <p id="info-tipo-desc"></p>
+      <div id="info-sensible" hidden>
+        <div id="info-sensible-titulo" class="tipo-nombre"></div>
+        <p id="info-sensible-desc"></p>
+      </div>
+      <div id="info-sensible-sugerida" class="sugerencia" hidden>
+        <p id="texto-puede-interesarte" class="sugerencia-label"></p>
+        <p id="desc-sensible-sugerida"></p>
+      </div>
+      <div id="aviso-tras-desc" class="aviso" role="note"></div>
+      <div id="bloque-estimacion" hidden>
+        <p id="texto-estimacion" class="estimacion-texto"></p>
+        <div class="acciones-pantalla">
+          <button id="btn-continuar-p2" type="button" class="btn-primario"></button>
+          <button id="btn-cambiar-tipo" type="button" class="btn-secundario"></button>
+        </div>
+      </div>
+      <div id="bloque-elegir-tipo" hidden>
+        <p id="texto-elegir-tipo"></p>
+        <fieldset id="grupo-elegir-tipo" class="grupo-opciones">
+          <legend id="legend-elegir-tipo" class="sr-only"></legend>
+        </fieldset>
+        <button id="btn-confirmar-elegido" type="button" class="btn-primario" disabled></button>
+      </div>
+      <button id="btn-continuar-p2-directo" type="button" class="btn-primario" hidden></button>
+    </div>
+  </section>
+
+  <section id="pantalla-p3" class="pantalla" hidden aria-labelledby="titulo-p3">
+    <div class="pantalla-contenido">
+      <button id="btn-atras-p3" type="button" class="btn-atras"></button>
+      <h2 id="titulo-p3" tabindex="-1"></h2>
+      <div id="preguntas-seguridad"></div>
+      <button id="btn-continuar-p3" type="button" class="btn-primario" disabled></button>
+    </div>
+  </section>
+
+  <section id="pantalla-p4" class="pantalla" hidden aria-labelledby="titulo-p4">
+    <div class="pantalla-contenido">
+      <button id="btn-atras-p4" type="button" class="btn-atras"></button>
+      <h2 id="titulo-p4" tabindex="-1"></h2>
+      <div id="preguntas-habitos"></div>
+      <button id="btn-ver-resultado" type="button" class="btn-primario" disabled></button>
+    </div>
+  </section>
+
+  <section id="pantalla-p5" class="pantalla" hidden aria-labelledby="titulo-p5">
+    <div class="pantalla-contenido">
+      <h2 id="titulo-p5" tabindex="-1"></h2>
+      <div id="contenido-resultado"></div>
+      <button id="btn-reiniciar-p5" type="button" class="btn-secundario"></button>
+    </div>
+  </section>
+
+  <section id="pantalla-px" class="pantalla" hidden>
+    <div class="pantalla-contenido centro">
+      <div id="aviso-tca" class="aviso aviso-bloqueo" role="alert"></div>
+      <button id="btn-reiniciar-px" type="button" class="btn-secundario"></button>
+    </div>
+  </section>
+
+  <section id="pantalla-legal" class="pantalla" hidden aria-labelledby="titulo-legal">
+    <div class="pantalla-contenido">
+      <button id="btn-volver-legal" type="button" class="btn-atras"></button>
+      <h2 id="titulo-legal" tabindex="-1"></h2>
+      <div id="contenido-legal-aviso" class="aviso" role="note"></div>
+      <h3 id="titulo-fuentes-legal"></h3>
+      <ul id="lista-fuentes-legal" class="lista-fuentes"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer id="pie" hidden>
+  <button id="enlace-aviso-legal" type="button" class="enlace-pie"></button>
+</footer>
+
+<noscript>
+  <p class="noscript">Esta web necesita JavaScript para funcionar.</p>
+</noscript>
+
+<template id="tpl-aviso-resultado">
+  <div class="aviso aviso-resultado" role="status">
+    <span class="aviso-icono" aria-hidden="true">&#x26A0;</span>
+    <p class="aviso-texto"></p>
+  </div>
+</template>
+
+<template id="tpl-consejo">
+  <article class="consejo">
+    <h4 class="consejo-titulo"></h4>
+    <p class="consejo-texto"></p>
+    <div class="consejo-evidencias"></div>
+  </article>
+</template>
+
+<template id="tpl-barra-area">
+  <div class="barra-area">
+    <span class="barra-nombre"></span>
+    <div class="barra-contenedor" role="meter" aria-valuemin="0">
+      <div class="barra-relleno"></div>
+    </div>
+    <span class="barra-valores"></span>
+  </div>
+</template>
+
+<template id="tpl-fuente">
+  <li class="fuente-item">
+    <a class="fuente-enlace" target="_blank" rel="noopener noreferrer"></a>
+    <span class="fuente-no-europea" hidden></span>
+  </li>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
