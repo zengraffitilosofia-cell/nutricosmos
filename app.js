@@ -893,7 +893,7 @@ function calcularResultado(estado, datos) {
       if (f.europea === false) {
         var ne = cl.querySelector('.fuente-no-europea');
         ne.hidden = false;
-        ne.textContent = D.textos_ui.fuente_no_europea || '(fuente no europea)';
+        ne.textContent = D.textos_ui.fuente_no_europea;
       }
       ul.appendChild(cl);
     }
@@ -998,7 +998,7 @@ function calcularResultado(estado, datos) {
       if (f.europea === false) {
         var ne = cl.querySelector('.fuente-no-europea');
         ne.hidden = false;
-        ne.textContent = D.textos_ui.fuente_no_europea || '(fuente no europea)';
+        ne.textContent = D.textos_ui.fuente_no_europea;
       }
       lista.appendChild(cl);
     }
