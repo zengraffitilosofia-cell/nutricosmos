@@ -416,6 +416,7 @@ function calcularResultado(estado, datos) {
     });
 
     document.getElementById('btn-ver-resultado').addEventListener('click', function () {
+      pintarP5();
       irA('p5');
     });
   }
@@ -633,6 +634,292 @@ function calcularResultado(estado, datos) {
         }
       }
     }
+  }
+
+  function pintarP5() {
+    var resultado = calcularResultado(estado, D);
+    var nivelId = resultado.nivel.id;
+    var porNivel = D.resultado.por_nivel[nivelId] || {};
+    var ordenBloques = porNivel.orden_bloques || D.resultado.orden_bloques;
+    document.getElementById('titulo-p5').textContent = D.textos_ui.titulo_p5;
+    var ctn = document.getElementById('contenido-resultado');
+    ctn.textContent = '';
+    var fU = {};
+    for (var i = 0; i < ordenBloques.length; i++) {
+      var b = ordenBloques[i];
+      if (b === 'avisos') bloqueAvisos(ctn);
+      else if (b === 'nivel') bloqueNivel(ctn, resultado, porNivel, fU);
+      else if (b === 'prioridades') bloquePrioridades(ctn, resultado, fU);
+      else if (b === 'otros_cambios') bloqueOtrosCambios(ctn, resultado, fU);
+      else if (b === 'dieta_base') bloqueDietaBase(ctn, porNivel, fU);
+      else if (b === 'tipo_piel') bloqueTipoPiel(ctn, fU);
+      else if (b === 'que_limitar') bloqueQueLimitar(ctn, fU);
+      else if (b === 'fuentes') bloqueFuentes(ctn, fU);
+    }
+  }
+
+  function bloqueAvisos(ctn) {
+    for (var i = 0; i < estado.avisos.length; i++) {
+      var av = D.avisos[estado.avisos[i]];
+      if (!av) continue;
+      var tpl = document.getElementById('tpl-aviso-resultado');
+      var c = document.importNode(tpl.content, true);
+      c.querySelector('.aviso-texto').textContent = av.texto;
+      ctn.appendChild(c);
+    }
+  }
+
+  function bloqueNivel(ctn, res, porNivel, fU) {
+    var sec = crearSeccion();
+    var ent = document.createElement('p');
+    ent.className = 'resultado-entrada';
+    ent.textContent = porNivel.entrada;
+    sec.appendChild(ent);
+    var nv = document.createElement('p');
+    nv.className = 'resultado-nivel';
+    nv.textContent = res.nivel.nombre + ' (' + res.total + '/' + D.nivel.maximo_total + ')';
+    sec.appendChild(nv);
+    var avEl = document.createElement('div');
+    avEl.className = 'aviso';
+    avEl.setAttribute('role', 'note');
+    ponerAviso(avEl, D.avisos[D.nivel.aviso].texto);
+    sec.appendChild(avEl);
+    var ri = document.createElement('p');
+    ri.className = 'resultado-riesgo';
+    ri.textContent = D.textos_ui.riesgo_envejecimiento + ': ' + res.envejecimiento.nombre;
+    sec.appendChild(ri);
+    var ord = ['E', 'A', 'V'];
+    for (var i = 0; i < ord.length; i++) {
+      var area = res.areas[ord[i]];
+      if (!area) continue;
+      var tpl = document.getElementById('tpl-barra-area');
+      var cl = document.importNode(tpl.content, true);
+      cl.querySelector('.barra-nombre').textContent = area.nombre;
+      var meter = cl.querySelector('[role="meter"]');
+      meter.setAttribute('aria-valuemax', area.maximo);
+      meter.setAttribute('aria-valuenow', area.puntos);
+      meter.setAttribute('aria-label', area.nombre);
+      cl.querySelector('.barra-relleno').style.width =
+        (area.maximo > 0 ? area.puntos / area.maximo * 100 : 0) + '%';
+      cl.querySelector('.barra-valores').textContent = area.puntos + '/' + area.maximo;
+      sec.appendChild(cl);
+    }
+    ctn.appendChild(sec);
+  }
+
+  function bloquePrioridades(ctn, res, fU) {
+    if (res.prioridades.length === 0) return;
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.prioridades;
+    sec.appendChild(t);
+    for (var i = 0; i < res.prioridades.length; i++) {
+      var cId = buscarConsejoId(res.prioridades[i]);
+      if (cId) anadirConsejo(sec, cId, fU);
+    }
+    ctn.appendChild(sec);
+  }
+
+  function bloqueOtrosCambios(ctn, res, fU) {
+    var otros = [];
+    for (var i = 0; i < D.habitos.length; i++) {
+      var q = D.habitos[i];
+      if (res.puntosPreguntas[q.id] > 0 && res.prioridades.indexOf(q.id) === -1) {
+        otros.push(q.consejo);
+      }
+    }
+    if (otros.length === 0) return;
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.otros_cambios;
+    sec.appendChild(t);
+    for (var j = 0; j < otros.length; j++) anadirConsejo(sec, otros[j], fU);
+    ctn.appendChild(sec);
+  }
+
+  function bloqueDietaBase(ctn, porNivel, fU) {
+    var db = D.dieta_base;
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.dieta_base;
+    sec.appendChild(t);
+    var pat = document.createElement('p');
+    pat.textContent = db.patron.texto;
+    sec.appendChild(pat);
+    anadirBadges(sec, db.patron.niveles);
+    registrarFuentes(db.patron.fuentes, fU);
+    if (porNivel.dieta_base_resumida) {
+      var ul = document.createElement('ul');
+      for (var i = 0; i < db.nutrientes.length; i++) {
+        var li = document.createElement('li');
+        var strong = document.createElement('strong');
+        strong.textContent = db.nutrientes[i].nutriente;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(': ' + db.nutrientes[i].ejemplos));
+        ul.appendChild(li);
+      }
+      sec.appendChild(ul);
+    } else {
+      for (var j = 0; j < db.nutrientes.length; j++) {
+        var n = db.nutrientes[j];
+        var div = document.createElement('div');
+        div.className = 'nutriente-bloque';
+        var nombre = document.createElement('strong');
+        nombre.textContent = n.nutriente;
+        div.appendChild(nombre);
+        var ej = document.createElement('p');
+        ej.className = 'nutriente-ejemplos';
+        ej.textContent = n.ejemplos;
+        div.appendChild(ej);
+        var decl = document.createElement('p');
+        decl.className = 'nutriente-declaracion';
+        decl.textContent = n.declaracion;
+        div.appendChild(decl);
+        sec.appendChild(div);
+      }
+    }
+    anadirBadges(sec, [db.nivel_nutrientes]);
+    var nota = document.createElement('p');
+    nota.className = 'nota-nivel-a';
+    nota.textContent = db.nota;
+    sec.appendChild(nota);
+    fU[db.fuente_nutrientes] = true;
+    ctn.appendChild(sec);
+  }
+
+  function bloqueTipoPiel(ctn, fU) {
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.tipo_piel;
+    sec.appendChild(t);
+    var bt = D.bloques_tipo[estado.tipo];
+    if (bt) {
+      var p = document.createElement('p');
+      p.textContent = bt.texto;
+      sec.appendChild(p);
+      if (estado.granos && bt.texto_si_granos) {
+        var cg = D.consejos[bt.texto_si_granos];
+        if (cg) {
+          var pg = document.createElement('p');
+          pg.textContent = cg.texto;
+          sec.appendChild(pg);
+        }
+      }
+      anadirBadges(sec, bt.niveles);
+      if (bt.nota_niveles) {
+        var nn = document.createElement('span');
+        nn.className = 'nota-niveles';
+        nn.textContent = bt.nota_niveles;
+        sec.appendChild(nn);
+      }
+      registrarFuentes(bt.fuentes, fU);
+    }
+    if (estado.sensible) {
+      var bs = D.bloques_tipo.sensible;
+      var ps = document.createElement('p');
+      ps.textContent = bs.texto;
+      sec.appendChild(ps);
+      anadirBadges(sec, bs.niveles);
+      if (bs.nota_niveles) {
+        var ns = document.createElement('span');
+        ns.className = 'nota-niveles';
+        ns.textContent = bs.nota_niveles;
+        sec.appendChild(ns);
+      }
+      registrarFuentes(bs.fuentes, fU);
+    }
+    ctn.appendChild(sec);
+  }
+
+  function bloqueQueLimitar(ctn, fU) {
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.que_limitar;
+    sec.appendChild(t);
+    var ul = document.createElement('ul');
+    for (var i = 0; i < D.que_limitar.length; i++) {
+      var item = D.que_limitar[i];
+      var li = document.createElement('li');
+      var strong = document.createElement('strong');
+      strong.textContent = item.que;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(': ' + item.por_que + ' '));
+      anadirBadges(li, item.niveles);
+      ul.appendChild(li);
+    }
+    sec.appendChild(ul);
+    var nota = document.createElement('p');
+    nota.className = 'nota-suplementos';
+    nota.textContent = D.nota_suplementos;
+    sec.appendChild(nota);
+    ctn.appendChild(sec);
+  }
+
+  function bloqueFuentes(ctn, fU) {
+    var sec = crearSeccion();
+    var t = document.createElement('h3');
+    t.textContent = D.resultado.titulos_bloques.fuentes;
+    sec.appendChild(t);
+    var ul = document.createElement('ul');
+    ul.className = 'lista-fuentes';
+    for (var id in fU) {
+      var f = D.fuentes[id];
+      if (!f) continue;
+      var tpl = document.getElementById('tpl-fuente');
+      var cl = document.importNode(tpl.content, true);
+      var enlace = cl.querySelector('.fuente-enlace');
+      enlace.textContent = f.texto;
+      enlace.href = f.url;
+      if (f.europea === false) {
+        var ne = cl.querySelector('.fuente-no-europea');
+        ne.hidden = false;
+        ne.textContent = D.textos_ui.fuente_no_europea || '(fuente no europea)';
+      }
+      ul.appendChild(cl);
+    }
+    sec.appendChild(ul);
+    ctn.appendChild(sec);
+  }
+
+  function crearSeccion() {
+    var s = document.createElement('section');
+    s.className = 'bloque-resultado';
+    return s;
+  }
+
+  function buscarConsejoId(qId) {
+    for (var i = 0; i < D.habitos.length; i++) {
+      if (D.habitos[i].id === qId) return D.habitos[i].consejo;
+    }
+    return null;
+  }
+
+  function anadirConsejo(parent, cId, fU) {
+    var c = D.consejos[cId];
+    if (!c) return;
+    var tpl = document.getElementById('tpl-consejo');
+    var cl = document.importNode(tpl.content, true);
+    cl.querySelector('.consejo-titulo').textContent = c.titulo;
+    cl.querySelector('.consejo-texto').textContent = c.texto;
+    anadirBadges(cl.querySelector('.consejo-evidencias'), c.niveles);
+    registrarFuentes(c.fuentes, fU);
+    parent.appendChild(cl);
+  }
+
+  function anadirBadges(parent, niveles) {
+    if (!niveles) return;
+    for (var i = 0; i < niveles.length; i++) {
+      var n = niveles[i];
+      var span = document.createElement('span');
+      span.className = 'badge-evidencia badge-' + n.toLowerCase();
+      span.textContent = n + ' \u2014 ' + D.niveles_evidencia[n];
+      parent.appendChild(span);
+    }
+  }
+
+  function registrarFuentes(arr, fU) {
+    if (!arr) return;
+    for (var i = 0; i < arr.length; i++) fU[arr[i]] = true;
   }
 
   function pintarP4() {
