@@ -89,6 +89,7 @@ function calcularResultado(estado, datos) {
       sensibleSugerida: false,
       granos: false,
       origen: null,
+      avisos: [],
       autotest: {},
       seguridad: {},
       habitos: {},
@@ -246,10 +247,12 @@ function calcularResultado(estado, datos) {
 
     // P2: confirmación tipo
     document.getElementById('btn-continuar-p2').addEventListener('click', function () {
+      pintarP3();
       irA('p3');
     });
 
     document.getElementById('btn-continuar-p2-directo').addEventListener('click', function () {
+      pintarP3();
       irA('p3');
     });
 
@@ -278,7 +281,43 @@ function calcularResultado(estado, datos) {
 
     document.getElementById('btn-confirmar-elegido').addEventListener('click', function () {
       if (!estado.tipo) return;
+      pintarP3();
       irA('p3');
+    });
+
+    // P3: seguridad
+    document.getElementById('preguntas-seguridad').addEventListener('change', function (e) {
+      var input = e.target;
+      if (input.type !== 'radio' && input.type !== 'checkbox') return;
+      var qId = input.name;
+      if (input.type === 'radio') {
+        estado.seguridad[qId] = input.value;
+      } else {
+        if (input.dataset.excluyente === 'true' && input.checked) {
+          var hermanos = document.querySelectorAll(
+            'input[name="' + qId + '"]:not([data-excluyente])');
+          for (var i = 0; i < hermanos.length; i++) hermanos[i].checked = false;
+        } else if (input.dataset.excluyente !== 'true' && input.checked) {
+          var excl = document.querySelector(
+            'input[name="' + qId + '"][data-excluyente]');
+          if (excl) excl.checked = false;
+        }
+        var checked = document.querySelectorAll('input[name="' + qId + '"]:checked');
+        var arr = [];
+        for (var j = 0; j < checked.length; j++) arr.push(checked[j].value);
+        estado.seguridad[qId] = arr;
+      }
+      comprobarP3Completo();
+    });
+
+    document.getElementById('btn-continuar-p3').addEventListener('click', function () {
+      recogerAvisosSeguridad();
+      if (estado.seguridad['Q-S3'] === 'si') {
+        pintarPX();
+        irA('px');
+        return;
+      }
+      irA('p4');
     });
   }
 
@@ -430,6 +469,75 @@ function calcularResultado(estado, datos) {
         document.getElementById('btn-confirmar-elegido').disabled = true;
       }
     }
+  }
+
+  function pintarP3() {
+    document.getElementById('titulo-p3').textContent = D.textos_ui.titulo_p3;
+    var contenedor = document.getElementById('preguntas-seguridad');
+    if (contenedor.children.length > 0) { comprobarP3Completo(); return; }
+    for (var i = 0; i < D.seguridad.length; i++) {
+      var q = D.seguridad[i];
+      var fieldset = document.createElement('fieldset');
+      var legend = document.createElement('legend');
+      legend.textContent = q.texto;
+      fieldset.appendChild(legend);
+      for (var j = 0; j < q.respuestas.length; j++) {
+        var r = q.respuestas[j];
+        var label = document.createElement('label');
+        label.className = q.multiple ? 'opcion-check' : 'opcion-radio';
+        var input = document.createElement('input');
+        input.type = q.multiple ? 'checkbox' : 'radio';
+        input.name = q.id;
+        input.value = r.id;
+        if (r.excluyente) input.dataset.excluyente = 'true';
+        if (q.multiple) {
+          if (estado.seguridad[q.id] &&
+              estado.seguridad[q.id].indexOf(r.id) !== -1) input.checked = true;
+        } else {
+          if (estado.seguridad[q.id] === r.id) input.checked = true;
+        }
+        var span = document.createElement('span');
+        span.textContent = r.texto;
+        label.appendChild(input);
+        label.appendChild(span);
+        fieldset.appendChild(label);
+      }
+      contenedor.appendChild(fieldset);
+    }
+    document.getElementById('btn-continuar-p3').textContent = D.textos_ui.continuar;
+    comprobarP3Completo();
+  }
+
+  function comprobarP3Completo() {
+    var completo = true;
+    for (var i = 0; i < D.seguridad.length; i++) {
+      var q = D.seguridad[i];
+      var resp = estado.seguridad[q.id];
+      if (!resp) { completo = false; break; }
+      if (q.multiple && resp.length === 0) { completo = false; break; }
+    }
+    document.getElementById('btn-continuar-p3').disabled = !completo;
+  }
+
+  function recogerAvisosSeguridad() {
+    estado.avisos = [];
+    for (var i = 0; i < D.seguridad.length; i++) {
+      var q = D.seguridad[i];
+      var resp = estado.seguridad[q.id];
+      if (!resp) continue;
+      var ids = q.multiple ? resp : [resp];
+      for (var j = 0; j < ids.length; j++) {
+        for (var k = 0; k < q.respuestas.length; k++) {
+          if (q.respuestas[k].id === ids[j] && q.respuestas[k].aviso) {
+            estado.avisos.push(q.respuestas[k].aviso);
+          }
+        }
+      }
+    }
+  }
+
+  function pintarPX() {
+    ponerAviso(document.getElementById('aviso-tca'), D.avisos['AV-TCA'].texto, 'bloqueo');
   }
 
   // --- Utilidades ---
