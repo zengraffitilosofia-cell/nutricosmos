@@ -1,0 +1,611 @@
+{
+  "meta": {
+    "version": "0.2",
+    "fecha": "2026-12-20",
+    "documentos": { "00": "0.4", "01": "0.2", "02": "0.4", "03": "0.4", "04": "0.4", "05": "0.3" },
+    "nota": "Los textos son borradores de los documentos 02, 03 y 04. Los campos 'pendiente' no se muestran en la web y deben estar vacíos antes de publicar."
+  },
+
+  "textos_ui": {
+    "empezar": "Empezar",
+    "sensible_casilla": "Además es sensible",
+    "no_lo_se": "No lo sé",
+    "atras": "Atrás",
+    "aviso_legal": "Aviso legal y fuentes",
+    "empezar_de_nuevo": "Empezar de nuevo",
+    "estimacion": "Es una estimación. ¿Es tu piel?",
+    "elige_tipo": "Elige el tipo que más se parezca a tu piel",
+    "puede_interesarte": "Puede interesarte"
+  },
+
+  "niveles_evidencia": {
+    "A": "Declaración autorizada por la UE",
+    "B": "Estudios o revisiones",
+    "C": "Fuente divulgativa o evidencia débil",
+    "S": "Recomendación oficial de salud pública"
+  },
+
+  "tipos": [
+    {
+      "id": "T-SECA",
+      "clave": "seca",
+      "nombre": "Seca",
+      "descripcion": "Tu piel produce poco sebo. Puede notarse tirante, áspera, con descamación o con picor, sobre todo después de lavarla o con frío",
+      "fuentes": ["UAB"]
+    },
+    {
+      "id": "T-GRASA",
+      "clave": "grasa",
+      "nombre": "Grasa",
+      "descripcion": "Tu piel produce más sebo: brilla a las pocas horas de lavarla y tiene más tendencia a granos y poros visibles",
+      "fuentes": ["UAB"]
+    },
+    {
+      "id": "T-MIXTA",
+      "clave": "mixta",
+      "nombre": "Mixta",
+      "descripcion": "Brillo en la frente, la nariz y la barbilla (la «zona T») y mejillas normales o secas. Puede cambiar según la época del año",
+      "fuentes": ["UAB", "BAUMANN"]
+    }
+  ],
+  "sensible": {
+    "id": "T-SENSIBLE",
+    "nombre": "Sensible",
+    "descripcion": "Reacciona con facilidad: rojeces, escozor o picor ante productos, cambios de temperatura u otros estímulos",
+    "fuentes": ["CLEVELAND"],
+    "pendiente": "Contrastar la descripción con la fuente o con la AEDV"
+  },
+  "aviso_tras_descripcion": "Si tienes rojeces que no se van, granos dolorosos o lesiones que cambian, consulta a un profesional",
+
+  "autotest": {
+    "instrucciones": "Hazlo con la cara lavada y sin productos, una hora después de lavarla",
+    "preguntas": [
+      {
+        "id": "Q-AT1",
+        "texto": "Una hora después de lavarte la cara, sin ponerte nada, ¿cómo la notas?",
+        "respuestas": [
+          { "id": "a", "texto": "Tirante o áspera", "suma": { "seca": 1 } },
+          { "id": "b", "texto": "Bien, sin tirantez ni brillo", "suma": {} },
+          { "id": "c", "texto": "Brillo en frente, nariz y barbilla", "suma": { "mixta": 1 } },
+          { "id": "d", "texto": "Brillo en toda la cara", "suma": { "grasa": 1 } }
+        ]
+      },
+      {
+        "id": "Q-AT2",
+        "texto": "A mediodía, ¿te brilla la cara?",
+        "respuestas": [
+          { "id": "a", "texto": "Nunca", "suma": { "seca": 1 } },
+          { "id": "b", "texto": "Un poco, sin molestar", "suma": {} },
+          { "id": "c", "texto": "Solo en la zona T", "suma": { "mixta": 1 } },
+          { "id": "d", "texto": "En toda la cara", "suma": { "grasa": 1 } }
+        ]
+      },
+      {
+        "id": "Q-AT3",
+        "texto": "¿Se te descama o se te pela la piel?",
+        "respuestas": [
+          { "id": "a", "texto": "A menudo", "suma": { "seca": 1 } },
+          { "id": "b", "texto": "Solo en las mejillas", "suma": { "mixta": 1 } },
+          { "id": "c", "texto": "Casi nunca", "suma": { "grasa": 0.5 } }
+        ]
+      },
+      {
+        "id": "Q-AT4",
+        "texto": "¿Cómo ves tus poros?",
+        "respuestas": [
+          { "id": "a", "texto": "Casi no se ven", "suma": { "seca": 0.5 } },
+          { "id": "b", "texto": "Visibles en nariz y frente", "suma": { "mixta": 1 } },
+          { "id": "c", "texto": "Visibles en toda la cara", "suma": { "grasa": 1 } }
+        ]
+      },
+      {
+        "id": "Q-AT5",
+        "texto": "¿Te salen rojeces, escozor o picor con productos, frío o calor, comida picante o alcohol?",
+        "respuestas": [
+          { "id": "a", "texto": "A menudo", "marca": "sensible" },
+          { "id": "b", "texto": "A veces", "marca": "sensible_sugerida" },
+          { "id": "c", "texto": "Nunca" }
+        ]
+      },
+      {
+        "id": "Q-AT6",
+        "texto": "¿Te salen granos con frecuencia?",
+        "respuestas": [
+          { "id": "a", "texto": "Sí", "marca": "granos" },
+          { "id": "b", "texto": "No" }
+        ]
+      }
+    ],
+    "calculo": {
+      "preguntas_que_suman": ["Q-AT1", "Q-AT2", "Q-AT3", "Q-AT4"],
+      "minimo_puntos_total": 2,
+      "por_debajo_del_minimo": "elegir_entre_tres",
+      "empate_seca_grasa": "mixta",
+      "otro_empate": "elegir_entre_empatados",
+      "empate_a_tres": "elegir_entre_tres",
+      "granos_si_tipo_elegido_directamente": false
+    }
+  },
+
+  "foto": {
+    "instrucciones": "Cara lavada una hora antes y sin maquillaje, luz natural de frente, sin flash, pelo apartado de la frente",
+    "mensaje_foto_no_valida": "La foto no sirve, prueba con más luz o haz el autotest",
+    "zonas": ["frente", "nariz", "barbilla", "mejilla_izquierda", "mejilla_derecha"],
+    "zona_t": ["frente", "nariz", "barbilla"],
+    "preguntas_sequedad": ["Q-AT1", "Q-AT3"],
+    "si_no_es_fiable": "autotest",
+    "umbrales": {
+      "oscuridad": null,
+      "sobreexposicion": null,
+      "cara_en_ovalo": null,
+      "brillo_alto": null,
+      "enrojecimiento_alto": null
+    },
+    "limites": [
+      "La luz, la cámara, el filtro del móvil y la hora del día cambian el resultado.",
+      "Detectar enrojecimiento es menos fiable en pieles oscuras."
+    ],
+    "pendiente": "Calibrar los umbrales con fotos reales en distintas luces y tonos de piel"
+  },
+
+  "seguridad": [
+    {
+      "id": "Q-S1",
+      "texto": "¿Qué edad tienes?",
+      "multiple": false,
+      "respuestas": [
+        { "id": "menor", "texto": "Menos de 18", "aviso": "AV-MENOR" },
+        { "id": "adulto", "texto": "18 o más" }
+      ]
+    },
+    {
+      "id": "Q-S2",
+      "texto": "¿Estás embarazada o en lactancia?",
+      "multiple": false,
+      "respuestas": [
+        { "id": "si", "texto": "Sí", "aviso": "AV-EMB" },
+        { "id": "no", "texto": "No" },
+        { "id": "na", "texto": "No aplica" }
+      ]
+    },
+    {
+      "id": "Q-S3",
+      "texto": "¿Tienes o has tenido un trastorno de la conducta alimentaria?",
+      "multiple": false,
+      "respuestas": [
+        { "id": "si", "texto": "Sí", "bloqueo": "AV-TCA" },
+        { "id": "no", "texto": "No" }
+      ]
+    },
+    {
+      "id": "Q-S4",
+      "texto": "¿Te han diagnosticado algún problema de piel?",
+      "multiple": false,
+      "respuestas": [
+        { "id": "ninguno", "texto": "Ninguno" },
+        { "id": "dermatitis", "texto": "Dermatitis atópica", "aviso": "AV-DIAG" },
+        { "id": "psoriasis", "texto": "Psoriasis", "aviso": "AV-DIAG" },
+        { "id": "rosacea", "texto": "Rosácea", "aviso": "AV-DIAG" },
+        { "id": "acne", "texto": "Acné moderado o grave", "aviso": "AV-DIAG" },
+        { "id": "otro", "texto": "Otro", "aviso": "AV-DIAG" }
+      ]
+    },
+    {
+      "id": "Q-S5",
+      "texto": "¿Tomas alguna medicación de forma habitual?",
+      "multiple": false,
+      "respuestas": [
+        { "id": "si", "texto": "Sí", "aviso": "AV-MED" },
+        { "id": "no", "texto": "No" }
+      ]
+    },
+    {
+      "id": "Q-S6",
+      "texto": "¿Tienes alguna de estas señales?",
+      "multiple": true,
+      "respuestas": [
+        { "id": "lunar", "texto": "Un lunar o una lesión que cambia, sangra o no cura", "aviso": "AV-ALARMA" },
+        { "id": "picor", "texto": "Picor intenso que no te deja dormir", "aviso": "AV-ALARMA" },
+        { "id": "brote", "texto": "Rojeces o granos que aparecieron de golpe o empeoran rápido", "aviso": "AV-ALARMA" },
+        { "id": "ninguna", "texto": "Ninguna", "excluyente": true }
+      ],
+      "pendiente": "Señales de criterio general, sin guía de la AEDV: contrastar"
+    },
+    {
+      "id": "Q-S7",
+      "texto": "¿Algo de esto en tu alimentación?",
+      "multiple": true,
+      "respuestas": [
+        { "id": "alergia", "texto": "Alergia o intolerancia", "aviso": "AV-ALERG" },
+        { "id": "celiaquia", "texto": "Celiaquía", "aviso": "AV-ALERG" },
+        { "id": "vegetariana", "texto": "Dieta vegetariana", "aviso": "AV-VEG" },
+        { "id": "vegana", "texto": "Dieta vegana", "aviso": "AV-VEG" },
+        { "id": "nada", "texto": "Nada", "excluyente": true }
+      ]
+    }
+  ],
+
+  "habitos": [
+    {
+      "id": "Q-H1",
+      "area": "E",
+      "texto": "¿Fumas o vapeas?",
+      "consejo": "C-H1",
+      "respuestas": [
+        { "texto": "No, nunca o lo dejé", "puntos": 0 },
+        { "texto": "De vez en cuando", "puntos": 2 },
+        { "texto": "A diario", "puntos": 3 }
+      ]
+    },
+    {
+      "id": "Q-H2",
+      "area": "E",
+      "texto": "En días de sol, ¿te proteges la cara (sombra, gorra o fotoprotector)?",
+      "consejo": "C-H2",
+      "respuestas": [
+        { "texto": "Siempre", "puntos": 0 },
+        { "texto": "A veces", "puntos": 2 },
+        { "texto": "Casi nunca", "puntos": 3 }
+      ]
+    },
+    {
+      "id": "Q-H3",
+      "area": "E",
+      "texto": "¿Cuántas horas duermes normalmente?",
+      "consejo": "C-H3",
+      "respuestas": [
+        { "texto": "7 o más", "puntos": 0 },
+        { "texto": "Entre 6 y 7", "puntos": 1 },
+        { "texto": "Menos de 6", "puntos": 2 }
+      ]
+    },
+    {
+      "id": "Q-H4",
+      "area": "V",
+      "texto": "¿Con qué frecuencia bebes alcohol?",
+      "consejo": "C-H4",
+      "respuestas": [
+        { "texto": "No bebo", "puntos": 0 },
+        { "texto": "Menos de un día a la semana", "puntos": 1 },
+        { "texto": "De uno a tres días", "puntos": 2 },
+        { "texto": "Cuatro días o más, o cinco consumiciones o más en una misma ocasión alguna vez al mes", "puntos": 3 }
+      ]
+    },
+    {
+      "id": "Q-H5",
+      "area": "V",
+      "texto": "¿Cuántos minutos a la semana haces ejercicio moderado o intenso?",
+      "consejo": "C-H5",
+      "respuestas": [
+        { "texto": "150 o más", "puntos": 0 },
+        { "texto": "Entre 60 y 149", "puntos": 1 },
+        { "texto": "Menos de 60", "puntos": 2 }
+      ]
+    },
+    {
+      "id": "Q-H6",
+      "area": "A",
+      "texto": "¿Cuántas raciones de fruta y verdura comes al día?",
+      "consejo": "C-H6",
+      "respuestas": [
+        { "texto": "5 o más", "puntos": 0 },
+        { "texto": "3 o 4", "puntos": 1 },
+        { "texto": "2 o menos", "puntos": 2 }
+      ]
+    },
+    {
+      "id": "Q-H7",
+      "area": "A",
+      "texto": "¿Cuántas veces a la semana tomas dulces, bollería, refrescos azucarados o ultraprocesados?",
+      "consejo": "C-H7",
+      "respuestas": [
+        { "texto": "2 o menos", "puntos": 0 },
+        { "texto": "De 3 a 6", "puntos": 1 },
+        { "texto": "7 o más", "puntos": 2 }
+      ]
+    },
+    {
+      "id": "Q-H8",
+      "area": "A",
+      "texto": "¿Cuántas veces a la semana comes fritos, comida rápida o comidas muy grasas?",
+      "consejo": "C-H8",
+      "respuestas": [
+        { "texto": "1 o menos", "puntos": 0 },
+        { "texto": "2 o más", "puntos": 1 }
+      ]
+    },
+    {
+      "id": "Q-H9",
+      "area": "V",
+      "texto": "¿Cuántos vasos de agua bebes al día?",
+      "consejo": "C-H9",
+      "respuestas": [
+        { "texto": "6 o más", "puntos": 0 },
+        { "texto": "Menos de 6", "puntos": 1 }
+      ]
+    }
+  ],
+
+  "nivel": {
+    "aviso": "AV-NIVEL",
+    "areas": {
+      "E": { "nombre": "Envejecimiento", "maximo": 8 },
+      "A": { "nombre": "Alimentación", "maximo": 5 },
+      "V": { "nombre": "Estilo de vida", "maximo": 6 }
+    },
+    "maximo_total": 19,
+    "cortes": [
+      { "id": "N-1", "nombre": "Buen cuidado", "desde": 0, "hasta": 4 },
+      { "id": "N-2", "nombre": "Mejorable", "desde": 5, "hasta": 9 },
+      { "id": "N-3", "nombre": "Necesita atención", "desde": 10, "hasta": 19 }
+    ],
+    "regla_minimo_n2": {
+      "id": "N-R1",
+      "condiciones": [
+        { "pregunta": "Q-H1", "puntos": 3 },
+        { "pregunta": "Q-H2", "puntos": 3 }
+      ],
+      "efecto": "Si se cumple alguna, el nivel no puede ser N-1: sube a N-2"
+    },
+    "envejecimiento": {
+      "id": "N-ENV",
+      "area": "E",
+      "cortes": [
+        { "nombre": "Bajo", "desde": 0, "hasta": 1 },
+        { "nombre": "Medio", "desde": 2, "hasta": 4 },
+        { "nombre": "Alto", "desde": 5, "hasta": 8 }
+      ]
+    },
+    "prioridades": {
+      "id": "N-PRIO",
+      "cuantas": 3,
+      "orden_areas_en_empate": ["E", "A", "V"],
+      "excluir_cero_puntos": true,
+      "desempate_misma_area": "orden_de_id"
+    }
+  },
+
+  "resultado": {
+    "orden_bloques": ["avisos", "nivel", "prioridades", "otros_cambios", "dieta_base", "tipo_piel", "que_limitar", "fuentes"],
+    "por_nivel": {
+      "N-1": {
+        "entrada": "Tus hábitos ya cuidan tu piel. Aquí tienes cómo mantenerlos",
+        "orden_bloques": ["avisos", "nivel", "dieta_base", "tipo_piel", "prioridades", "otros_cambios", "que_limitar", "fuentes"]
+      },
+      "N-2": {
+        "entrada": "Tienes margen de mejora. Empieza por estos cambios"
+      },
+      "N-3": {
+        "entrada": "Hay hábitos que pesan mucho en tu piel. Empieza por aquí, poco a poco",
+        "dieta_base_resumida": true
+      }
+    },
+    "con_bloqueo": ["AV-TCA"]
+  },
+
+  "avisos": {
+    "AV-INICIO": {
+      "donde": "portada",
+      "texto": "Esta web da información orientativa sobre alimentación y hábitos para el aspecto de la piel. Son recomendaciones generales y pueden no ser exactas para tu caso. No es consejo médico ni sustituye a un profesional sanitario"
+    },
+    "AV-NIVEL": {
+      "donde": "junto_al_nivel",
+      "texto": "Este nivel resume tus hábitos según un criterio propio de esta web. No mide tu piel ni es un diagnóstico"
+    },
+    "AV-TCA": {
+      "donde": "bloqueo",
+      "texto": "Por lo que nos has contado, no vamos a mostrarte una dieta. Lo mejor es que hables con tu médico o con un profesional especializado",
+      "pendiente": "Recursos de ayuda en España"
+    },
+    "AV-EMB": {
+      "donde": "resultado",
+      "texto": "En el embarazo y la lactancia, consulta cualquier cambio de dieta con tu matrona o tu médico",
+      "pendiente": "Aviso sobre vitamina A y vísceras, contrastar con AESAN y con el límite máximo de EFSA"
+    },
+    "AV-MENOR": {
+      "donde": "resultado",
+      "texto": "Si tienes menos de 18 años, revisa estos consejos con tu familia o con tu pediatra. El alcohol y el tabaco no son para menores"
+    },
+    "AV-DIAG": {
+      "donde": "resultado",
+      "texto": "Tienes un diagnóstico de piel: estos consejos no sustituyen a tu tratamiento. Coméntalos con tu dermatólogo"
+    },
+    "AV-MED": {
+      "donde": "resultado",
+      "texto": "Algunos medicamentos afectan a la piel o a lo que conviene comer. Si tienes dudas, pregunta a tu médico o farmacéutico"
+    },
+    "AV-ALARMA": {
+      "donde": "resultado",
+      "texto": "Has marcado algo que conviene que vea un profesional. Pide cita con tu médico o dermatólogo"
+    },
+    "AV-ALERG": {
+      "donde": "resultado",
+      "texto": "Los alimentos son ejemplos: salta los que no sean aptos para ti"
+    },
+    "AV-VEG": {
+      "donde": "resultado",
+      "texto": "Algunos nutrientes de esta lista son más difíciles de cubrir sin alimentos de origen animal. Si tienes dudas, consulta con un dietista-nutricionista"
+    }
+  },
+
+  "consejos": {
+    "C-H1": {
+      "titulo": "Tabaco y vapeo",
+      "texto": "Dejar de fumar es el cambio que más pesa en este test. El tabaco se asocia con arrugas y con envejecimiento prematuro de la piel, y no hay una cantidad segura. Sobre el vapeo y la piel no hemos encontrado una fuente sólida",
+      "niveles": ["B"],
+      "fuentes": ["TABACO-REV", "ASH"]
+    },
+    "C-H2": {
+      "titulo": "Sol",
+      "texto": "El sol es una de las causas del envejecimiento de la piel: evita las horas centrales del día. La comida no sustituye a protegerte del sol. La UE rechazó que el licopeno, la vitamina E, la luteína y el selenio mejoren la tolerancia de la piel al sol",
+      "niveles": ["B"],
+      "fuentes": ["SCHEER", "REG-1066-2013"]
+    },
+    "C-H3": {
+      "titulo": "Sueño",
+      "texto": "Algunos estudios pequeños asocian dormir poco o mal con más signos de envejecimiento y una barrera de la piel más débil",
+      "niveles": ["B"],
+      "fuentes": ["SUENO-2015", "SUENO-2022"]
+    },
+    "C-H4": {
+      "titulo": "Alcohol",
+      "texto": "Cuanto menos, mejor: no existe un consumo de alcohol sin riesgo. Sanidad fija el límite de bajo riesgo en 20 g al día en hombres y 10 g en mujeres. El alcohol se asocia con la rosácea y el acné",
+      "niveles": ["S", "B"],
+      "fuentes": ["SANIDAD-ALCOHOL", "ALCOHOL-REV-2023"]
+    },
+    "C-H5": {
+      "titulo": "Ejercicio",
+      "texto": "Sanidad recomienda entre 150 y 300 minutos de actividad moderada a la semana. Dos revisiones apuntan a que el ejercicio mejora el riego de la piel. Lávate la cara después de sudar y ojo con el cloro de la piscina",
+      "niveles": ["S", "B"],
+      "fuentes": ["SANIDAD-AF", "JMIR-2024", "CCID-2025"]
+    },
+    "C-H6": {
+      "titulo": "Fruta y verdura",
+      "texto": "Intenta tomar cada día al menos 3 raciones de verdura y hortalizas y 2 o 3 de fruta. El zumo no cuenta como fruta. Cítricos, kiwi, pimiento, fresas o brócoli aportan vitamina C. «La vitamina C contribuye a la formación normal de colágeno para el funcionamiento normal de la piel»",
+      "niveles": ["S", "A"],
+      "fuentes": ["AESAN-2022", "REG-432-2012"]
+    },
+    "C-H7": {
+      "titulo": "Azúcar y ultraprocesados",
+      "texto": "Cambia dulces, bollería y refrescos por fruta, legumbres o cereales integrales. Una dieta con carga glucémica alta se asocia con el acné y su gravedad, aunque el efecto es modesto",
+      "niveles": ["B"],
+      "fuentes": ["ACNE-REV-2022", "MARTINEZ-2016"]
+    },
+    "C-H8": {
+      "titulo": "Fritos y comidas grasas",
+      "texto": "La relación entre las comidas muy grasas y el acné tiene menos evidencia que la del azúcar",
+      "niveles": ["C"],
+      "fuentes": ["MARTINEZ-2016"]
+    },
+    "C-H9": {
+      "titulo": "Agua",
+      "texto": "Beber más agua puede aumentar un poco el contenido de agua de la capa más superficial de la piel. La evidencia es débil",
+      "niveles": ["B"],
+      "fuentes": ["AGUA-REV-2018"]
+    }
+  },
+
+  "dieta_base": {
+    "id": "B-BASE",
+    "patron": {
+      "texto": "Dieta de tipo mediterráneo. En el acné, seguirla más se asoció a acné menos grave, no a menos casos nuevos. En piel sin acné no se ha localizado estudio",
+      "niveles": ["B"],
+      "fuentes": ["MEDIT-2025"]
+    },
+    "nutrientes": [
+      {
+        "nutriente": "Zinc",
+        "ejemplos": "Carne, marisco, legumbres, frutos secos, semillas, cereales integrales",
+        "declaracion": "El zinc contribuye al mantenimiento de la piel en condiciones normales."
+      },
+      {
+        "nutriente": "Vitamina A",
+        "ejemplos": "Huevos, lácteos. Como provitamina A: zanahoria, calabaza, boniato, espinacas",
+        "declaracion": "La vitamina A contribuye al mantenimiento de la piel en condiciones normales."
+      },
+      {
+        "nutriente": "Biotina",
+        "ejemplos": "Huevo cocinado, frutos secos, legumbres",
+        "declaracion": "La biotina contribuye al mantenimiento de la piel en condiciones normales."
+      },
+      {
+        "nutriente": "Niacina y riboflavina",
+        "ejemplos": "Carne, pescado, huevos, lácteos, legumbres, cereales integrales",
+        "declaracion": "La niacina contribuye al mantenimiento de la piel en condiciones normales. La riboflavina contribuye al mantenimiento de la piel en condiciones normales."
+      },
+      {
+        "nutriente": "Yodo",
+        "ejemplos": "Pescado, marisco, lácteos",
+        "declaracion": "El yodo contribuye al mantenimiento de la piel en condiciones normales."
+      },
+      {
+        "nutriente": "Vitamina C",
+        "ejemplos": "Cítricos, kiwi, pimiento, fresas, brócoli",
+        "declaracion": "La vitamina C contribuye a la formación normal de colágeno para el funcionamiento normal de la piel."
+      },
+      {
+        "nutriente": "Cobre",
+        "ejemplos": "Frutos secos, legumbres, marisco, cereales integrales",
+        "declaracion": "El cobre contribuye a la pigmentación normal de la piel."
+      }
+    ],
+    "nivel_nutrientes": "A",
+    "fuente_nutrientes": "REG-432-2012",
+    "nota": "Nivel A significa que el nutriente contribuye al mantenimiento de la piel normal, no que mejore un problema",
+    "pendiente": "Contrastar los ejemplos con CIQUAL o AESAN; el reglamento solo permite la frase con alimentos que sean, como mínimo, «fuente de» ese nutriente"
+  },
+
+  "bloques_tipo": {
+    "seca": {
+      "id": "B-SECA",
+      "texto": "Asegúrate de comer a menudo los grupos de la dieta base. Beber agua puede ayudar un poco a la capa superficial de la piel",
+      "no_se_promete": "Que la dieta o el agua quiten la sequedad",
+      "niveles": ["A", "B"],
+      "fuentes": ["REG-432-2012", "AGUA-REV-2018"]
+    },
+    "grasa": {
+      "id": "B-GRASA",
+      "texto": "No hay evidencia sólida de que la dieta reduzca la grasa de la piel: un solo ensayo midió menos grasa y no se ha repetido. Si además te salen granos, reduce la carga glucémica",
+      "texto_si_granos": "C-H7",
+      "no_se_promete": "Que la dieta reduzca el sebo o sustituya el tratamiento del acné. Los lácteos tienen resultados mixtos: no se presentan como causa",
+      "niveles": ["B"],
+      "fuentes": ["ACNE-REV-2022", "ACNE-ENSAYOS"]
+    },
+    "mixta": {
+      "id": "B-MIXTA",
+      "texto": "No hay estudios de dieta por zonas de la cara. Te sirven la dieta base y, si te salen granos, el consejo de carga glucémica",
+      "texto_si_granos": "C-H7",
+      "no_se_promete": "Consejos distintos para cada zona",
+      "niveles": [],
+      "criterio_propio": true,
+      "fuentes": []
+    },
+    "sensible": {
+      "id": "B-SENSIBLE",
+      "texto": "En la rosácea se han descrito como desencadenantes de rojeces el alcohol, el tabaco, la comida picante, el té, el café y las bebidas calientes. Si notas que alguno te provoca rojeces, prueba a limitarlo",
+      "no_se_promete": "Que evitarlos haga desaparecer las rojeces. Extenderlo de la rosácea a toda piel sensible es una extrapolación",
+      "niveles": ["B", "C"],
+      "nota_niveles": "B en rosácea, C en piel sensible",
+      "fuentes": ["MARTINEZ-2016"]
+    }
+  },
+
+  "que_limitar": [
+    { "que": "Tabaco", "por_que": "Arrugas y envejecimiento prematuro; sin cantidad segura", "niveles": ["B"] },
+    { "que": "Alcohol", "por_que": "Sin consumo seguro; asociado a rosácea y acné", "niveles": ["S", "B"] },
+    { "que": "Dulces, bollería, refrescos y ultraprocesados", "por_que": "Carga glucémica alta, asociada al acné", "niveles": ["B"] },
+    { "que": "Fritos y comida rápida", "por_que": "Relación con el acné menos sólida", "niveles": ["C"] }
+  ],
+  "nota_suplementos": "La web no recomienda suplementos, aunque alguna fuente los cite. La UE rechazó la declaración que relacionaba el ácido hialurónico con el agua de la piel (Reglamento (UE) 1066/2013)",
+
+  "fuentes": {
+    "CLEVELAND": { "texto": "Cleveland Clinic, tipos de piel", "url": "https://health.clevelandclinic.org/understanding-skin-types", "europea": false },
+    "BAUMANN": { "texto": "J Cosmet Sci, sistema de Baumann", "url": "https://library.scconline.org/v075n05/86", "europea": false },
+    "UAB": { "texto": "Universidad de Alabama en Birmingham (UAB), cuidado según el tipo de piel", "url": "https://www.uab.edu/news/news-you-can-use/how-to-approach-skin-care-according-to-your-skin-type", "europea": false },
+    "TABACO-REV": { "texto": "Revisión sobre tabaco y piel", "url": "https://link.springer.com/doi/10.1007/s10227-005-0020-8" },
+    "ASH": { "texto": "ASH, cómo afecta el tabaco al aspecto (Reino Unido)", "url": "https://ash.org.uk/resources/view/how-smoking-affects-the-way-you-look" },
+    "SCHEER": { "texto": "Comité científico de la Comisión Europea (SCHEER), dictamen sobre camas solares", "url": "https://health.ec.europa.eu/scientific-committees/easy-read-summaries-scientific-opinions/7-conclusions_es", "europea": true },
+    "REG-1066-2013": { "texto": "Reglamento (UE) 1066/2013", "url": "https://www.legislation.gov.uk/eur/2013/1066/data.pdf", "europea": true },
+    "SUENO-2015": { "texto": "Estudio de 2015 sobre sueño y piel (encargado por una marca cosmética)", "url": "https://pubmed.ncbi.nlm.nih.gov/25266053/" },
+    "SUENO-2022": { "texto": "Estudio de 2022 sobre sueño y piel", "url": "https://pubmed.ncbi.nlm.nih.gov/34971928/" },
+    "SANIDAD-ALCOHOL": { "texto": "Ministerio de Sanidad, límites de consumo de alcohol", "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=5128", "europea": true },
+    "ALCOHOL-REV-2023": { "texto": "Revisión de 2023 sobre alcohol y piel", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759914/" },
+    "SANIDAD-AF": { "texto": "Ministerio de Sanidad, recomendaciones de actividad física (2022)", "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/recomendaciones.htm", "europea": true },
+    "JMIR-2024": { "texto": "JMIR Dermatology, 2024", "url": "https://pubmed.ncbi.nlm.nih.gov/38483460/" },
+    "CCID-2025": { "texto": "Clinical, Cosmetic and Investigational Dermatology, 2025", "url": "https://www.dovepress.com/the-effects-of-physical-activity-on-skin-health-a-narrative-review-peer-reviewed-fulltext-article-CCID" },
+    "AESAN-2022": { "texto": "AESAN, recomendaciones dietéticas (2022)", "url": "https://aesan.gob.es/actualidad/actualidad-noticias/recomendaciones_dieteticas", "europea": true },
+    "REG-432-2012": { "texto": "Reglamento (UE) 432/2012, versión consolidada en español (20.08.2025)", "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02012R0432-20250820", "europea": true },
+    "ACNE-REV-2022": { "texto": "Revisión de 2022 sobre dieta y acné", "url": "https://pubmed.ncbi.nlm.nih.gov/35373155/" },
+    "ACNE-ENSAYOS": { "texto": "Tabla de ensayos sobre dieta y acné", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8971946/table/tbl4" },
+    "MARTINEZ-2016": { "texto": "Martínez Suárez V, Méndez Sánchez A, Pérez Basterrechea B. La nutrición como condicionante de la salud de la piel. Más Dermatol. 2016;26:19-24", "url": "https://doi.org/10.5538/1887-5181.2016.26.19", "europea": true },
+    "AGUA-REV-2018": { "texto": "Revisión de 2018 sobre agua y piel", "url": "https://pubmed.ncbi.nlm.nih.gov/29392767/" },
+    "MEDIT-2025": { "texto": "Metaanálisis de 2025 sobre dieta mediterránea y acné", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12587681" }
+  },
+
+  "casos_prueba": [
+    { "id": "T1", "puntos": [0, 0, 0, 0, 0, 0, 0, 0, 0], "total": 0, "nivel": "N-1", "envejecimiento": "Bajo", "prioridades": [] },
+    { "id": "T2", "puntos": [3, 2, 1, 2, 1, 1, 1, 1, 0], "total": 12, "nivel": "N-3", "envejecimiento": "Alto", "prioridades": ["Q-H1", "Q-H2", "Q-H4"] },
+    { "id": "T3", "puntos": [0, 0, 2, 0, 2, 2, 2, 1, 1], "total": 10, "nivel": "N-3", "envejecimiento": "Medio", "prioridades": ["Q-H3", "Q-H6", "Q-H7"] },
+    { "id": "T4", "puntos": [3, 0, 0, 0, 0, 0, 0, 0, 0], "total": 3, "nivel": "N-2", "envejecimiento": "Medio", "prioridades": ["Q-H1"] }
+  ]
+}
