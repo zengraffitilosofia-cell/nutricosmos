@@ -317,7 +317,20 @@ function calcularResultado(estado, datos) {
         irA('px');
         return;
       }
+      pintarP4();
       irA('p4');
+    });
+
+    // P4: hábitos
+    document.getElementById('preguntas-habitos').addEventListener('change', function (e) {
+      if (e.target.type === 'radio') {
+        estado.habitos[e.target.name] = Number(e.target.value);
+        comprobarP4Completo();
+      }
+    });
+
+    document.getElementById('btn-ver-resultado').addEventListener('click', function () {
+      irA('p5');
     });
   }
 
@@ -534,6 +547,45 @@ function calcularResultado(estado, datos) {
         }
       }
     }
+  }
+
+  function pintarP4() {
+    document.getElementById('titulo-p4').textContent = D.textos_ui.titulo_p4;
+    var contenedor = document.getElementById('preguntas-habitos');
+    if (contenedor.children.length > 0) { comprobarP4Completo(); return; }
+    for (var i = 0; i < D.habitos.length; i++) {
+      var q = D.habitos[i];
+      var fieldset = document.createElement('fieldset');
+      var legend = document.createElement('legend');
+      legend.textContent = q.texto;
+      fieldset.appendChild(legend);
+      for (var j = 0; j < q.respuestas.length; j++) {
+        var r = q.respuestas[j];
+        var label = document.createElement('label');
+        label.className = 'opcion-radio';
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = q.id;
+        input.value = String(j);
+        if (estado.habitos[q.id] === j) input.checked = true;
+        var span = document.createElement('span');
+        span.textContent = r.texto;
+        label.appendChild(input);
+        label.appendChild(span);
+        fieldset.appendChild(label);
+      }
+      contenedor.appendChild(fieldset);
+    }
+    document.getElementById('btn-ver-resultado').textContent = D.textos_ui.ver_resultado;
+    comprobarP4Completo();
+  }
+
+  function comprobarP4Completo() {
+    var completo = true;
+    for (var i = 0; i < D.habitos.length; i++) {
+      if (estado.habitos[D.habitos[i].id] == null) { completo = false; break; }
+    }
+    document.getElementById('btn-ver-resultado').disabled = !completo;
   }
 
   function pintarPX() {
