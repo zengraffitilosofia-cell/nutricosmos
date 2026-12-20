@@ -206,6 +206,7 @@ function calcularResultado(estado, datos) {
     document.getElementById('pie').hidden = false;
     pintarTextosFijos();
     pintarP0();
+    pintarLegal();
     configurarEventos();
     irA('p0');
   }
@@ -959,6 +960,29 @@ function calcularResultado(estado, datos) {
       if (estado.habitos[D.habitos[i].id] == null) { completo = false; break; }
     }
     document.getElementById('btn-ver-resultado').disabled = !completo;
+  }
+
+  function pintarLegal() {
+    document.getElementById('titulo-legal').textContent = D.textos_ui.aviso_legal;
+    ponerAviso(document.getElementById('contenido-legal-aviso'), D.avisos['AV-INICIO'].texto);
+    document.getElementById('titulo-fuentes-legal').textContent =
+      D.resultado.titulos_bloques.fuentes;
+    var lista = document.getElementById('lista-fuentes-legal');
+    if (lista.children.length > 0) return;
+    for (var id in D.fuentes) {
+      var f = D.fuentes[id];
+      var tpl = document.getElementById('tpl-fuente');
+      var cl = document.importNode(tpl.content, true);
+      var enlace = cl.querySelector('.fuente-enlace');
+      enlace.textContent = f.texto;
+      enlace.href = f.url;
+      if (f.europea === false) {
+        var ne = cl.querySelector('.fuente-no-europea');
+        ne.hidden = false;
+        ne.textContent = D.textos_ui.fuente_no_europea || '(fuente no europea)';
+      }
+      lista.appendChild(cl);
+    }
   }
 
   function pintarPX() {
