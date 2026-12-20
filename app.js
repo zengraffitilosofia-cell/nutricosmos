@@ -632,6 +632,7 @@ function calcularResultado(estado, datos) {
   }
 
   function recogerAvisosSeguridad() {
+    var vistos = {};
     estado.avisos = [];
     for (var i = 0; i < D.seguridad.length; i++) {
       var q = D.seguridad[i];
@@ -641,7 +642,11 @@ function calcularResultado(estado, datos) {
       for (var j = 0; j < ids.length; j++) {
         for (var k = 0; k < q.respuestas.length; k++) {
           if (q.respuestas[k].id === ids[j] && q.respuestas[k].aviso) {
-            estado.avisos.push(q.respuestas[k].aviso);
+            var av = q.respuestas[k].aviso;
+            if (!vistos[av]) {
+              vistos[av] = true;
+              estado.avisos.push(av);
+            }
           }
         }
       }
