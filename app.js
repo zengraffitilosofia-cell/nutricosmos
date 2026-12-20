@@ -238,14 +238,25 @@ function calcularResultado(estado, datos) {
     }
   }
 
+  function limpiarContenedor(el) {
+    if (!el) return;
+    if (el.tagName === 'FIELDSET') {
+      var legend = el.querySelector('legend');
+      el.textContent = '';
+      if (legend) el.appendChild(legend);
+    } else {
+      el.textContent = '';
+    }
+  }
+
   function empezarDeNuevo() {
     var contenedores = [
-      'grupo-tipo', 'preguntas-autotest', 'preguntas-seguridad',
+      'grupo-tipo', 'grupo-elegir-tipo',
+      'preguntas-autotest', 'preguntas-seguridad',
       'preguntas-habitos', 'contenido-resultado'
     ];
     for (var i = 0; i < contenedores.length; i++) {
-      var el = document.getElementById(contenedores[i]);
-      if (el) el.textContent = '';
+      limpiarContenedor(document.getElementById(contenedores[i]));
     }
     estado = crearEstado();
     irA('p0');
@@ -549,9 +560,7 @@ function calcularResultado(estado, datos) {
         document.getElementById('texto-elegir-tipo').textContent = D.textos_ui.elige_tipo;
         document.getElementById('legend-elegir-tipo').textContent = D.textos_ui.elige_tipo;
         var grupo = document.getElementById('grupo-elegir-tipo');
-        var legend = grupo.querySelector('legend');
-        grupo.textContent = '';
-        if (legend) grupo.appendChild(legend);
+        limpiarContenedor(grupo);
         for (var i = 0; i < estado.tiposPosibles.length; i++) {
           var clave = estado.tiposPosibles[i];
           var tipoObj = buscarTipo(clave);
