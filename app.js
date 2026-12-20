@@ -814,12 +814,15 @@ function calcularResultado(estado, datos) {
       var p = document.createElement('p');
       p.textContent = bt.texto;
       sec.appendChild(p);
-      if (estado.granos && bt.texto_si_granos) {
-        var cg = D.consejos[bt.texto_si_granos];
-        if (cg) {
-          var pg = document.createElement('p');
-          pg.textContent = cg.texto;
-          sec.appendChild(pg);
+      if (estado.granos && bt.texto_granos) {
+        var pg = document.createElement('p');
+        pg.textContent = bt.texto_granos;
+        sec.appendChild(pg);
+        if (bt.consejo_granos) {
+          var cg = D.consejos[bt.consejo_granos];
+          if (cg) {
+            anadirConsejo(sec, cg, fU);
+          }
         }
       }
       anadirBadges(sec, bt.niveles);

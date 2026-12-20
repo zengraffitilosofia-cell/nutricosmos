@@ -562,16 +562,18 @@
     },
     "grasa": {
       "id": "B-GRASA",
-      "texto": "No hay evidencia sólida de que la dieta reduzca la grasa de la piel: un solo ensayo midió menos grasa y no se ha repetido. Si además te salen granos, reduce la carga glucémica",
-      "texto_si_granos": "C-H7",
+      "texto": "No hay evidencia sólida de que la dieta reduzca la grasa de la piel: un solo ensayo midió menos grasa y no se ha repetido",
+      "texto_granos": "Si además te salen granos, reduce la carga glucémica",
+      "consejo_granos": "C-H7",
       "no_se_promete": "Que la dieta reduzca el sebo o sustituya el tratamiento del acné. Los lácteos tienen resultados mixtos: no se presentan como causa",
       "niveles": ["B"],
       "fuentes": ["ACNE-REV-2022", "ACNE-ENSAYOS"]
     },
     "mixta": {
       "id": "B-MIXTA",
-      "texto": "No hay estudios de dieta por zonas de la cara. Te sirven la dieta base y, si te salen granos, el consejo de carga glucémica",
-      "texto_si_granos": "C-H7",
+      "texto": "No hay estudios de dieta por zonas de la cara. Te sirven la dieta base",
+      "texto_granos": "Si te salen granos, te sirve el consejo de carga glucémica",
+      "consejo_granos": "C-H7",
       "no_se_promete": "Consejos distintos para cada zona",
       "niveles": [],
       "criterio_propio": true,
