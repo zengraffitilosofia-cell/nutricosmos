@@ -67,8 +67,94 @@ function calcularTipo(respuestas, datosAutotest) {
 }
 
 function calcularResultado(estado, datos) {
-  // Bloque 7
-  return null;
+  var habitos = datos.habitos;
+  var niv = datos.nivel;
+  var puntosPreguntas = {};
+  var total = 0;
+  var areasPuntos = {};
+
+  for (var i = 0; i < habitos.length; i++) {
+    var q = habitos[i];
+    var idx = estado.habitos[q.id];
+    var pts = (idx != null) ? q.respuestas[idx].puntos : 0;
+    puntosPreguntas[q.id] = pts;
+    total += pts;
+    if (!areasPuntos[q.area]) areasPuntos[q.area] = 0;
+    areasPuntos[q.area] += pts;
+  }
+
+  var nivelId = null;
+  var nivelNombre = null;
+  for (var j = 0; j < niv.cortes.length; j++) {
+    var c = niv.cortes[j];
+    if (total >= c.desde && total <= c.hasta) {
+      nivelId = c.id;
+      nivelNombre = c.nombre;
+      break;
+    }
+  }
+
+  var regla = niv.regla_minimo_n2;
+  for (var k = 0; k < regla.condiciones.length; k++) {
+    var cond = regla.condiciones[k];
+    if (puntosPreguntas[cond.pregunta] >= cond.puntos && nivelId === 'N-1') {
+      nivelId = 'N-2';
+      for (var r = 0; r < niv.cortes.length; r++) {
+        if (niv.cortes[r].id === 'N-2') { nivelNombre = niv.cortes[r].nombre; break; }
+      }
+      break;
+    }
+  }
+
+  var envArea = niv.envejecimiento.area;
+  var envTotal = areasPuntos[envArea] || 0;
+  var envNombre = null;
+  for (var l = 0; l < niv.envejecimiento.cortes.length; l++) {
+    var ec = niv.envejecimiento.cortes[l];
+    if (envTotal >= ec.desde && envTotal <= ec.hasta) {
+      envNombre = ec.nombre;
+      break;
+    }
+  }
+
+  var areas = {};
+  for (var areaKey in niv.areas) {
+    areas[areaKey] = {
+      nombre: niv.areas[areaKey].nombre,
+      puntos: areasPuntos[areaKey] || 0,
+      maximo: niv.areas[areaKey].maximo
+    };
+  }
+
+  var prioConf = niv.prioridades;
+  var candidatos = [];
+  for (var m = 0; m < habitos.length; m++) {
+    var qm = habitos[m];
+    var ptm = puntosPreguntas[qm.id];
+    if (prioConf.excluir_cero_puntos && ptm === 0) continue;
+    candidatos.push({ id: qm.id, area: qm.area, puntos: ptm, indice: m });
+  }
+  var ordenAreas = prioConf.orden_areas_en_empate;
+  candidatos.sort(function (a, b) {
+    if (b.puntos !== a.puntos) return b.puntos - a.puntos;
+    var aA = ordenAreas.indexOf(a.area);
+    var aB = ordenAreas.indexOf(b.area);
+    if (aA !== aB) return aA - aB;
+    return a.indice - b.indice;
+  });
+  var prioridades = [];
+  for (var n = 0; n < Math.min(prioConf.cuantas, candidatos.length); n++) {
+    prioridades.push(candidatos[n].id);
+  }
+
+  return {
+    total: total,
+    nivel: { id: nivelId, nombre: nivelNombre },
+    envejecimiento: { total: envTotal, nombre: envNombre },
+    areas: areas,
+    prioridades: prioridades,
+    puntosPreguntas: puntosPreguntas
+  };
 }
 
 // --- FIN FUNCIONES PURAS ---
