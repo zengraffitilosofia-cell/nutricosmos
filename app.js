@@ -1,8 +1,69 @@
 // --- FUNCIONES PURAS ---
 
 function calcularTipo(respuestas, datosAutotest) {
-  // Bloque 4
-  return null;
+  var calc = datosAutotest.calculo;
+  var preguntas = datosAutotest.preguntas;
+  var puntos = { seca: 0, grasa: 0, mixta: 0 };
+  var sensible = false;
+  var sensibleSugerida = false;
+  var granos = false;
+
+  for (var i = 0; i < preguntas.length; i++) {
+    var p = preguntas[i];
+    var respId = respuestas[p.id];
+    if (!respId) continue;
+    var resp = null;
+    for (var j = 0; j < p.respuestas.length; j++) {
+      if (p.respuestas[j].id === respId) { resp = p.respuestas[j]; break; }
+    }
+    if (!resp) continue;
+    if (calc.preguntas_que_suman.indexOf(p.id) !== -1 && resp.suma) {
+      for (var clave in resp.suma) {
+        puntos[clave] = (puntos[clave] || 0) + resp.suma[clave];
+      }
+    }
+    if (resp.marca === 'sensible') sensible = true;
+    if (resp.marca === 'sensible_sugerida') sensibleSugerida = true;
+    if (resp.marca === 'granos') granos = true;
+  }
+
+  var total = puntos.seca + puntos.grasa + puntos.mixta;
+  var max = Math.max(puntos.seca, puntos.grasa, puntos.mixta);
+  var ganadores = [];
+  if (puntos.seca === max) ganadores.push('seca');
+  if (puntos.grasa === max) ganadores.push('grasa');
+  if (puntos.mixta === max) ganadores.push('mixta');
+
+  var tipo = null;
+  var tiposPosibles = null;
+  var necesitaEleccion = false;
+
+  if (total < calc.minimo_puntos_total) {
+    necesitaEleccion = true;
+    tiposPosibles = ['seca', 'grasa', 'mixta'];
+  } else if (ganadores.length === 1) {
+    tipo = ganadores[0];
+  } else if (ganadores.length === 2) {
+    if (ganadores.indexOf('seca') !== -1 && ganadores.indexOf('grasa') !== -1) {
+      tipo = 'mixta';
+    } else {
+      necesitaEleccion = true;
+      tiposPosibles = ganadores;
+    }
+  } else {
+    necesitaEleccion = true;
+    tiposPosibles = ['seca', 'grasa', 'mixta'];
+  }
+
+  return {
+    tipo: tipo,
+    tiposPosibles: tiposPosibles,
+    necesitaEleccion: necesitaEleccion,
+    sensible: sensible,
+    sensibleSugerida: sensibleSugerida,
+    granos: granos,
+    puntos: puntos
+  };
 }
 
 function calcularResultado(estado, datos) {
@@ -23,6 +84,7 @@ function calcularResultado(estado, datos) {
   function crearEstado() {
     return {
       tipo: null,
+      tiposPosibles: null,
       sensible: false,
       sensibleSugerida: false,
       granos: false,
@@ -133,6 +195,7 @@ function calcularResultado(estado, datos) {
     document.getElementById('enlace-aviso-legal').addEventListener('click', irALegal);
     document.getElementById('btn-volver-legal').addEventListener('click', volverDeLegal);
 
+    // P1: tipo
     document.getElementById('grupo-tipo').addEventListener('change', function () {
       document.getElementById('btn-continuar-p1').disabled =
         !document.querySelector('#grupo-tipo input:checked');
@@ -140,6 +203,7 @@ function calcularResultado(estado, datos) {
 
     document.getElementById('btn-no-lo-se').addEventListener('click', function () {
       estado.origen = 'autotest';
+      pintarAutotest();
       irA('p1a');
     });
 
@@ -148,8 +212,73 @@ function calcularResultado(estado, datos) {
       if (!sel) return;
       estado.tipo = sel.value;
       estado.sensible = document.getElementById('cb-sensible').checked;
+      estado.sensibleSugerida = false;
+      estado.granos = false;
       estado.origen = 'directo';
+      pintarP2();
       irA('p2');
+    });
+
+    // P1a: autotest
+    document.getElementById('preguntas-autotest').addEventListener('change', function (e) {
+      if (e.target.type === 'radio') {
+        estado.autotest[e.target.name] = e.target.value;
+        document.getElementById('btn-continuar-p1a').disabled =
+          Object.keys(estado.autotest).length < D.autotest.preguntas.length;
+      }
+    });
+
+    document.getElementById('btn-continuar-p1a').addEventListener('click', function () {
+      var res = calcularTipo(estado.autotest, D.autotest);
+      estado.sensible = res.sensible;
+      estado.sensibleSugerida = res.sensibleSugerida;
+      estado.granos = res.granos;
+      if (res.necesitaEleccion) {
+        estado.tipo = null;
+        estado.tiposPosibles = res.tiposPosibles;
+      } else {
+        estado.tipo = res.tipo;
+        estado.tiposPosibles = null;
+      }
+      pintarP2();
+      irA('p2');
+    });
+
+    // P2: confirmación tipo
+    document.getElementById('btn-continuar-p2').addEventListener('click', function () {
+      irA('p3');
+    });
+
+    document.getElementById('btn-continuar-p2-directo').addEventListener('click', function () {
+      irA('p3');
+    });
+
+    document.getElementById('btn-cambiar-tipo').addEventListener('click', function () {
+      estado.origen = 'directo';
+      while (estado.historial.length > 0 &&
+             estado.historial[estado.historial.length - 1] !== 'p1') {
+        estado.historial.pop();
+      }
+      if (estado.historial.length === 0 ||
+          estado.historial[estado.historial.length - 1] !== 'p1') {
+        estado.historial.push('p1');
+      }
+      pintarP1();
+      mostrarPantalla('p1');
+    });
+
+    document.getElementById('grupo-elegir-tipo').addEventListener('change', function () {
+      var sel = document.querySelector('#grupo-elegir-tipo input:checked');
+      document.getElementById('btn-confirmar-elegido').disabled = !sel;
+      if (sel) {
+        estado.tipo = sel.value;
+        mostrarInfoTipo(sel.value);
+      }
+    });
+
+    document.getElementById('btn-confirmar-elegido').addEventListener('click', function () {
+      if (!estado.tipo) return;
+      irA('p3');
     });
   }
 
@@ -197,14 +326,127 @@ function calcularResultado(estado, datos) {
       if (prev) prev.checked = true;
     }
     document.getElementById('cb-sensible').checked = estado.sensible;
-
     document.getElementById('label-sensible').textContent = D.textos_ui.sensible_casilla;
     document.getElementById('btn-no-lo-se').textContent = D.textos_ui.no_lo_se;
     document.getElementById('btn-continuar-p1').textContent = D.textos_ui.continuar;
     document.getElementById('btn-continuar-p1').disabled = !estado.tipo;
   }
 
+  function pintarAutotest() {
+    document.getElementById('titulo-p1a').textContent = D.textos_ui.titulo_p1;
+    document.getElementById('instrucciones-autotest').textContent = D.autotest.instrucciones;
+
+    var contenedor = document.getElementById('preguntas-autotest');
+    if (contenedor.children.length > 0) return;
+
+    var preguntas = D.autotest.preguntas;
+    for (var i = 0; i < preguntas.length; i++) {
+      var p = preguntas[i];
+      var fieldset = document.createElement('fieldset');
+      var legend = document.createElement('legend');
+      legend.textContent = p.texto;
+      fieldset.appendChild(legend);
+      for (var j = 0; j < p.respuestas.length; j++) {
+        var r = p.respuestas[j];
+        var label = document.createElement('label');
+        label.className = 'opcion-radio';
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = p.id;
+        input.value = r.id;
+        if (estado.autotest[p.id] === r.id) input.checked = true;
+        var span = document.createElement('span');
+        span.textContent = r.texto;
+        label.appendChild(input);
+        label.appendChild(span);
+        fieldset.appendChild(label);
+      }
+      contenedor.appendChild(fieldset);
+    }
+
+    document.getElementById('btn-continuar-p1a').textContent = D.textos_ui.continuar;
+    document.getElementById('btn-continuar-p1a').disabled =
+      Object.keys(estado.autotest).length < preguntas.length;
+  }
+
+  function pintarP2() {
+    document.getElementById('titulo-p2').textContent = D.textos_ui.titulo_p2;
+    document.getElementById('bloque-estimacion').hidden = true;
+    document.getElementById('bloque-elegir-tipo').hidden = true;
+    document.getElementById('btn-continuar-p2-directo').hidden = true;
+    document.getElementById('info-sensible').hidden = true;
+    document.getElementById('info-sensible-sugerida').hidden = true;
+
+    if (estado.tipo) mostrarInfoTipo(estado.tipo);
+
+    if (estado.sensible) {
+      document.getElementById('info-sensible').hidden = false;
+      document.getElementById('info-sensible-titulo').textContent = D.sensible.nombre;
+      document.getElementById('info-sensible-desc').textContent = D.sensible.descripcion;
+    }
+
+    if (estado.sensibleSugerida && !estado.sensible) {
+      document.getElementById('info-sensible-sugerida').hidden = false;
+      document.getElementById('texto-puede-interesarte').textContent =
+        D.textos_ui.puede_interesarte;
+      document.getElementById('desc-sensible-sugerida').textContent =
+        D.sensible.descripcion;
+    }
+
+    ponerAviso(document.getElementById('aviso-tras-desc'), D.aviso_tras_descripcion);
+
+    if (estado.origen === 'directo') {
+      document.getElementById('btn-continuar-p2-directo').hidden = false;
+      document.getElementById('btn-continuar-p2-directo').textContent = D.textos_ui.continuar;
+    } else if (estado.origen === 'autotest') {
+      if (estado.tipo && !estado.tiposPosibles) {
+        document.getElementById('bloque-estimacion').hidden = false;
+        document.getElementById('texto-estimacion').textContent = D.textos_ui.estimacion;
+        document.getElementById('btn-continuar-p2').textContent = D.textos_ui.continuar;
+        document.getElementById('btn-cambiar-tipo').textContent = D.textos_ui.cambiar_tipo;
+      } else if (estado.tiposPosibles) {
+        document.getElementById('bloque-elegir-tipo').hidden = false;
+        document.getElementById('texto-elegir-tipo').textContent = D.textos_ui.elige_tipo;
+        document.getElementById('legend-elegir-tipo').textContent = D.textos_ui.elige_tipo;
+        var grupo = document.getElementById('grupo-elegir-tipo');
+        grupo.textContent = '';
+        for (var i = 0; i < estado.tiposPosibles.length; i++) {
+          var clave = estado.tiposPosibles[i];
+          var tipoObj = buscarTipo(clave);
+          if (!tipoObj) continue;
+          var label = document.createElement('label');
+          label.className = 'opcion-radio';
+          var input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'tipo-elegir';
+          input.value = clave;
+          var span = document.createElement('span');
+          span.textContent = tipoObj.nombre;
+          label.appendChild(input);
+          label.appendChild(span);
+          grupo.appendChild(label);
+        }
+        document.getElementById('btn-confirmar-elegido').textContent = D.textos_ui.continuar;
+        document.getElementById('btn-confirmar-elegido').disabled = true;
+      }
+    }
+  }
+
   // --- Utilidades ---
+
+  function buscarTipo(clave) {
+    for (var i = 0; i < D.tipos.length; i++) {
+      if (D.tipos[i].clave === clave) return D.tipos[i];
+    }
+    return null;
+  }
+
+  function mostrarInfoTipo(clave) {
+    var t = buscarTipo(clave);
+    if (!t) return;
+    document.getElementById('info-tipo-nombre').textContent = t.nombre;
+    document.getElementById('info-tipo-desc').textContent = t.descripcion;
+  }
 
   function ponerAviso(el, texto, tipo) {
     el.textContent = '';
