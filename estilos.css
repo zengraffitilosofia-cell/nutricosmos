@@ -64,6 +64,38 @@ main { flex: 1; display: flex; flex-direction: column; overflow: hidden; positio
 @keyframes entra {
   from { opacity: 0; transform: translateX(2rem); }
   to { opacity: 1; transform: translateX(0); }
+
+}
+
+/* Transiciones entre preguntas (una por pantalla) */
+.pregunta-ctn {
+  position: relative;
+}
+.pregunta-ctn.sale-izq { animation: sale-izq 300ms ease forwards; }
+.pregunta-ctn.entra-der { animation: entra-der 300ms ease forwards; }
+.pregunta-ctn.sale-der { animation: sale-der 300ms ease forwards; }
+.pregunta-ctn.entra-izq { animation: entra-izq 300ms ease forwards; }
+
+@keyframes sale-izq {
+  to { opacity: 0; transform: translateX(-2rem); }
+}
+@keyframes entra-der {
+  from { opacity: 0; transform: translateX(2rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes sale-der {
+  to { opacity: 0; transform: translateX(2rem); }
+}
+@keyframes entra-izq {
+  from { opacity: 0; transform: translateX(-2rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pregunta-ctn.sale-izq,
+  .pregunta-ctn.entra-der,
+  .pregunta-ctn.sale-der,
+  .pregunta-ctn.entra-izq { animation: none !important; }
 }
 
 /* --- Portada (P0) --- */
@@ -173,7 +205,7 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
   padding: 1rem 1.25rem; border: 2px solid var(--bd); border-radius: var(--r);
   background: var(--sup); cursor: pointer;
   transition: border-color var(--trans), background var(--trans), box-shadow var(--trans);
-  box-shadow: var(--sombra); min-height: 3rem;
+  box-shadow: var(--sombra); min-height: 3.5rem;
 }
 .opcion-radio:hover, .opcion-check:hover {
   border-color: var(--pri); box-shadow: var(--sombra-up);
@@ -192,9 +224,35 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 .opcion-radio span, .opcion-check span { font-size: 1rem; }
 
 /* Pregunta por pantalla */
+.icono-pregunta {
+  display: block; width: 3.5rem; height: 3.5rem;
+  margin: 0 auto 1rem; color: var(--pri);
+}
+.pregunta-pantalla { border: none; margin-bottom: 0; }
 .pregunta-pantalla legend {
   font-size: 1.25rem; font-weight: 600; color: var(--tx);
-  margin-bottom: 1rem; line-height: 1.4;
+  margin-bottom: 1rem; line-height: 1.4; display: block;
+}
+.btn-continuar-pregunta {
+  display: block; width: 100%; padding: 0.875rem 1.5rem;
+  background: var(--pri); color: #fff; border: none; border-radius: var(--r);
+  font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+  margin-top: 1.5rem; transition: background var(--trans);
+}
+.btn-continuar-pregunta:hover { background: var(--pri-h); }
+.btn-continuar-pregunta:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+.btn-continuar-pregunta:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Icono en opciones de tipo */
+.opcion-con-icono {
+  flex-direction: column; align-items: center; text-align: center;
+  padding: 1.25rem; gap: 0.5rem;
+}
+.opcion-con-icono .icono-opcion {
+  width: 2.5rem; height: 2.5rem;
+}
+.campo-sensible .icono-opcion {
+  width: 1.5rem; height: 1.5rem; color: var(--tx2); flex-shrink: 0;
 }
 
 /* --- P1: Tipo de piel --- */
