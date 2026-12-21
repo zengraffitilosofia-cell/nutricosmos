@@ -179,7 +179,8 @@ function calcularResultado(estado, datos) {
   };
 
   var ICONOS_TIPO = {
-    seca: 'img/tipo-seca.svg', grasa: 'img/tipo-grasa.svg', mixta: 'img/tipo-mixta.svg'
+    seca: 'img/tipo-seca.svg', grasa: 'img/tipo-grasa.svg', mixta: 'img/tipo-mixta.svg',
+    sensible: 'img/tipo-sensible.svg'
   };
 
   var ETAPAS = {
@@ -309,14 +310,11 @@ function calcularResultado(estado, datos) {
     var contenedores = [
       'grupo-tipo', 'grupo-elegir-tipo',
       'preguntas-autotest', 'preguntas-seguridad',
-      'preguntas-habitos', 'avisos-resultado', 'secciones-resultado'
+      'preguntas-habitos', 'avisos-resultado', 'portada-resultado', 'secciones-resultado'
     ];
     for (var i = 0; i < contenedores.length; i++) {
       limpiarContenedor(document.getElementById(contenedores[i]));
     }
-    var resumen = document.getElementById('tarjeta-resumen');
-    resumen.textContent = '';
-    resumen.hidden = true;
     estado = crearEstado();
     indicePregunta = { autotest: 0, seguridad: 0, habitos: 0 };
     avanzando = false;
@@ -879,80 +877,183 @@ function calcularResultado(estado, datos) {
 
     document.getElementById('titulo-p5').textContent = D.textos_ui.titulo_p5;
 
-    pintarTarjetaResumen(resultado);
-
     var avCtn = document.getElementById('avisos-resultado');
     avCtn.textContent = '';
+    var portCtn = document.getElementById('portada-resultado');
+    portCtn.textContent = '';
     var secCtn = document.getElementById('secciones-resultado');
     secCtn.textContent = '';
 
     var fU = {};
+    var cascadaIdx = 0;
+
     for (var i = 0; i < ordenBloques.length; i++) {
       var b = ordenBloques[i];
       if (b === 'avisos') bloqueAvisos(avCtn);
-      else if (b === 'nivel') bloqueNivel(secCtn, resultado, porNivel, fU);
-      else if (b === 'prioridades') bloquePrioridades(secCtn, resultado, fU);
-      else if (b === 'otros_cambios') bloqueOtrosCambios(secCtn, resultado, fU);
-      else if (b === 'dieta_base') bloqueDietaBase(secCtn, porNivel, fU);
-      else if (b === 'tipo_piel') bloqueTipoPiel(secCtn, fU);
-      else if (b === 'que_limitar') bloqueQueLimitar(secCtn, fU);
-      else if (b === 'fuentes') bloqueFuentes(secCtn, fU);
+      else if (b === 'nivel') {
+        pintarPortada(portCtn, resultado, porNivel);
+        cascadaIdx = bloqueMargenMejora(secCtn, resultado, cascadaIdx);
+      }
+      else if (b === 'prioridades') cascadaIdx = bloquePrioridades(secCtn, resultado, fU, cascadaIdx);
+      else if (b === 'otros_cambios') cascadaIdx = bloqueOtrosCambios(secCtn, resultado, fU, cascadaIdx);
+      else if (b === 'dieta_base') cascadaIdx = bloqueDietaBase(secCtn, porNivel, fU, cascadaIdx);
+      else if (b === 'tipo_piel') cascadaIdx = bloqueTipoPiel(secCtn, fU, cascadaIdx);
+      else if (b === 'que_limitar') cascadaIdx = bloqueQueLimitar(secCtn, fU, cascadaIdx);
+      else if (b === 'fuentes') cascadaIdx = bloqueFuentes(secCtn, fU, cascadaIdx);
     }
   }
 
-  function pintarTarjetaResumen(res) {
-    var card = document.getElementById('tarjeta-resumen');
-    card.textContent = '';
-    card.hidden = false;
+  function primerFrase(texto) {
+    var punto = texto.indexOf('. ');
+    if (punto > 0) return texto.substring(0, punto + 1);
+    return texto;
+  }
 
-    var nivelRow = document.createElement('div');
-    nivelRow.className = 'resumen-nivel';
-
-    var indicador = document.createElement('div');
-    indicador.className = 'indicador-nivel';
-    var nivelNum = res.nivel.id === 'N-1' ? 1 : (res.nivel.id === 'N-2' ? 2 : 3);
-    for (var i = 0; i < 3; i++) {
-      var seg = document.createElement('div');
-      seg.className = 'indicador-seg';
-      if (i < nivelNum) seg.classList.add('activo-' + nivelNum);
-      indicador.appendChild(seg);
+  function buscarTipoNombre(clave) {
+    for (var i = 0; i < D.tipos.length; i++) {
+      if (D.tipos[i].clave === clave) return D.tipos[i].nombre;
     }
-    nivelRow.appendChild(indicador);
+    return clave;
+  }
 
-    var nombre = document.createElement('span');
-    nombre.className = 'resumen-nivel-nombre';
-    nombre.textContent = res.nivel.nombre;
-    nivelRow.appendChild(nombre);
-    card.appendChild(nivelRow);
+  function ponerCascada(el, idx) {
+    el.classList.add('cascada-item');
+    el.style.animationDelay = (idx * 40) + 'ms';
+  }
 
-    var riesgo = document.createElement('p');
-    riesgo.className = 'resumen-riesgo';
-    riesgo.textContent = D.textos_ui.riesgo_envejecimiento + ': ';
-    var riesgoVal = document.createElement('strong');
-    riesgoVal.textContent = res.envejecimiento.nombre;
-    riesgo.appendChild(riesgoVal);
-    card.appendChild(riesgo);
+  function pintarPortada(ctn, res, porNivel) {
+    var wrap = document.createElement('div');
+    wrap.className = 'resultado-portada';
 
-    if (res.prioridades.length > 0) {
-      var chips = document.createElement('div');
-      chips.className = 'chips-prioridades';
-      for (var j = 0; j < res.prioridades.length; j++) {
-        var hId = res.prioridades[j];
-        var hab = buscarHabito(hId);
-        if (!hab) continue;
-        var chip = document.createElement('span');
-        chip.className = 'chip-prioridad';
-        var consejoChip = D.consejos[hab.consejo];
-        chip.textContent = consejoChip ? consejoChip.titulo : hab.texto;
-        chips.appendChild(chip);
+    var tipoRow = document.createElement('div');
+    tipoRow.className = 'portada-tipo';
+    if (ICONOS_TIPO[estado.tipo]) {
+      var tipoImg = document.createElement('img');
+      tipoImg.src = ICONOS_TIPO[estado.tipo];
+      tipoImg.alt = '';
+      tipoImg.className = 'portada-tipo-icono';
+      tipoRow.appendChild(tipoImg);
+    }
+    var tipoNombre = document.createElement('span');
+    tipoNombre.className = 'portada-tipo-nombre';
+    tipoNombre.textContent = buscarTipoNombre(estado.tipo);
+    tipoRow.appendChild(tipoNombre);
+    wrap.appendChild(tipoRow);
+
+    if (estado.sensible) {
+      var badge = document.createElement('span');
+      badge.className = 'badge-sensible';
+      if (ICONOS_TIPO.sensible) {
+        var sImg = document.createElement('img');
+        sImg.src = 'img/tipo-sensible.svg';
+        sImg.alt = '';
+        badge.appendChild(sImg);
       }
-      card.appendChild(chips);
-    } else {
-      var sinP = document.createElement('p');
-      sinP.className = 'resumen-riesgo';
-      sinP.textContent = D.textos_ui.sin_prioridades;
-      card.appendChild(sinP);
+      badge.appendChild(document.createTextNode(D.sensible.nombre));
+      wrap.appendChild(badge);
     }
+
+    var medidor = crearMedidorCircular(res);
+    wrap.appendChild(medidor);
+
+    var avNivel = document.createElement('div');
+    avNivel.className = 'portada-aviso-nivel';
+    avNivel.setAttribute('role', 'note');
+    var avIcono = document.createElement('span');
+    avIcono.className = 'aviso-icono';
+    avIcono.setAttribute('aria-hidden', 'true');
+    avIcono.textContent = '\u2139';
+    avNivel.appendChild(avIcono);
+    var avTxt = document.createElement('span');
+    avTxt.textContent = D.avisos[D.nivel.aviso].texto;
+    avNivel.appendChild(avTxt);
+    wrap.appendChild(avNivel);
+
+    var riesgoRow = document.createElement('div');
+    riesgoRow.className = 'riesgo-compacto';
+    var rLabel = document.createElement('span');
+    rLabel.className = 'riesgo-label';
+    rLabel.textContent = D.textos_ui.riesgo_envejecimiento + ':';
+    riesgoRow.appendChild(rLabel);
+    var rSegs = document.createElement('div');
+    rSegs.className = 'riesgo-segs';
+    var riesgoNum = res.envejecimiento.nombre === 'Bajo' ? 1 : (res.envejecimiento.nombre === 'Alto' ? 3 : 2);
+    for (var s = 0; s < 3; s++) {
+      var seg = document.createElement('div');
+      seg.className = 'riesgo-seg';
+      if (s < riesgoNum) seg.classList.add('activo-' + riesgoNum);
+      rSegs.appendChild(seg);
+    }
+    riesgoRow.appendChild(rSegs);
+    var rVal = document.createElement('span');
+    rVal.className = 'riesgo-valor';
+    rVal.textContent = res.envejecimiento.nombre;
+    riesgoRow.appendChild(rVal);
+    wrap.appendChild(riesgoRow);
+
+    if (porNivel.entrada) {
+      var entrada = document.createElement('p');
+      entrada.className = 'portada-entrada';
+      entrada.textContent = porNivel.entrada;
+      wrap.appendChild(entrada);
+    }
+
+    ctn.appendChild(wrap);
+  }
+
+  function crearMedidorCircular(res) {
+    var wrap = document.createElement('div');
+    wrap.className = 'medidor-wrap';
+
+    var r = 54;
+    var circ = 2 * Math.PI * r;
+    var fraccion = res.total / D.nivel.maximo_total;
+    var offset = circ * (1 - fraccion);
+
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 140 140');
+    svg.setAttribute('class', 'medidor-svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', res.nivel.nombre + ' ' + res.total + ' ' + D.textos_ui.puntos_de + ' ' + D.nivel.maximo_total);
+
+    var track = document.createElementNS(ns, 'circle');
+    track.setAttribute('cx', '70');
+    track.setAttribute('cy', '70');
+    track.setAttribute('r', String(r));
+    track.setAttribute('class', 'medidor-track');
+    svg.appendChild(track);
+
+    var nivelNum = res.nivel.id === 'N-1' ? 1 : (res.nivel.id === 'N-2' ? 2 : 3);
+    var fill = document.createElementNS(ns, 'circle');
+    fill.setAttribute('cx', '70');
+    fill.setAttribute('cy', '70');
+    fill.setAttribute('r', String(r));
+    fill.setAttribute('class', 'medidor-relleno medidor-n' + nivelNum);
+    fill.setAttribute('stroke-dasharray', String(circ));
+    fill.setAttribute('stroke-dashoffset', String(circ));
+    svg.appendChild(fill);
+    wrap.appendChild(svg);
+
+    var centro = document.createElement('div');
+    centro.className = 'medidor-centro';
+    var nombre = document.createElement('span');
+    nombre.className = 'medidor-nivel-nombre';
+    nombre.textContent = res.nivel.nombre;
+    centro.appendChild(nombre);
+    var puntos = document.createElement('span');
+    puntos.className = 'medidor-puntos';
+    puntos.textContent = res.total + ' ' + D.textos_ui.puntos_de + ' ' + D.nivel.maximo_total;
+    centro.appendChild(puntos);
+    wrap.appendChild(centro);
+
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        fill.setAttribute('stroke-dashoffset', String(offset));
+      });
+    });
+
+    return wrap;
   }
 
   function buscarHabito(qId) {
@@ -971,38 +1072,35 @@ function calcularResultado(estado, datos) {
   }
 
   function bloqueAvisos(ctn) {
+    var avisosFiltrados = [];
     for (var i = 0; i < estado.avisos.length; i++) {
       var av = D.avisos[estado.avisos[i]];
-      if (!av) continue;
-      var tpl = document.getElementById('tpl-aviso-resultado');
-      var c = document.importNode(tpl.content, true);
-      c.querySelector('.aviso-texto').textContent = av.texto;
-      ctn.appendChild(c);
+      if (av) avisosFiltrados.push(av);
     }
+    if (avisosFiltrados.length === 0) return;
+
+    var box = document.createElement('div');
+    box.className = 'avisos-compactos';
+    box.setAttribute('role', 'status');
+    for (var j = 0; j < avisosFiltrados.length; j++) {
+      var linea = document.createElement('div');
+      linea.className = 'aviso-linea';
+      var icono = document.createElement('span');
+      icono.className = 'aviso-linea-icono';
+      icono.setAttribute('aria-hidden', 'true');
+      icono.textContent = '\u26A0';
+      linea.appendChild(icono);
+      var txt = document.createElement('span');
+      txt.textContent = avisosFiltrados[j].texto;
+      linea.appendChild(txt);
+      box.appendChild(linea);
+    }
+    ctn.appendChild(box);
   }
 
-  function bloqueNivel(ctn, res, porNivel, fU) {
-    var cl = crearSeccionPlegable(res.nivel.nombre, true);
+  function bloqueMargenMejora(ctn, res, cascadaIdx) {
+    var cl = crearSeccionPlegable(D.textos_ui.margen_mejora, false);
     var sec = cl.querySelector('.seccion-contenido');
-
-    var ent = document.createElement('p');
-    ent.textContent = porNivel.entrada;
-    sec.appendChild(ent);
-
-    var avEl = document.createElement('div');
-    avEl.className = 'aviso';
-    avEl.setAttribute('role', 'note');
-    ponerAviso(avEl, D.avisos[D.nivel.aviso].texto);
-    sec.appendChild(avEl);
-
-    var ri = document.createElement('p');
-    ri.className = 'resumen-riesgo';
-    ri.textContent = D.textos_ui.riesgo_envejecimiento + ': ' + res.envejecimiento.nombre;
-    sec.appendChild(ri);
-
-    var margen = document.createElement('h4');
-    margen.textContent = D.textos_ui.margen_mejora;
-    sec.appendChild(margen);
 
     var ord = ['E', 'A', 'V'];
     for (var i = 0; i < ord.length; i++) {
@@ -1021,21 +1119,80 @@ function calcularResultado(estado, datos) {
         area.puntos + ' ' + D.textos_ui.puntos_de + ' ' + area.maximo;
       sec.appendChild(bc);
     }
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
-  function bloquePrioridades(ctn, res, fU) {
-    if (res.prioridades.length === 0) return;
-    var cl = crearSeccionPlegable(D.resultado.titulos_bloques.prioridades, true);
-    var sec = cl.querySelector('.seccion-contenido');
-    for (var i = 0; i < res.prioridades.length; i++) {
-      var cId = buscarConsejoId(res.prioridades[i]);
-      if (cId) anadirConsejo(sec, cId, fU);
+  function bloquePrioridades(ctn, res, fU, cascadaIdx) {
+    var prioCtn = document.createElement('div');
+    prioCtn.className = 'prioridades-ctn';
+
+    var titulo = document.createElement('h3');
+    titulo.className = 'prioridades-titulo';
+    titulo.textContent = D.resultado.titulos_bloques.prioridades;
+    prioCtn.appendChild(titulo);
+
+    if (res.prioridades.length === 0) {
+      var sinP = document.createElement('p');
+      sinP.className = 'sin-prioridades';
+      sinP.textContent = D.textos_ui.sin_prioridades;
+      prioCtn.appendChild(sinP);
+      ponerCascada(prioCtn, cascadaIdx);
+      ctn.appendChild(prioCtn);
+      return cascadaIdx + 1;
     }
-    ctn.appendChild(cl);
+
+    for (var i = 0; i < res.prioridades.length; i++) {
+      var qId = res.prioridades[i];
+      var hab = buscarHabito(qId);
+      if (!hab) continue;
+      var consejo = D.consejos[hab.consejo];
+      if (!consejo) continue;
+
+      var det = document.createElement('details');
+      det.className = 'tarjeta-prioridad';
+
+      var sum = document.createElement('summary');
+      if (ICONOS_PREGUNTA[qId]) {
+        var ico = document.createElement('img');
+        ico.src = ICONOS_PREGUNTA[qId];
+        ico.alt = '';
+        ico.className = 'prioridad-icono';
+        sum.appendChild(ico);
+      }
+      var info = document.createElement('div');
+      info.className = 'prioridad-info';
+      var tit = document.createElement('div');
+      tit.className = 'prioridad-titulo';
+      tit.textContent = consejo.titulo;
+      info.appendChild(tit);
+      var preview = document.createElement('div');
+      preview.className = 'prioridad-preview';
+      preview.textContent = primerFrase(consejo.texto);
+      info.appendChild(preview);
+      sum.appendChild(info);
+      det.appendChild(sum);
+
+      var detalle = document.createElement('div');
+      detalle.className = 'prioridad-detalle';
+      var pTexto = document.createElement('p');
+      pTexto.textContent = consejo.texto;
+      detalle.appendChild(pTexto);
+      anadirBadges(detalle, consejo.niveles);
+      registrarFuentes(consejo.fuentes, fU);
+      det.appendChild(detalle);
+
+      ponerCascada(det, cascadaIdx + i);
+      prioCtn.appendChild(det);
+    }
+
+    ctn.appendChild(prioCtn);
+    return cascadaIdx + res.prioridades.length;
   }
 
-  function bloqueOtrosCambios(ctn, res, fU) {
+  function bloqueOtrosCambios(ctn, res, fU, cascadaIdx) {
     var otros = [];
     for (var i = 0; i < D.habitos.length; i++) {
       var q = D.habitos[i];
@@ -1043,14 +1200,17 @@ function calcularResultado(estado, datos) {
         otros.push(q.consejo);
       }
     }
-    if (otros.length === 0) return;
+    if (otros.length === 0) return cascadaIdx;
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.otros_cambios, false);
     var sec = cl.querySelector('.seccion-contenido');
     for (var j = 0; j < otros.length; j++) anadirConsejo(sec, otros[j], fU);
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
-  function bloqueDietaBase(ctn, porNivel, fU) {
+  function bloqueDietaBase(ctn, porNivel, fU, cascadaIdx) {
     var db = D.dieta_base;
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.dieta_base, false);
     var sec = cl.querySelector('.seccion-contenido');
@@ -1097,10 +1257,13 @@ function calcularResultado(estado, datos) {
     nota.textContent = db.nota;
     sec.appendChild(nota);
     fU[db.fuente_nutrientes] = true;
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
-  function bloqueTipoPiel(ctn, fU) {
+  function bloqueTipoPiel(ctn, fU, cascadaIdx) {
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.tipo_piel, false);
     var sec = cl.querySelector('.seccion-contenido');
     var bt = D.bloques_tipo[estado.tipo];
@@ -1113,10 +1276,7 @@ function calcularResultado(estado, datos) {
         pg.textContent = bt.texto_granos;
         sec.appendChild(pg);
         if (bt.consejo_granos) {
-          var cg = D.consejos[bt.consejo_granos];
-          if (cg) {
-            anadirConsejo(sec, cg, fU);
-          }
+          anadirConsejo(sec, bt.consejo_granos, fU);
         }
       }
       anadirBadges(sec, bt.niveles);
@@ -1142,10 +1302,13 @@ function calcularResultado(estado, datos) {
       }
       registrarFuentes(bs.fuentes, fU);
     }
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
-  function bloqueQueLimitar(ctn, fU) {
+  function bloqueQueLimitar(ctn, fU, cascadaIdx) {
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.que_limitar, false);
     var sec = cl.querySelector('.seccion-contenido');
 
@@ -1172,10 +1335,13 @@ function calcularResultado(estado, datos) {
     nota.className = 'nota-niveles';
     nota.textContent = D.nota_suplementos;
     sec.appendChild(nota);
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
-  function bloqueFuentes(ctn, fU) {
+  function bloqueFuentes(ctn, fU, cascadaIdx) {
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.fuentes, false);
     var sec = cl.querySelector('.seccion-contenido');
     var ul = document.createElement('ul');
@@ -1196,7 +1362,10 @@ function calcularResultado(estado, datos) {
       ul.appendChild(fc);
     }
     sec.appendChild(ul);
+    var det = cl.querySelector('details');
+    ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
+    return cascadaIdx + 1;
   }
 
   function buscarConsejoId(qId) {

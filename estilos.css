@@ -19,6 +19,7 @@
   --barra-bg: #f1f5f9;
   --barra-fill: #f59e0b;
   --barra-tx: #92400e;
+  --n3: #f87171;
   --r-sm: 0.375rem;
   --r: 0.75rem;
   --r-lg: 1rem;
@@ -96,6 +97,8 @@ main { flex: 1; display: flex; flex-direction: column; overflow: hidden; positio
   .pregunta-ctn.entra-der,
   .pregunta-ctn.sale-der,
   .pregunta-ctn.entra-izq { animation: none !important; }
+  .cascada-item { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .medidor-relleno { transition: none !important; }
 }
 
 /* --- Portada (P0) --- */
@@ -279,37 +282,137 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 .acciones-pantalla .btn-secundario { margin-top: 0; }
 
 /* --- P5: Resultado --- */
-.tarjeta-resumen {
-  background: var(--sup); border-left: 4px solid var(--pri);
-  border-radius: var(--r-lg); padding: 1.5rem;
-  box-shadow: var(--sombra-up); margin-bottom: 1.5rem;
+
+/* Avisos compactos */
+.avisos-compactos {
+  padding: 1rem; background: var(--av-bg);
+  border-left: 4px solid var(--av-bd); border-radius: var(--r);
+  margin-bottom: 1.5rem;
 }
-.resumen-nivel {
-  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+.aviso-linea {
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  font-size: 0.9rem; color: var(--av-tx); padding: 0.375rem 0;
 }
-.indicador-nivel {
-  display: flex; gap: 0.25rem; flex-shrink: 0;
+.aviso-linea:not(:last-child) {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
 }
-.indicador-seg {
-  width: 2rem; height: 0.5rem; border-radius: 0.25rem;
+.aviso-linea-icono { flex-shrink: 0; line-height: 1.5; }
+
+/* Portada del resultado */
+.resultado-portada { text-align: center; margin-bottom: 2rem; }
+.portada-tipo {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.75rem; margin-bottom: 0.5rem;
+}
+.portada-tipo-icono { width: 2.5rem; height: 2.5rem; }
+.portada-tipo-nombre { font-size: 1.5rem; font-weight: 700; color: var(--tx); }
+.badge-sensible {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.25rem 0.75rem; border-radius: 2rem;
+  background: var(--av-bg); border: 1px solid var(--av-bd);
+  color: var(--av-tx); font-size: 0.8rem; font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.badge-sensible img { width: 1rem; height: 1rem; }
+
+/* Medidor circular SVG */
+.medidor-wrap {
+  margin: 1rem auto; width: 11rem; height: 11rem; position: relative;
+}
+.medidor-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.medidor-track { fill: none; stroke: var(--bd); stroke-width: 10; }
+.medidor-relleno {
+  fill: none; stroke-width: 10; stroke-linecap: round;
+  transition: stroke-dashoffset 800ms ease-out;
+}
+.medidor-n1 { stroke: var(--pri); }
+.medidor-n2 { stroke: var(--barra-fill); }
+.medidor-n3 { stroke: var(--n3); }
+.medidor-centro {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); text-align: center;
+}
+.medidor-nivel-nombre { display: block; font-size: 1.125rem; font-weight: 700; }
+.medidor-puntos { display: block; font-size: 0.875rem; color: var(--tx2); }
+
+/* Aviso de nivel (bajo el medidor) */
+.portada-aviso-nivel {
+  margin: 0.75rem auto; max-width: 24rem; font-size: 0.85rem;
+  color: var(--tx2); display: flex; align-items: flex-start;
+  gap: 0.375rem; justify-content: center;
+}
+.portada-aviso-nivel .aviso-icono { flex-shrink: 0; }
+
+/* Riesgo de envejecimiento compacto */
+.riesgo-compacto {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.5rem; margin: 0.75rem 0; font-size: 0.9rem;
+}
+.riesgo-label { color: var(--tx2); }
+.riesgo-valor { font-weight: 600; }
+.riesgo-segs { display: flex; gap: 0.1875rem; }
+.riesgo-seg {
+  width: 1.25rem; height: 0.375rem; border-radius: 0.1875rem;
   background: var(--bd);
 }
-.indicador-seg.activo-1 { background: var(--pri); }
-.indicador-seg.activo-2 { background: var(--barra-fill); }
-.indicador-seg.activo-3 { background: var(--bl-bd); }
-.resumen-nivel-nombre { font-weight: 700; font-size: 1.25rem; }
-.resumen-riesgo {
-  font-size: 0.95rem; color: var(--tx2); margin-bottom: 1rem;
+.riesgo-seg.activo-1 { background: var(--pri); }
+.riesgo-seg.activo-2 { background: var(--barra-fill); }
+.riesgo-seg.activo-3 { background: var(--n3); }
+
+/* Entrada del nivel */
+.portada-entrada {
+  font-size: 1rem; color: var(--tx); margin: 1rem 0;
+  text-align: center; font-style: italic;
 }
-.resumen-riesgo strong { color: var(--tx); }
-.chips-prioridades { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip-prioridad {
-  display: inline-flex; align-items: center; gap: 0.375rem;
-  padding: 0.375rem 0.75rem; border-radius: 2rem;
-  background: var(--pri-l); color: var(--pri); font-weight: 500;
-  font-size: 0.875rem;
+
+/* Tarjetas de prioridad */
+.prioridades-ctn { margin-bottom: 0.5rem; }
+.prioridades-titulo {
+  font-size: 1.125rem; font-weight: 600;
+  color: var(--tx); margin-bottom: 1rem;
 }
-.chip-prioridad img { width: 1.25rem; height: 1.25rem; }
+.sin-prioridades {
+  font-size: 0.95rem; color: var(--tx2);
+  text-align: center; padding: 1rem;
+}
+details.tarjeta-prioridad {
+  background: var(--sup); border-radius: var(--r-lg);
+  box-shadow: var(--sombra-up); margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+details.tarjeta-prioridad summary {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.25rem; cursor: pointer; list-style: none;
+}
+details.tarjeta-prioridad summary::-webkit-details-marker { display: none; }
+details.tarjeta-prioridad summary::after {
+  content: '\25BC'; font-size: 0.625rem; color: var(--tx2);
+  margin-left: auto; flex-shrink: 0; transition: transform var(--trans);
+}
+details.tarjeta-prioridad[open] summary::after { transform: rotate(180deg); }
+.prioridad-icono { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+.prioridad-info { flex: 1; min-width: 0; }
+.prioridad-titulo {
+  font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; color: var(--pri);
+}
+.prioridad-preview {
+  font-size: 0.875rem; color: var(--tx2);
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.prioridad-detalle {
+  padding: 0 1.25rem 1rem; border-top: 1px solid var(--bd);
+}
+.prioridad-detalle p { font-size: 0.95rem; padding-top: 0.75rem; }
+
+/* Animación en cascada */
+.cascada-item {
+  opacity: 0; transform: translateY(1rem);
+  animation: cascada-entra 400ms ease forwards;
+}
+@keyframes cascada-entra {
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* Barras de margen de mejora */
 .barra-area { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
@@ -432,4 +535,7 @@ details.seccion-resultado .seccion-contenido {
   .btn-primario, .btn-secundario { width: auto; min-width: 14rem; }
   .centro .btn-primario, .centro .btn-secundario { margin-inline: auto; }
   .cuadricula-nutrientes { grid-template-columns: 1fr 1fr; }
+  .medidor-wrap { width: 13rem; height: 13rem; }
+  .medidor-nivel-nombre { font-size: 1.25rem; }
+  .portada-tipo-nombre { font-size: 1.75rem; }
 }
