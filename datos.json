@@ -25,7 +25,22 @@
     "titulo_p4": "Tus hábitos",
     "titulo_p5": "Tu resultado",
     "riesgo_envejecimiento": "Riesgo de envejecimiento por hábitos",
-    "fuente_no_europea": "(fuente no europea)"
+    "fuente_no_europea": "(fuente no europea)",
+    "nombre_web": "Nutricosmética",
+    "nombre_web_provisional": true,
+    "subtitulo_web": "Descubre cómo tus hábitos afectan a tu piel",
+    "paso_portada_1": "Conoce tu tipo de piel",
+    "paso_portada_2": "Evalúa tus hábitos",
+    "paso_portada_3": "Recibe consejos con evidencia",
+    "etapa_piel": "Tu piel",
+    "etapa_seguridad": "Seguridad",
+    "etapa_habitos": "Hábitos",
+    "etapa_resultado": "Resultado",
+    "pregunta_de": "de",
+    "margen_mejora": "Margen de mejora",
+    "puntos_de": "de",
+    "sin_prioridades": "No hay prioridades: tus hábitos ya cuidan tu piel",
+    "alt_zona_t": "Cara con la zona T marcada: frente, nariz y barbilla"
   },
 
   "niveles_evidencia": {

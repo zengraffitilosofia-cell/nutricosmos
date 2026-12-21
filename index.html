@@ -15,9 +15,25 @@
 
 <main id="app" hidden>
 
-  <section id="pantalla-p0" class="pantalla">
+  <div id="barra-progreso" class="progreso" hidden>
+    <div class="progreso-etapas">
+      <div class="progreso-etapa" data-etapa="piel"></div>
+      <div class="progreso-etapa" data-etapa="seguridad"></div>
+      <div class="progreso-etapa" data-etapa="habitos"></div>
+      <div class="progreso-etapa" data-etapa="resultado"></div>
+    </div>
+    <div class="progreso-info">
+      <span id="progreso-etapa-nombre" class="progreso-etapa-nombre"></span>
+      <span id="progreso-contador" class="progreso-contador"></span>
+    </div>
+  </div>
+
+  <section id="pantalla-p0" class="pantalla portada">
     <div class="pantalla-contenido centro">
-      <img src="logo.svg" alt="" class="logo" width="96" height="96">
+      <img src="logo.svg" alt="" class="logo" width="64" height="64">
+      <h1 id="titulo-web"></h1>
+      <p id="subtitulo-web" class="subtitulo"></p>
+      <div id="pasos-portada" class="pasos-portada"></div>
       <div id="aviso-inicio" class="aviso" role="note"></div>
       <button id="btn-empezar" type="button" class="btn-primario"></button>
     </div>
@@ -105,7 +121,9 @@
   <section id="pantalla-p5" class="pantalla" hidden aria-labelledby="titulo-p5">
     <div class="pantalla-contenido">
       <h2 id="titulo-p5" tabindex="-1"></h2>
-      <div id="contenido-resultado"></div>
+      <div id="tarjeta-resumen" class="tarjeta-resumen" hidden></div>
+      <div id="avisos-resultado"></div>
+      <div id="secciones-resultado"></div>
       <button id="btn-reiniciar-p5" type="button" class="btn-secundario"></button>
     </div>
   </section>
@@ -167,6 +185,22 @@
     <a class="fuente-enlace" target="_blank" rel="noopener noreferrer"></a>
     <span class="fuente-no-europea" hidden></span>
   </li>
+</template>
+
+<template id="tpl-seccion-resultado">
+  <details class="seccion-resultado">
+    <summary></summary>
+    <div class="seccion-contenido"></div>
+  </details>
+</template>
+
+<template id="tpl-tarjeta-nutriente">
+  <div class="tarjeta-nutriente">
+    <h4 class="nutriente-nombre"></h4>
+    <p class="ejemplos"></p>
+    <div class="nutriente-evidencias"></div>
+    <div class="nutriente-declaracion"></div>
+  </div>
 </template>
 
 <script src="app.js"></script>
