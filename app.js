@@ -1661,6 +1661,25 @@ function calcularResultado(estado, datos) {
     if (!t) return;
     document.getElementById('info-tipo-nombre').textContent = t.nombre;
     document.getElementById('info-tipo-desc').textContent = t.descripcion;
+    var icono = document.getElementById('icono-tipo-p2');
+    if (ICONOS_TIPO[clave]) {
+      icono.src = ICONOS_TIPO[clave];
+      icono.alt = t.nombre;
+      icono.hidden = false;
+    } else {
+      icono.hidden = true;
+    }
+    var zonaT = document.getElementById('zona-t-p2');
+    if (zonaT) zonaT.remove();
+    if (clave === 'mixta') {
+      var img = document.createElement('img');
+      img.id = 'zona-t-p2';
+      img.src = 'img/zona-t.svg';
+      img.alt = D.textos_ui.alt_zona_t || '';
+      img.className = 'zona-t-p2';
+      var tarjeta = document.querySelector('.tarjeta-tipo-p2');
+      tarjeta.appendChild(img);
+    }
   }
 
   function ponerAviso(el, texto, tipo) {
