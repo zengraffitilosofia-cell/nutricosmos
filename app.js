@@ -216,8 +216,30 @@ function calcularResultado(estado, datos) {
       })
       .then(function (d) {
         D = d;
-        estado = crearEstado();
-        arrancar();
+        return fetch('menu_ejemplo.json')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+          .then(function (mej) {
+            if (mej && mej.menu_semanal && !D.menu_semanal) {
+              D.menu_semanal = mej.menu_semanal;
+              var idx = D.resultado.orden_bloques.indexOf('dieta_base');
+              if (idx >= 0) D.resultado.orden_bloques.splice(idx + 1, 0, 'menu_semanal');
+              for (var k in D.resultado.por_nivel) {
+                var ob = D.resultado.por_nivel[k].orden_bloques;
+                if (ob) {
+                  var ix = ob.indexOf('dieta_base');
+                  if (ix >= 0) ob.splice(ix + 1, 0, 'menu_semanal');
+                }
+              }
+            }
+            if (mej && mej.textos_ui_extra) {
+              for (var t in mej.textos_ui_extra) {
+                if (!D.textos_ui[t]) D.textos_ui[t] = mej.textos_ui_extra[t];
+              }
+            }
+            estado = crearEstado();
+            arrancar();
+          });
       })
       .catch(function () {
         document.getElementById('error-carga').hidden = false;
@@ -897,6 +919,7 @@ function calcularResultado(estado, datos) {
       else if (b === 'prioridades') cascadaIdx = bloquePrioridades(secCtn, resultado, fU, cascadaIdx);
       else if (b === 'otros_cambios') cascadaIdx = bloqueOtrosCambios(secCtn, resultado, fU, cascadaIdx);
       else if (b === 'dieta_base') cascadaIdx = bloqueDietaBase(secCtn, porNivel, fU, cascadaIdx);
+      else if (b === 'menu_semanal') cascadaIdx = bloqueMenuSemanal(secCtn, resultado, cascadaIdx);
       else if (b === 'tipo_piel') cascadaIdx = bloqueTipoPiel(secCtn, fU, cascadaIdx);
       else if (b === 'que_limitar') cascadaIdx = bloqueQueLimitar(secCtn, fU, cascadaIdx);
       else if (b === 'fuentes') cascadaIdx = bloqueFuentes(secCtn, fU, cascadaIdx);
@@ -1261,6 +1284,147 @@ function calcularResultado(estado, datos) {
     ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
     return cascadaIdx + 1;
+  }
+
+  function bloqueMenuSemanal(ctn, res, cascadaIdx) {
+    if (!D.menu_semanal) return cascadaIdx;
+    var menu = D.menu_semanal;
+    var sec = document.createElement('div');
+    sec.className = 'menu-semanal';
+    ponerCascada(sec, cascadaIdx);
+
+    var titulo = document.createElement('h3');
+    titulo.textContent = D.textos_ui.tu_semana;
+    sec.appendChild(titulo);
+
+    if (menu.aviso) {
+      var aviso = document.createElement('p');
+      aviso.className = 'menu-aviso';
+      aviso.textContent = menu.aviso;
+      sec.appendChild(aviso);
+    }
+
+    var tabs = document.createElement('div');
+    tabs.className = 'menu-tabs';
+    tabs.setAttribute('role', 'tablist');
+    var hoy = new Date().getDay();
+    var hoyIdx = hoy === 0 ? 6 : hoy - 1;
+    if (hoyIdx >= menu.dias.length) hoyIdx = 0;
+
+    var panelCtn = document.createElement('div');
+    panelCtn.setAttribute('role', 'tabpanel');
+
+    menu.dias.forEach(function (dia, i) {
+      var tab = document.createElement('button');
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', i === hoyIdx ? 'true' : 'false');
+      tab.textContent = dia.abreviatura || dia.dia.charAt(0);
+      tab.setAttribute('aria-label', dia.dia);
+      tab.addEventListener('click', function () {
+        tabs.querySelectorAll('[role="tab"]').forEach(function (t) {
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        pintarDiaMenu(panelCtn, dia);
+      });
+      tabs.appendChild(tab);
+    });
+
+    sec.appendChild(tabs);
+    sec.appendChild(panelCtn);
+    if (menu.dias[hoyIdx]) pintarDiaMenu(panelCtn, menu.dias[hoyIdx]);
+
+    if (menu.cambios_por_habito) {
+      var activos = menu.cambios_por_habito.filter(function (c) {
+        return res.puntosPreguntas[c.pregunta] >= c.desde_puntos;
+      });
+      if (activos.length > 0) {
+        var cambiosSec = document.createElement('div');
+        cambiosSec.className = 'menu-cambios';
+        if (D.textos_ui.cambios_habito) {
+          var chTitulo = document.createElement('p');
+          chTitulo.className = 'menu-cambios-titulo';
+          chTitulo.textContent = D.textos_ui.cambios_habito;
+          cambiosSec.appendChild(chTitulo);
+        }
+        activos.forEach(function (c) {
+          var p = document.createElement('p');
+          p.className = 'menu-cambio';
+          p.textContent = c.texto;
+          cambiosSec.appendChild(p);
+        });
+        sec.appendChild(cambiosSec);
+      }
+    }
+
+    ctn.appendChild(sec);
+    return cascadaIdx + 1;
+  }
+
+  function pintarDiaMenu(ctn, dia) {
+    ctn.textContent = '';
+    dia.comidas.forEach(function (comida) {
+      var card = document.createElement('div');
+      card.className = 'menu-comida';
+
+      var momento = document.createElement('span');
+      momento.className = 'menu-momento';
+      momento.textContent = comida.momento;
+      card.appendChild(momento);
+
+      var plato = document.createElement('p');
+      plato.className = 'menu-plato';
+      plato.textContent = comida.plato;
+      card.appendChild(plato);
+
+      if (comida.nutrientes && comida.nutrientes.length > 0) {
+        var chips = document.createElement('div');
+        chips.className = 'menu-chips';
+
+        var declaracionEl = document.createElement('p');
+        declaracionEl.className = 'declaracion-chip';
+        declaracionEl.hidden = true;
+
+        comida.nutrientes.forEach(function (nombre) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip-nutriente';
+          chip.textContent = nombre;
+
+          var nd = null;
+          if (D.dieta_base && D.dieta_base.nutrientes) {
+            for (var n = 0; n < D.dieta_base.nutrientes.length; n++) {
+              if (D.dieta_base.nutrientes[n].nutriente === nombre) {
+                nd = D.dieta_base.nutrientes[n];
+                break;
+              }
+            }
+          }
+
+          chip.addEventListener('click', function () {
+            var wasActivo = chip.classList.contains('activo');
+            chips.querySelectorAll('.chip-nutriente').forEach(function (c) {
+              c.classList.remove('activo');
+            });
+            if (wasActivo) {
+              declaracionEl.hidden = true;
+            } else {
+              chip.classList.add('activo');
+              if (nd) {
+                declaracionEl.textContent = nd.declaracion;
+                declaracionEl.hidden = false;
+              }
+            }
+          });
+          chips.appendChild(chip);
+        });
+
+        card.appendChild(chips);
+        card.appendChild(declaracionEl);
+      }
+      ctn.appendChild(card);
+    });
   }
 
   function bloqueTipoPiel(ctn, fU, cascadaIdx) {
