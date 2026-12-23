@@ -357,9 +357,9 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 /* Portada del resultado */
 .resultado-portada { text-align: center; margin-bottom: 2rem; }
 .portada-foto-tipo {
-  display: block; width: 7rem; height: auto; margin: 0 auto 1rem;
-  border-radius: 0.75rem; object-fit: cover;
-  box-shadow: var(--sombra);
+  display: block; width: 60%; max-width: 14rem; height: auto; margin: 0 auto 1rem;
+  border-radius: var(--r-lg); object-fit: cover;
+  box-shadow: var(--sombra-up);
 }
 
 /* Degradación visual según nivel de daño */
@@ -370,7 +370,7 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
   gap: 0.75rem; margin-bottom: 0.5rem;
 }
 .portada-tipo-icono { width: 2.5rem; height: 2.5rem; }
-.portada-tipo-nombre { font-size: 1.5rem; font-weight: 700; color: var(--tx); }
+.portada-tipo-nombre { font-size: 1.75rem; font-weight: 700; color: var(--tx); }
 .badge-sensible {
   display: inline-flex; align-items: center; gap: 0.375rem;
   padding: 0.25rem 0.75rem; border-radius: 2rem;
@@ -529,9 +529,10 @@ details.seccion-resultado .seccion-contenido {
 
 /* Chips de evidencia */
 .evidencia {
-  display: inline-flex; align-items: center; gap: 0.25rem;
-  font-size: 0.75rem; font-weight: 500; padding: 0.125rem 0.5rem;
-  border-radius: var(--r-sm); margin-top: 0.5rem; margin-right: 0.25rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 600; width: 1.4rem; height: 1.4rem;
+  border-radius: 50%; margin-top: 0.5rem; margin-right: 0.25rem;
+  cursor: help;
 }
 .evidencia-A { background: #d1fae5; color: #065f46; }
 .evidencia-B { background: #dbeafe; color: #1e40af; }
@@ -631,7 +632,7 @@ details.seccion-resultado .seccion-contenido {
   color: var(--tx2); margin-bottom: 0.25rem;
 }
 .menu-foto {
-  display: block; width: 5rem; height: 5rem; border-radius: 0.5rem;
+  display: block; width: 100%; aspect-ratio: 4/3; border-radius: var(--r);
   object-fit: cover; margin-bottom: 0.5rem;
 }
 .menu-plato {
@@ -717,5 +718,29 @@ details.seccion-resultado .seccion-contenido {
   .cuadricula-nutrientes { grid-template-columns: 1fr 1fr; }
   .medidor-wrap { width: 13rem; height: 13rem; }
   .medidor-nivel-nombre { font-size: 1.25rem; }
-  .portada-tipo-nombre { font-size: 1.75rem; }
+  .portada-tipo-nombre { font-size: 2rem; }
+  .portada-foto-tipo { max-width: 16rem; }
 }
+
+/* Leyenda de evidencia */
+.leyenda-evidencia {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem 1rem;
+  margin-bottom: 1.5rem; padding: 0.75rem;
+  background: var(--sup); border-radius: var(--r); box-shadow: var(--sombra);
+}
+.leyenda-fila {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.leyenda-desc { font-size: 0.8rem; color: var(--tx2); }
+
+/* Ver más y items ocultos */
+.item-oculto { display: none !important; }
+.btn-ver-mas {
+  display: block; width: 100%; margin-top: 0.5rem;
+  padding: 0.5rem; border: 1px solid var(--bd); border-radius: var(--r-sm);
+  background: var(--sup); color: var(--pri); font: inherit; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; text-align: center;
+  transition: background var(--trans), border-color var(--trans);
+}
+.btn-ver-mas:hover { background: var(--pri-l); border-color: var(--pri); }
+.btn-ver-mas:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }

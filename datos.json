@@ -2,10 +2,16 @@
   "meta": {
     "version": "0.3",
     "fecha": "2026-12-23",
-    "documentos": { "00": "0.5", "01": "0.3", "02": "0.4", "03": "0.4", "04": "0.5", "05": "0.4" },
+    "documentos": {
+      "00": "0.5",
+      "01": "0.3",
+      "02": "0.4",
+      "03": "0.4",
+      "04": "0.5",
+      "05": "0.4"
+    },
     "nota": "Los textos son borradores de los documentos 02, 03 y 04. Los campos 'pendiente' no se muestran en la web y deben estar vacíos antes de publicar."
   },
-
   "textos_ui": {
     "empezar": "Empezar",
     "sensible_casilla": "Además es sensible",
@@ -48,9 +54,9 @@
     "priorizar": "Priorizar",
     "moderar": "Moderar",
     "siguiente": "Siguiente",
-    "revisar_respuestas": "Revisar respuestas"
+    "revisar_respuestas": "Revisar respuestas",
+    "ver_mas": "Ver más"
   },
-
   "niveles_evidencia": {
     "A": "Declaración autorizada por la UE",
     "B": "Estudios o revisiones",
@@ -58,39 +64,46 @@
     "S": "Recomendación oficial de salud pública",
     "P": "Propuesta de esta web, sin estudios"
   },
-
   "tipos": [
     {
       "id": "T-SECA",
       "clave": "seca",
       "nombre": "Seca",
       "descripcion": "Tu piel produce poco sebo. Puede notarse tirante, áspera, con descamación o con picor, sobre todo después de lavarla o con frío",
-      "fuentes": ["UAB"]
+      "fuentes": [
+        "UAB"
+      ]
     },
     {
       "id": "T-GRASA",
       "clave": "grasa",
       "nombre": "Grasa",
       "descripcion": "Tu piel produce más sebo: brilla a las pocas horas de lavarla y tiene más tendencia a granos y poros visibles",
-      "fuentes": ["UAB"]
+      "fuentes": [
+        "UAB"
+      ]
     },
     {
       "id": "T-MIXTA",
       "clave": "mixta",
       "nombre": "Mixta",
       "descripcion": "Brillo en la frente, la nariz y la barbilla (la «zona T») y mejillas normales o secas. Puede cambiar según la época del año",
-      "fuentes": ["UAB", "BAUMANN"]
+      "fuentes": [
+        "UAB",
+        "BAUMANN"
+      ]
     }
   ],
   "sensible": {
     "id": "T-SENSIBLE",
     "nombre": "Sensible",
     "descripcion": "Reacciona con facilidad: rojeces, escozor o picor ante productos, cambios de temperatura u otros estímulos",
-    "fuentes": ["CLEVELAND"],
+    "fuentes": [
+      "CLEVELAND"
+    ],
     "pendiente": "Contrastar la descripción con la fuente o con la AEDV"
   },
   "aviso_tras_descripcion": "Si tienes rojeces que no se van, granos dolorosos o lesiones que cambian, consulta a un profesional",
-
   "autotest": {
     "instrucciones": "Hazlo con la cara lavada y sin productos, una hora después de lavarla",
     "preguntas": [
@@ -98,60 +111,163 @@
         "id": "Q-AT1",
         "texto": "Una hora después de lavarte la cara, sin ponerte nada, ¿cómo la notas?",
         "respuestas": [
-          { "id": "a", "texto": "Tirante o áspera", "suma": { "seca": 1 } },
-          { "id": "b", "texto": "Bien, sin tirantez ni brillo", "suma": {} },
-          { "id": "c", "texto": "Brillo en frente, nariz y barbilla", "suma": { "mixta": 1 } },
-          { "id": "d", "texto": "Brillo en toda la cara", "suma": { "grasa": 1 } }
+          {
+            "id": "a",
+            "texto": "Tirante o áspera",
+            "suma": {
+              "seca": 1
+            }
+          },
+          {
+            "id": "b",
+            "texto": "Bien, sin tirantez ni brillo",
+            "suma": {}
+          },
+          {
+            "id": "c",
+            "texto": "Brillo en frente, nariz y barbilla",
+            "suma": {
+              "mixta": 1
+            }
+          },
+          {
+            "id": "d",
+            "texto": "Brillo en toda la cara",
+            "suma": {
+              "grasa": 1
+            }
+          }
         ]
       },
       {
         "id": "Q-AT2",
         "texto": "A mediodía, ¿te brilla la cara?",
         "respuestas": [
-          { "id": "a", "texto": "Nunca", "suma": { "seca": 1 } },
-          { "id": "b", "texto": "Un poco, sin molestar", "suma": {} },
-          { "id": "c", "texto": "Solo en la zona T", "suma": { "mixta": 1 } },
-          { "id": "d", "texto": "En toda la cara", "suma": { "grasa": 1 } }
+          {
+            "id": "a",
+            "texto": "Nunca",
+            "suma": {
+              "seca": 1
+            }
+          },
+          {
+            "id": "b",
+            "texto": "Un poco, sin molestar",
+            "suma": {}
+          },
+          {
+            "id": "c",
+            "texto": "Solo en la zona T",
+            "suma": {
+              "mixta": 1
+            }
+          },
+          {
+            "id": "d",
+            "texto": "En toda la cara",
+            "suma": {
+              "grasa": 1
+            }
+          }
         ]
       },
       {
         "id": "Q-AT3",
         "texto": "¿Se te descama o se te pela la piel?",
         "respuestas": [
-          { "id": "a", "texto": "A menudo", "suma": { "seca": 1 } },
-          { "id": "b", "texto": "Solo en las mejillas", "suma": { "mixta": 1 } },
-          { "id": "c", "texto": "Casi nunca", "suma": { "grasa": 0.5 } }
+          {
+            "id": "a",
+            "texto": "A menudo",
+            "suma": {
+              "seca": 1
+            }
+          },
+          {
+            "id": "b",
+            "texto": "Solo en las mejillas",
+            "suma": {
+              "mixta": 1
+            }
+          },
+          {
+            "id": "c",
+            "texto": "Casi nunca",
+            "suma": {
+              "grasa": 0.5
+            }
+          }
         ]
       },
       {
         "id": "Q-AT4",
         "texto": "¿Cómo ves tus poros?",
         "respuestas": [
-          { "id": "a", "texto": "Casi no se ven", "suma": { "seca": 0.5 } },
-          { "id": "b", "texto": "Visibles en nariz y frente", "suma": { "mixta": 1 } },
-          { "id": "c", "texto": "Visibles en toda la cara", "suma": { "grasa": 1 } }
+          {
+            "id": "a",
+            "texto": "Casi no se ven",
+            "suma": {
+              "seca": 0.5
+            }
+          },
+          {
+            "id": "b",
+            "texto": "Visibles en nariz y frente",
+            "suma": {
+              "mixta": 1
+            }
+          },
+          {
+            "id": "c",
+            "texto": "Visibles en toda la cara",
+            "suma": {
+              "grasa": 1
+            }
+          }
         ]
       },
       {
         "id": "Q-AT5",
         "texto": "¿Te salen rojeces, escozor o picor con productos, frío o calor, comida picante o alcohol?",
         "respuestas": [
-          { "id": "a", "texto": "A menudo", "marca": "sensible" },
-          { "id": "b", "texto": "A veces", "marca": "sensible_sugerida" },
-          { "id": "c", "texto": "Nunca" }
+          {
+            "id": "a",
+            "texto": "A menudo",
+            "marca": "sensible"
+          },
+          {
+            "id": "b",
+            "texto": "A veces",
+            "marca": "sensible_sugerida"
+          },
+          {
+            "id": "c",
+            "texto": "Nunca"
+          }
         ]
       },
       {
         "id": "Q-AT6",
         "texto": "¿Te salen granos con frecuencia?",
         "respuestas": [
-          { "id": "a", "texto": "Sí", "marca": "granos" },
-          { "id": "b", "texto": "No" }
+          {
+            "id": "a",
+            "texto": "Sí",
+            "marca": "granos"
+          },
+          {
+            "id": "b",
+            "texto": "No"
+          }
         ]
       }
     ],
     "calculo": {
-      "preguntas_que_suman": ["Q-AT1", "Q-AT2", "Q-AT3", "Q-AT4"],
+      "preguntas_que_suman": [
+        "Q-AT1",
+        "Q-AT2",
+        "Q-AT3",
+        "Q-AT4"
+      ],
       "minimo_puntos_total": 2,
       "por_debajo_del_minimo": "elegir_entre_tres",
       "empate_seca_grasa": "mixta",
@@ -160,13 +276,25 @@
       "granos_si_tipo_elegido_directamente": false
     }
   },
-
   "foto": {
     "instrucciones": "Cara lavada una hora antes y sin maquillaje, luz natural de frente, sin flash, pelo apartado de la frente",
     "mensaje_foto_no_valida": "La foto no sirve, prueba con más luz o haz el autotest",
-    "zonas": ["frente", "nariz", "barbilla", "mejilla_izquierda", "mejilla_derecha"],
-    "zona_t": ["frente", "nariz", "barbilla"],
-    "preguntas_sequedad": ["Q-AT1", "Q-AT3"],
+    "zonas": [
+      "frente",
+      "nariz",
+      "barbilla",
+      "mejilla_izquierda",
+      "mejilla_derecha"
+    ],
+    "zona_t": [
+      "frente",
+      "nariz",
+      "barbilla"
+    ],
+    "preguntas_sequedad": [
+      "Q-AT1",
+      "Q-AT3"
+    ],
     "si_no_es_fiable": "autotest",
     "umbrales": {
       "oscuridad": null,
@@ -181,15 +309,21 @@
     ],
     "pendiente": "Calibrar los umbrales con fotos reales en distintas luces y tonos de piel"
   },
-
   "seguridad": [
     {
       "id": "Q-S1",
       "texto": "¿Qué edad tienes?",
       "multiple": false,
       "respuestas": [
-        { "id": "menor", "texto": "Menos de 18", "aviso": "AV-MENOR" },
-        { "id": "adulto", "texto": "18 o más" }
+        {
+          "id": "menor",
+          "texto": "Menos de 18",
+          "aviso": "AV-MENOR"
+        },
+        {
+          "id": "adulto",
+          "texto": "18 o más"
+        }
       ]
     },
     {
@@ -197,9 +331,19 @@
       "texto": "¿Estás embarazada o en lactancia?",
       "multiple": false,
       "respuestas": [
-        { "id": "si", "texto": "Sí", "aviso": "AV-EMB" },
-        { "id": "no", "texto": "No" },
-        { "id": "na", "texto": "No aplica" }
+        {
+          "id": "si",
+          "texto": "Sí",
+          "aviso": "AV-EMB"
+        },
+        {
+          "id": "no",
+          "texto": "No"
+        },
+        {
+          "id": "na",
+          "texto": "No aplica"
+        }
       ]
     },
     {
@@ -207,8 +351,15 @@
       "texto": "¿Tienes o has tenido un trastorno de la conducta alimentaria?",
       "multiple": false,
       "respuestas": [
-        { "id": "si", "texto": "Sí", "bloqueo": "AV-TCA" },
-        { "id": "no", "texto": "No" }
+        {
+          "id": "si",
+          "texto": "Sí",
+          "bloqueo": "AV-TCA"
+        },
+        {
+          "id": "no",
+          "texto": "No"
+        }
       ]
     },
     {
@@ -216,12 +367,36 @@
       "texto": "¿Te han diagnosticado algún problema de piel?",
       "multiple": true,
       "respuestas": [
-        { "id": "ninguno", "texto": "Ninguno", "excluyente": true },
-        { "id": "dermatitis", "texto": "Dermatitis atópica", "aviso": "AV-DIAG" },
-        { "id": "psoriasis", "texto": "Psoriasis", "aviso": "AV-DIAG" },
-        { "id": "rosacea", "texto": "Rosácea", "aviso": "AV-DIAG" },
-        { "id": "acne", "texto": "Acné moderado o grave", "aviso": "AV-DIAG" },
-        { "id": "otro", "texto": "Otro", "aviso": "AV-DIAG" }
+        {
+          "id": "ninguno",
+          "texto": "Ninguno",
+          "excluyente": true
+        },
+        {
+          "id": "dermatitis",
+          "texto": "Dermatitis atópica",
+          "aviso": "AV-DIAG"
+        },
+        {
+          "id": "psoriasis",
+          "texto": "Psoriasis",
+          "aviso": "AV-DIAG"
+        },
+        {
+          "id": "rosacea",
+          "texto": "Rosácea",
+          "aviso": "AV-DIAG"
+        },
+        {
+          "id": "acne",
+          "texto": "Acné moderado o grave",
+          "aviso": "AV-DIAG"
+        },
+        {
+          "id": "otro",
+          "texto": "Otro",
+          "aviso": "AV-DIAG"
+        }
       ]
     },
     {
@@ -229,8 +404,15 @@
       "texto": "¿Tomas alguna medicación de forma habitual?",
       "multiple": false,
       "respuestas": [
-        { "id": "si", "texto": "Sí", "aviso": "AV-MED" },
-        { "id": "no", "texto": "No" }
+        {
+          "id": "si",
+          "texto": "Sí",
+          "aviso": "AV-MED"
+        },
+        {
+          "id": "no",
+          "texto": "No"
+        }
       ]
     },
     {
@@ -238,10 +420,26 @@
       "texto": "¿Tienes alguna de estas señales?",
       "multiple": true,
       "respuestas": [
-        { "id": "lunar", "texto": "Un lunar o una lesión que cambia, sangra o no cura", "aviso": "AV-ALARMA" },
-        { "id": "picor", "texto": "Picor intenso que no te deja dormir", "aviso": "AV-ALARMA" },
-        { "id": "brote", "texto": "Rojeces o granos que aparecieron de golpe o empeoran rápido", "aviso": "AV-ALARMA" },
-        { "id": "ninguna", "texto": "Ninguna", "excluyente": true }
+        {
+          "id": "lunar",
+          "texto": "Un lunar o una lesión que cambia, sangra o no cura",
+          "aviso": "AV-ALARMA"
+        },
+        {
+          "id": "picor",
+          "texto": "Picor intenso que no te deja dormir",
+          "aviso": "AV-ALARMA"
+        },
+        {
+          "id": "brote",
+          "texto": "Rojeces o granos que aparecieron de golpe o empeoran rápido",
+          "aviso": "AV-ALARMA"
+        },
+        {
+          "id": "ninguna",
+          "texto": "Ninguna",
+          "excluyente": true
+        }
       ],
       "pendiente": "Señales de criterio general, sin guía de la AEDV: contrastar"
     },
@@ -250,15 +448,34 @@
       "texto": "¿Algo de esto en tu alimentación?",
       "multiple": true,
       "respuestas": [
-        { "id": "alergia", "texto": "Alergia o intolerancia", "aviso": "AV-ALERG" },
-        { "id": "celiaquia", "texto": "Celiaquía", "aviso": "AV-ALERG" },
-        { "id": "vegetariana", "texto": "Dieta vegetariana", "aviso": "AV-VEG" },
-        { "id": "vegana", "texto": "Dieta vegana", "aviso": "AV-VEG" },
-        { "id": "nada", "texto": "Nada", "excluyente": true }
+        {
+          "id": "alergia",
+          "texto": "Alergia o intolerancia",
+          "aviso": "AV-ALERG"
+        },
+        {
+          "id": "celiaquia",
+          "texto": "Celiaquía",
+          "aviso": "AV-ALERG"
+        },
+        {
+          "id": "vegetariana",
+          "texto": "Dieta vegetariana",
+          "aviso": "AV-VEG"
+        },
+        {
+          "id": "vegana",
+          "texto": "Dieta vegana",
+          "aviso": "AV-VEG"
+        },
+        {
+          "id": "nada",
+          "texto": "Nada",
+          "excluyente": true
+        }
       ]
     }
   ],
-
   "habitos": [
     {
       "id": "Q-H1",
@@ -266,9 +483,18 @@
       "texto": "¿Fumas o vapeas?",
       "consejo": "C-H1",
       "respuestas": [
-        { "texto": "No, nunca o lo dejé", "puntos": 0 },
-        { "texto": "De vez en cuando", "puntos": 2 },
-        { "texto": "A diario", "puntos": 3 }
+        {
+          "texto": "No, nunca o lo dejé",
+          "puntos": 0
+        },
+        {
+          "texto": "De vez en cuando",
+          "puntos": 2
+        },
+        {
+          "texto": "A diario",
+          "puntos": 3
+        }
       ]
     },
     {
@@ -277,9 +503,18 @@
       "texto": "En días de sol, ¿te proteges la cara (sombra, gorra o fotoprotector)?",
       "consejo": "C-H2",
       "respuestas": [
-        { "texto": "Siempre", "puntos": 0 },
-        { "texto": "A veces", "puntos": 2 },
-        { "texto": "Casi nunca", "puntos": 3 }
+        {
+          "texto": "Siempre",
+          "puntos": 0
+        },
+        {
+          "texto": "A veces",
+          "puntos": 2
+        },
+        {
+          "texto": "Casi nunca",
+          "puntos": 3
+        }
       ]
     },
     {
@@ -288,9 +523,18 @@
       "texto": "¿Cuántas horas duermes normalmente?",
       "consejo": "C-H3",
       "respuestas": [
-        { "texto": "7 o más", "puntos": 0 },
-        { "texto": "Entre 6 y 7", "puntos": 1 },
-        { "texto": "Menos de 6", "puntos": 2 }
+        {
+          "texto": "7 o más",
+          "puntos": 0
+        },
+        {
+          "texto": "Entre 6 y 7",
+          "puntos": 1
+        },
+        {
+          "texto": "Menos de 6",
+          "puntos": 2
+        }
       ]
     },
     {
@@ -299,10 +543,22 @@
       "texto": "¿Con qué frecuencia bebes alcohol?",
       "consejo": "C-H4",
       "respuestas": [
-        { "texto": "No bebo", "puntos": 0 },
-        { "texto": "Menos de un día a la semana", "puntos": 1 },
-        { "texto": "De uno a tres días", "puntos": 2 },
-        { "texto": "Cuatro días o más, o cinco consumiciones o más en una misma ocasión alguna vez al mes", "puntos": 3 }
+        {
+          "texto": "No bebo",
+          "puntos": 0
+        },
+        {
+          "texto": "Menos de un día a la semana",
+          "puntos": 1
+        },
+        {
+          "texto": "De uno a tres días",
+          "puntos": 2
+        },
+        {
+          "texto": "Cuatro días o más, o cinco consumiciones o más en una misma ocasión alguna vez al mes",
+          "puntos": 3
+        }
       ]
     },
     {
@@ -311,9 +567,18 @@
       "texto": "¿Cuántos minutos a la semana haces ejercicio moderado o intenso?",
       "consejo": "C-H5",
       "respuestas": [
-        { "texto": "150 o más", "puntos": 0 },
-        { "texto": "Entre 60 y 149", "puntos": 1 },
-        { "texto": "Menos de 60", "puntos": 2 }
+        {
+          "texto": "150 o más",
+          "puntos": 0
+        },
+        {
+          "texto": "Entre 60 y 149",
+          "puntos": 1
+        },
+        {
+          "texto": "Menos de 60",
+          "puntos": 2
+        }
       ]
     },
     {
@@ -322,9 +587,18 @@
       "texto": "¿Cuántas raciones de fruta y verdura comes al día?",
       "consejo": "C-H6",
       "respuestas": [
-        { "texto": "5 o más", "puntos": 0 },
-        { "texto": "3 o 4", "puntos": 1 },
-        { "texto": "2 o menos", "puntos": 2 }
+        {
+          "texto": "5 o más",
+          "puntos": 0
+        },
+        {
+          "texto": "3 o 4",
+          "puntos": 1
+        },
+        {
+          "texto": "2 o menos",
+          "puntos": 2
+        }
       ]
     },
     {
@@ -333,9 +607,18 @@
       "texto": "¿Cuántas veces a la semana tomas dulces, bollería, refrescos azucarados o ultraprocesados?",
       "consejo": "C-H7",
       "respuestas": [
-        { "texto": "2 o menos", "puntos": 0 },
-        { "texto": "De 3 a 6", "puntos": 1 },
-        { "texto": "7 o más", "puntos": 2 }
+        {
+          "texto": "2 o menos",
+          "puntos": 0
+        },
+        {
+          "texto": "De 3 a 6",
+          "puntos": 1
+        },
+        {
+          "texto": "7 o más",
+          "puntos": 2
+        }
       ]
     },
     {
@@ -344,8 +627,14 @@
       "texto": "¿Cuántas veces a la semana comes fritos, comida rápida o comidas muy grasas?",
       "consejo": "C-H8",
       "respuestas": [
-        { "texto": "1 o menos", "puntos": 0 },
-        { "texto": "2 o más", "puntos": 1 }
+        {
+          "texto": "1 o menos",
+          "puntos": 0
+        },
+        {
+          "texto": "2 o más",
+          "puntos": 1
+        }
       ]
     },
     {
@@ -354,30 +643,65 @@
       "texto": "¿Cuántos vasos de agua bebes al día?",
       "consejo": "C-H9",
       "respuestas": [
-        { "texto": "6 o más", "puntos": 0 },
-        { "texto": "Menos de 6", "puntos": 1 }
+        {
+          "texto": "6 o más",
+          "puntos": 0
+        },
+        {
+          "texto": "Menos de 6",
+          "puntos": 1
+        }
       ]
     }
   ],
-
   "nivel": {
     "aviso": "AV-NIVEL",
     "areas": {
-      "E": { "nombre": "Envejecimiento", "maximo": 8 },
-      "A": { "nombre": "Alimentación", "maximo": 5 },
-      "V": { "nombre": "Estilo de vida", "maximo": 6 }
+      "E": {
+        "nombre": "Envejecimiento",
+        "maximo": 8
+      },
+      "A": {
+        "nombre": "Alimentación",
+        "maximo": 5
+      },
+      "V": {
+        "nombre": "Estilo de vida",
+        "maximo": 6
+      }
     },
     "maximo_total": 19,
     "cortes": [
-      { "id": "N-1", "nombre": "Buen cuidado", "desde": 0, "hasta": 4 },
-      { "id": "N-2", "nombre": "Mejorable", "desde": 5, "hasta": 9 },
-      { "id": "N-3", "nombre": "Necesita atención", "desde": 10, "hasta": 19 }
+      {
+        "id": "N-1",
+        "nombre": "Buen cuidado",
+        "desde": 0,
+        "hasta": 4
+      },
+      {
+        "id": "N-2",
+        "nombre": "Mejorable",
+        "desde": 5,
+        "hasta": 9
+      },
+      {
+        "id": "N-3",
+        "nombre": "Necesita atención",
+        "desde": 10,
+        "hasta": 19
+      }
     ],
     "regla_minimo_n2": {
       "id": "N-R1",
       "condiciones": [
-        { "pregunta": "Q-H1", "puntos": 3 },
-        { "pregunta": "Q-H2", "puntos": 3 }
+        {
+          "pregunta": "Q-H1",
+          "puntos": 3
+        },
+        {
+          "pregunta": "Q-H2",
+          "puntos": 3
+        }
       ],
       "efecto": "Si se cumple alguna, el nivel no puede ser N-1: sube a N-2"
     },
@@ -385,26 +709,61 @@
       "id": "N-ENV",
       "area": "E",
       "cortes": [
-        { "nombre": "Bajo", "desde": 0, "hasta": 1 },
-        { "nombre": "Medio", "desde": 2, "hasta": 4 },
-        { "nombre": "Alto", "desde": 5, "hasta": 8 }
+        {
+          "nombre": "Bajo",
+          "desde": 0,
+          "hasta": 1
+        },
+        {
+          "nombre": "Medio",
+          "desde": 2,
+          "hasta": 4
+        },
+        {
+          "nombre": "Alto",
+          "desde": 5,
+          "hasta": 8
+        }
       ]
     },
     "prioridades": {
       "id": "N-PRIO",
       "cuantas": 3,
-      "orden_areas_en_empate": ["E", "A", "V"],
+      "orden_areas_en_empate": [
+        "E",
+        "A",
+        "V"
+      ],
       "excluir_cero_puntos": true,
       "desempate_misma_area": "orden_de_id"
     }
   },
-
   "resultado": {
-    "orden_bloques": ["avisos", "nivel", "prioridades", "otros_cambios", "dieta_base", "menu_semanal", "tipo_piel", "que_limitar", "fuentes"],
+    "orden_bloques": [
+      "avisos",
+      "nivel",
+      "menu_semanal",
+      "prioridades",
+      "otros_cambios",
+      "dieta_base",
+      "tipo_piel",
+      "que_limitar",
+      "fuentes"
+    ],
     "por_nivel": {
       "N-1": {
         "entrada": "Tus hábitos ya cuidan tu piel. Aquí tienes cómo mantenerlos",
-        "orden_bloques": ["avisos", "nivel", "dieta_base", "menu_semanal", "tipo_piel", "prioridades", "otros_cambios", "que_limitar", "fuentes"]
+        "orden_bloques": [
+          "avisos",
+          "nivel",
+          "menu_semanal",
+          "dieta_base",
+          "tipo_piel",
+          "prioridades",
+          "otros_cambios",
+          "que_limitar",
+          "fuentes"
+        ]
       },
       "N-2": {
         "entrada": "Tienes margen de mejora. Empieza por estos cambios"
@@ -414,7 +773,9 @@
         "dieta_base_resumida": true
       }
     },
-    "con_bloqueo": ["AV-TCA"],
+    "con_bloqueo": [
+      "AV-TCA"
+    ],
     "titulos_bloques": {
       "prioridades": "Tus prioridades",
       "otros_cambios": "Otros cambios",
@@ -425,7 +786,6 @@
       "fuentes": "Fuentes"
     }
   },
-
   "avisos": {
     "AV-INICIO": {
       "donde": "portada",
@@ -470,70 +830,119 @@
       "texto": "Algunos nutrientes de esta lista son más difíciles de cubrir sin alimentos de origen animal. Si tienes dudas, consulta con un dietista-nutricionista"
     }
   },
-
   "consejos": {
     "C-H1": {
       "titulo": "Tabaco y vapeo",
       "texto": "Dejar de fumar es el cambio que más pesa en este test. El tabaco se asocia con arrugas y con envejecimiento prematuro de la piel, y no hay una cantidad segura. Sobre el vapeo y la piel no hemos encontrado una fuente sólida",
-      "niveles": ["B"],
-      "fuentes": ["TABACO-REV", "ASH"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "TABACO-REV",
+        "ASH"
+      ]
     },
     "C-H2": {
       "titulo": "Sol",
       "texto": "El sol es una de las causas del envejecimiento de la piel: evita las horas centrales del día. La comida no sustituye a protegerte del sol. La UE rechazó que el licopeno, la vitamina E, la luteína y el selenio mejoren la tolerancia de la piel al sol",
-      "niveles": ["B"],
-      "fuentes": ["SCHEER", "REG-1066-2013"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "SCHEER",
+        "REG-1066-2013"
+      ]
     },
     "C-H3": {
       "titulo": "Sueño",
       "texto": "Algunos estudios pequeños asocian dormir poco o mal con más signos de envejecimiento y una barrera de la piel más débil",
-      "niveles": ["B"],
-      "fuentes": ["SUENO-2015", "SUENO-2022"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "SUENO-2015",
+        "SUENO-2022"
+      ]
     },
     "C-H4": {
       "titulo": "Alcohol",
       "texto": "Cuanto menos, mejor: no existe un consumo de alcohol sin riesgo. Sanidad fija el límite de bajo riesgo en 20 g al día en hombres y 10 g en mujeres. El alcohol se asocia con la rosácea y el acné",
-      "niveles": ["S", "B"],
-      "fuentes": ["SANIDAD-ALCOHOL", "ALCOHOL-REV-2023"]
+      "niveles": [
+        "S",
+        "B"
+      ],
+      "fuentes": [
+        "SANIDAD-ALCOHOL",
+        "ALCOHOL-REV-2023"
+      ]
     },
     "C-H5": {
       "titulo": "Ejercicio",
       "texto": "Sanidad recomienda entre 150 y 300 minutos de actividad moderada a la semana. Dos revisiones apuntan a que el ejercicio mejora el riego de la piel. Lávate la cara después de sudar y ojo con el cloro de la piscina",
-      "niveles": ["S", "B"],
-      "fuentes": ["SANIDAD-AF", "JMIR-2024", "CCID-2025"]
+      "niveles": [
+        "S",
+        "B"
+      ],
+      "fuentes": [
+        "SANIDAD-AF",
+        "JMIR-2024",
+        "CCID-2025"
+      ]
     },
     "C-H6": {
       "titulo": "Fruta y verdura",
       "texto": "Intenta tomar cada día al menos 3 raciones de verdura y hortalizas y 2 o 3 de fruta. El zumo no cuenta como fruta. Cítricos, kiwi, pimiento, fresas o brócoli aportan vitamina C. «La vitamina C contribuye a la formación normal de colágeno para el funcionamiento normal de la piel»",
-      "niveles": ["S", "A"],
-      "fuentes": ["AESAN-2022", "REG-432-2012"]
+      "niveles": [
+        "S",
+        "A"
+      ],
+      "fuentes": [
+        "AESAN-2022",
+        "REG-432-2012"
+      ]
     },
     "C-H7": {
       "titulo": "Azúcar y ultraprocesados",
       "texto": "Cambia dulces, bollería y refrescos por fruta, legumbres o cereales integrales. Una dieta con carga glucémica alta se asocia con el acné y su gravedad, aunque el efecto es modesto",
-      "niveles": ["B"],
-      "fuentes": ["ACNE-REV-2022", "MARTINEZ-2016"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "ACNE-REV-2022",
+        "MARTINEZ-2016"
+      ]
     },
     "C-H8": {
       "titulo": "Fritos y comidas grasas",
       "texto": "La relación entre las comidas muy grasas y el acné tiene menos evidencia que la del azúcar",
-      "niveles": ["C"],
-      "fuentes": ["MARTINEZ-2016"]
+      "niveles": [
+        "C"
+      ],
+      "fuentes": [
+        "MARTINEZ-2016"
+      ]
     },
     "C-H9": {
       "titulo": "Agua",
       "texto": "Beber más agua puede aumentar un poco el contenido de agua de la capa más superficial de la piel. La evidencia es débil",
-      "niveles": ["B"],
-      "fuentes": ["AGUA-REV-2018"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "AGUA-REV-2018"
+      ]
     }
   },
-
   "dieta_base": {
     "id": "B-BASE",
     "patron": {
       "texto": "Dieta de tipo mediterráneo. En el acné, seguirla más se asoció a acné menos grave, no a menos casos nuevos. En piel sin acné no se ha localizado estudio",
-      "niveles": ["B"],
-      "fuentes": ["MEDIT-2025"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "MEDIT-2025"
+      ]
     },
     "nutrientes": [
       {
@@ -577,14 +986,19 @@
     "nota": "Nivel A significa que el nutriente contribuye al mantenimiento de la piel normal, no que mejore un problema",
     "pendiente": "Contrastar los ejemplos con CIQUAL o AESAN; el reglamento solo permite la frase con alimentos que sean, como mínimo, «fuente de» ese nutriente"
   },
-
   "bloques_tipo": {
     "seca": {
       "id": "B-SECA",
       "texto": "Asegúrate de comer a menudo los grupos de la dieta base. Beber agua puede ayudar un poco a la capa superficial de la piel",
       "no_se_promete": "Que la dieta o el agua quiten la sequedad",
-      "niveles": ["A", "B"],
-      "fuentes": ["REG-432-2012", "AGUA-REV-2018"]
+      "niveles": [
+        "A",
+        "B"
+      ],
+      "fuentes": [
+        "REG-432-2012",
+        "AGUA-REV-2018"
+      ]
     },
     "grasa": {
       "id": "B-GRASA",
@@ -592,8 +1006,13 @@
       "texto_granos": "Si además te salen granos, reduce la carga glucémica",
       "consejo_granos": "C-H7",
       "no_se_promete": "Que la dieta reduzca el sebo o sustituya el tratamiento del acné. Los lácteos tienen resultados mixtos: no se presentan como causa",
-      "niveles": ["B"],
-      "fuentes": ["ACNE-REV-2022", "ACNE-ENSAYOS"]
+      "niveles": [
+        "B"
+      ],
+      "fuentes": [
+        "ACNE-REV-2022",
+        "ACNE-ENSAYOS"
+      ]
     },
     "mixta": {
       "id": "B-MIXTA",
@@ -609,107 +1028,669 @@
       "id": "B-SENSIBLE",
       "texto": "En la rosácea se han descrito como desencadenantes de rojeces el alcohol, el tabaco, la comida picante, el té, el café y las bebidas calientes. Si notas que alguno te provoca rojeces, prueba a limitarlo",
       "no_se_promete": "Que evitarlos haga desaparecer las rojeces. Extenderlo de la rosácea a toda piel sensible es una extrapolación",
-      "niveles": ["B", "C"],
+      "niveles": [
+        "B",
+        "C"
+      ],
       "nota_niveles": "B en rosácea, C en piel sensible",
-      "fuentes": ["MARTINEZ-2016"]
+      "fuentes": [
+        "MARTINEZ-2016"
+      ]
     }
   },
-
   "que_limitar": [
-    { "que": "Tabaco", "por_que": "Arrugas y envejecimiento prematuro; sin cantidad segura", "niveles": ["B"] },
-    { "que": "Alcohol", "por_que": "Sin consumo seguro; asociado a rosácea y acné", "niveles": ["S", "B"] },
-    { "que": "Dulces, bollería, refrescos y ultraprocesados", "por_que": "Carga glucémica alta, asociada al acné", "niveles": ["B"] },
-    { "que": "Fritos y comida rápida", "por_que": "Relación con el acné menos sólida", "niveles": ["C"] }
+    {
+      "que": "Tabaco",
+      "por_que": "Arrugas y envejecimiento prematuro; sin cantidad segura",
+      "niveles": [
+        "B"
+      ]
+    },
+    {
+      "que": "Alcohol",
+      "por_que": "Sin consumo seguro; asociado a rosácea y acné",
+      "niveles": [
+        "S",
+        "B"
+      ]
+    },
+    {
+      "que": "Dulces, bollería, refrescos y ultraprocesados",
+      "por_que": "Carga glucémica alta, asociada al acné",
+      "niveles": [
+        "B"
+      ]
+    },
+    {
+      "que": "Fritos y comida rápida",
+      "por_que": "Relación con el acné menos sólida",
+      "niveles": [
+        "C"
+      ]
+    }
   ],
   "nota_suplementos": "La web no recomienda suplementos, aunque alguna fuente los cite. La UE rechazó la declaración que relacionaba el ácido hialurónico con el agua de la piel (Reglamento (UE) 1066/2013)",
-
   "menu_semanal": {
     "aviso": "Estas recomendaciones por tipo de piel son orientativas. No hay estudios que demuestren que una dieta distinta para cada tipo de piel mejore su aspecto. No sustituyen el consejo de un profesional.",
     "platos": {
-      "PL-01": { "nombre": "Tostada de pan integral con tomate rallado y aceite de oliva virgen extra", "nutrientes": ["Niacina", "Vitamina C"], "foto": "img/platos/PL-01.webp" },
-      "PL-02": { "nombre": "Yogur natural con nueces y kiwi", "nutrientes": ["Yodo", "Biotina", "Vitamina C", "Cobre"], "foto": "img/platos/PL-02.webp" },
-      "PL-03": { "nombre": "Porridge de avena con fresas y semillas de calabaza", "nutrientes": ["Zinc", "Vitamina C"], "foto": "img/platos/PL-03.webp" },
-      "PL-04": { "nombre": "Tostada de pan integral con aguacate", "nutrientes": ["Niacina", "Biotina"], "foto": "img/platos/PL-04.webp" },
-      "PL-05": { "nombre": "Yogur natural con arándanos y almendras", "nutrientes": ["Yodo", "Cobre", "Vitamina C"], "foto": "img/platos/PL-05.webp" },
-      "PL-06": { "nombre": "Pan integral con queso fresco y rodajas de tomate", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-06.webp" },
-      "PL-07": { "nombre": "Revuelto de huevo con espinacas", "nutrientes": ["Biotina", "Vitamina A", "Niacina"], "foto": "img/platos/PL-07.webp" },
-      "PL-08": { "nombre": "Tostada de pan integral con hummus", "nutrientes": ["Zinc", "Cobre"], "foto": "img/platos/PL-08.webp" },
-      "PL-09": { "nombre": "Bol de fruta de temporada con frutos secos", "nutrientes": ["Vitamina C", "Cobre"], "foto": "img/platos/PL-09.webp" },
-      "PL-10": { "nombre": "Lentejas estofadas con verduras", "nutrientes": ["Zinc", "Biotina", "Cobre", "Niacina"], "foto": "img/platos/PL-10.webp" },
-      "PL-11": { "nombre": "Salmón al horno con brócoli", "nutrientes": ["Niacina", "Vitamina C", "Yodo"], "foto": "img/platos/PL-11.webp" },
-      "PL-12": { "nombre": "Pechuga de pollo a la plancha con ensalada variada", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-12.webp" },
-      "PL-13": { "nombre": "Sardinas a la plancha con pimiento asado", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-13.webp" },
-      "PL-14": { "nombre": "Garbanzos salteados con espinacas", "nutrientes": ["Zinc", "Biotina", "Vitamina A", "Cobre"], "foto": "img/platos/PL-14.webp" },
-      "PL-15": { "nombre": "Merluza al horno con verduras", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-15.webp" },
-      "PL-16": { "nombre": "Alubias blancas con verduras", "nutrientes": ["Zinc", "Cobre", "Biotina"], "foto": "img/platos/PL-16.webp" },
-      "PL-17": { "nombre": "Caballa al horno con ensalada", "nutrientes": ["Niacina", "Yodo"], "foto": "img/platos/PL-17.webp" },
-      "PL-18": { "nombre": "Pollo al horno con boniato", "nutrientes": ["Niacina", "Vitamina A"], "foto": "img/platos/PL-18.webp" },
-      "PL-19": { "nombre": "Ensalada de legumbres con atún", "nutrientes": ["Zinc", "Niacina", "Yodo", "Biotina"], "foto": "img/platos/PL-19.webp" },
-      "PL-20": { "nombre": "Estofado de ternera con zanahoria", "nutrientes": ["Zinc", "Niacina", "Vitamina A"], "foto": "img/platos/PL-20.webp" },
-      "PL-21": { "nombre": "Tortilla de calabacín con ensalada", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-21.webp" },
-      "PL-22": { "nombre": "Paella de verduras", "nutrientes": ["Vitamina A", "Vitamina C"], "foto": "img/platos/PL-22.webp" },
-      "PL-23": { "nombre": "Crema de calabaza con semillas de calabaza", "nutrientes": ["Vitamina A", "Zinc", "Cobre"], "foto": "img/platos/PL-23.webp" },
-      "PL-24": { "nombre": "Tortilla francesa con ensalada verde", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-24.webp" },
-      "PL-25": { "nombre": "Merluza a la plancha con verduras al vapor", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-25.webp" },
-      "PL-26": { "nombre": "Ensalada de tomate, pepino y queso fresco", "nutrientes": ["Vitamina C", "Yodo"], "foto": "img/platos/PL-26.webp" },
-      "PL-27": { "nombre": "Crema de zanahoria", "nutrientes": ["Vitamina A"], "foto": "img/platos/PL-27.webp" },
-      "PL-28": { "nombre": "Revuelto de espárragos trigueros", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-28.webp" },
-      "PL-29": { "nombre": "Sopa de verduras con garbanzos", "nutrientes": ["Zinc", "Cobre", "Vitamina C", "Vitamina A"], "foto": "img/platos/PL-29.webp" },
-      "PL-30": { "nombre": "Pavo a la plancha con ensalada", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-30.webp" },
-      "PL-31": { "nombre": "Huevos al horno con pisto", "nutrientes": ["Biotina", "Vitamina A", "Vitamina C"], "foto": "img/platos/PL-31.webp" },
-      "PL-32": { "nombre": "Ensalada de quinoa con verduras", "nutrientes": ["Zinc", "Vitamina C", "Cobre"], "foto": "img/platos/PL-32.webp" },
-      "PL-33": { "nombre": "Crema de brócoli", "nutrientes": ["Vitamina C"], "foto": "img/platos/PL-33.webp" },
-      "PL-34": { "nombre": "Calabacín relleno de verduras y queso", "nutrientes": ["Vitamina A", "Yodo", "Vitamina C"], "foto": "img/platos/PL-34.webp" },
-      "PL-35": { "nombre": "Ensalada de espinacas con nueces y pasas", "nutrientes": ["Vitamina A", "Cobre", "Biotina"], "foto": "img/platos/PL-35.webp" },
-      "PL-36": { "nombre": "Tostada integral con crema de cacahuete y plátano", "nutrientes": ["Niacina", "Zinc"], "foto": "img/platos/PL-36.webp" },
-      "PL-37": { "nombre": "Gachas de avena con manzana rallada y canela", "nutrientes": ["Niacina", "Zinc"], "foto": "img/platos/PL-37.webp" },
-      "PL-38": { "nombre": "Yogur natural con granada y pipas de girasol", "nutrientes": ["Yodo", "Vitamina C", "Zinc"], "foto": "img/platos/PL-38.webp" },
-      "PL-39": { "nombre": "Tortitas de avena con fresas", "nutrientes": ["Zinc", "Vitamina C"], "foto": "img/platos/PL-39.webp" },
-      "PL-40": { "nombre": "Tostada integral con ricotta y rodajas de pera", "nutrientes": ["Yodo", "Biotina"], "foto": "img/platos/PL-40.webp" },
-      "PL-41": { "nombre": "Atún a la plancha con pimientos asados", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-41.webp" },
-      "PL-42": { "nombre": "Estofado de alubias rojas con verduras", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-42.webp" },
-      "PL-43": { "nombre": "Trucha al horno con espárragos", "nutrientes": ["Niacina", "Vitamina C", "Biotina"], "foto": "img/platos/PL-43.webp" },
-      "PL-44": { "nombre": "Ensalada de garbanzos con pimiento y pepino", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-44.webp" },
-      "PL-45": { "nombre": "Dorada al horno con patata y cebolla", "nutrientes": ["Yodo", "Niacina"], "foto": "img/platos/PL-45.webp" },
-      "PL-46": { "nombre": "Guiso de verduras con huevo escalfado", "nutrientes": ["Biotina", "Vitamina A", "Vitamina C"], "foto": "img/platos/PL-46.webp" },
-      "PL-47": { "nombre": "Arroz integral con pollo y verduras", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-47.webp" },
-      "PL-48": { "nombre": "Crema de lentejas rojas con zanahoria", "nutrientes": ["Zinc", "Vitamina A", "Cobre"], "foto": "img/platos/PL-48.webp" },
-      "PL-49": { "nombre": "Boquerones al horno con ensalada", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-49.webp" },
-      "PL-50": { "nombre": "Ensalada de lentejas con zanahoria y tomate", "nutrientes": ["Zinc", "Vitamina A", "Vitamina C", "Cobre"], "foto": "img/platos/PL-50.webp" },
-      "PL-51": { "nombre": "Revuelto de champiñones con tostada integral", "nutrientes": ["Biotina", "Niacina"], "foto": "img/platos/PL-51.webp" },
-      "PL-52": { "nombre": "Gazpacho con huevo duro", "nutrientes": ["Vitamina C", "Biotina", "Vitamina A"], "foto": "img/platos/PL-52.webp" },
-      "PL-53": { "nombre": "Berenjenas rellenas de verduras", "nutrientes": ["Vitamina C", "Vitamina A"], "foto": "img/platos/PL-53.webp" },
-      "PL-54": { "nombre": "Pimientos rellenos de arroz integral y verduras", "nutrientes": ["Vitamina C", "Vitamina A", "Niacina"], "foto": "img/platos/PL-54.webp" },
-      "PL-55": { "nombre": "Ensalada templada de alubias blancas con tomate", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-55.webp" }
+      "PL-01": {
+        "nombre": "Tostada de pan integral con tomate rallado y aceite de oliva virgen extra",
+        "nutrientes": [
+          "Niacina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-01.webp"
+      },
+      "PL-02": {
+        "nombre": "Yogur natural con nueces y kiwi",
+        "nutrientes": [
+          "Yodo",
+          "Biotina",
+          "Vitamina C",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-02.webp"
+      },
+      "PL-03": {
+        "nombre": "Porridge de avena con fresas y semillas de calabaza",
+        "nutrientes": [
+          "Zinc",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-03.webp"
+      },
+      "PL-04": {
+        "nombre": "Tostada de pan integral con aguacate",
+        "nutrientes": [
+          "Niacina",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-04.webp"
+      },
+      "PL-05": {
+        "nombre": "Yogur natural con arándanos y almendras",
+        "nutrientes": [
+          "Yodo",
+          "Cobre",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-05.webp"
+      },
+      "PL-06": {
+        "nombre": "Pan integral con queso fresco y rodajas de tomate",
+        "nutrientes": [
+          "Yodo",
+          "Niacina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-06.webp"
+      },
+      "PL-07": {
+        "nombre": "Revuelto de huevo con espinacas",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina A",
+          "Niacina"
+        ],
+        "foto": "img/platos/PL-07.webp"
+      },
+      "PL-08": {
+        "nombre": "Tostada de pan integral con hummus",
+        "nutrientes": [
+          "Zinc",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-08.webp"
+      },
+      "PL-09": {
+        "nombre": "Bol de fruta de temporada con frutos secos",
+        "nutrientes": [
+          "Vitamina C",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-09.webp"
+      },
+      "PL-10": {
+        "nombre": "Lentejas estofadas con verduras",
+        "nutrientes": [
+          "Zinc",
+          "Biotina",
+          "Cobre",
+          "Niacina"
+        ],
+        "foto": "img/platos/PL-10.webp"
+      },
+      "PL-11": {
+        "nombre": "Salmón al horno con brócoli",
+        "nutrientes": [
+          "Niacina",
+          "Vitamina C",
+          "Yodo"
+        ],
+        "foto": "img/platos/PL-11.webp"
+      },
+      "PL-12": {
+        "nombre": "Pechuga de pollo a la plancha con ensalada variada",
+        "nutrientes": [
+          "Niacina",
+          "Zinc",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-12.webp"
+      },
+      "PL-13": {
+        "nombre": "Sardinas a la plancha con pimiento asado",
+        "nutrientes": [
+          "Niacina",
+          "Yodo",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-13.webp"
+      },
+      "PL-14": {
+        "nombre": "Garbanzos salteados con espinacas",
+        "nutrientes": [
+          "Zinc",
+          "Biotina",
+          "Vitamina A",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-14.webp"
+      },
+      "PL-15": {
+        "nombre": "Merluza al horno con verduras",
+        "nutrientes": [
+          "Yodo",
+          "Niacina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-15.webp"
+      },
+      "PL-16": {
+        "nombre": "Alubias blancas con verduras",
+        "nutrientes": [
+          "Zinc",
+          "Cobre",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-16.webp"
+      },
+      "PL-17": {
+        "nombre": "Caballa al horno con ensalada",
+        "nutrientes": [
+          "Niacina",
+          "Yodo"
+        ],
+        "foto": "img/platos/PL-17.webp"
+      },
+      "PL-18": {
+        "nombre": "Pollo al horno con boniato",
+        "nutrientes": [
+          "Niacina",
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-18.webp"
+      },
+      "PL-19": {
+        "nombre": "Ensalada de legumbres con atún",
+        "nutrientes": [
+          "Zinc",
+          "Niacina",
+          "Yodo",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-19.webp"
+      },
+      "PL-20": {
+        "nombre": "Estofado de ternera con zanahoria",
+        "nutrientes": [
+          "Zinc",
+          "Niacina",
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-20.webp"
+      },
+      "PL-21": {
+        "nombre": "Tortilla de calabacín con ensalada",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-21.webp"
+      },
+      "PL-22": {
+        "nombre": "Paella de verduras",
+        "nutrientes": [
+          "Vitamina A",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-22.webp"
+      },
+      "PL-23": {
+        "nombre": "Crema de calabaza con semillas de calabaza",
+        "nutrientes": [
+          "Vitamina A",
+          "Zinc",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-23.webp"
+      },
+      "PL-24": {
+        "nombre": "Tortilla francesa con ensalada verde",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-24.webp"
+      },
+      "PL-25": {
+        "nombre": "Merluza a la plancha con verduras al vapor",
+        "nutrientes": [
+          "Yodo",
+          "Niacina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-25.webp"
+      },
+      "PL-26": {
+        "nombre": "Ensalada de tomate, pepino y queso fresco",
+        "nutrientes": [
+          "Vitamina C",
+          "Yodo"
+        ],
+        "foto": "img/platos/PL-26.webp"
+      },
+      "PL-27": {
+        "nombre": "Crema de zanahoria",
+        "nutrientes": [
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-27.webp"
+      },
+      "PL-28": {
+        "nombre": "Revuelto de espárragos trigueros",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-28.webp"
+      },
+      "PL-29": {
+        "nombre": "Sopa de verduras con garbanzos",
+        "nutrientes": [
+          "Zinc",
+          "Cobre",
+          "Vitamina C",
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-29.webp"
+      },
+      "PL-30": {
+        "nombre": "Pavo a la plancha con ensalada",
+        "nutrientes": [
+          "Niacina",
+          "Zinc",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-30.webp"
+      },
+      "PL-31": {
+        "nombre": "Huevos al horno con pisto",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina A",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-31.webp"
+      },
+      "PL-32": {
+        "nombre": "Ensalada de quinoa con verduras",
+        "nutrientes": [
+          "Zinc",
+          "Vitamina C",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-32.webp"
+      },
+      "PL-33": {
+        "nombre": "Crema de brócoli",
+        "nutrientes": [
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-33.webp"
+      },
+      "PL-34": {
+        "nombre": "Calabacín relleno de verduras y queso",
+        "nutrientes": [
+          "Vitamina A",
+          "Yodo",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-34.webp"
+      },
+      "PL-35": {
+        "nombre": "Ensalada de espinacas con nueces y pasas",
+        "nutrientes": [
+          "Vitamina A",
+          "Cobre",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-35.webp"
+      },
+      "PL-36": {
+        "nombre": "Tostada integral con crema de cacahuete y plátano",
+        "nutrientes": [
+          "Niacina",
+          "Zinc"
+        ],
+        "foto": "img/platos/PL-36.webp"
+      },
+      "PL-37": {
+        "nombre": "Gachas de avena con manzana rallada y canela",
+        "nutrientes": [
+          "Niacina",
+          "Zinc"
+        ],
+        "foto": "img/platos/PL-37.webp"
+      },
+      "PL-38": {
+        "nombre": "Yogur natural con granada y pipas de girasol",
+        "nutrientes": [
+          "Yodo",
+          "Vitamina C",
+          "Zinc"
+        ],
+        "foto": "img/platos/PL-38.webp"
+      },
+      "PL-39": {
+        "nombre": "Tortitas de avena con fresas",
+        "nutrientes": [
+          "Zinc",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-39.webp"
+      },
+      "PL-40": {
+        "nombre": "Tostada integral con ricotta y rodajas de pera",
+        "nutrientes": [
+          "Yodo",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-40.webp"
+      },
+      "PL-41": {
+        "nombre": "Atún a la plancha con pimientos asados",
+        "nutrientes": [
+          "Niacina",
+          "Yodo",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-41.webp"
+      },
+      "PL-42": {
+        "nombre": "Estofado de alubias rojas con verduras",
+        "nutrientes": [
+          "Zinc",
+          "Cobre",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-42.webp"
+      },
+      "PL-43": {
+        "nombre": "Trucha al horno con espárragos",
+        "nutrientes": [
+          "Niacina",
+          "Vitamina C",
+          "Biotina"
+        ],
+        "foto": "img/platos/PL-43.webp"
+      },
+      "PL-44": {
+        "nombre": "Ensalada de garbanzos con pimiento y pepino",
+        "nutrientes": [
+          "Zinc",
+          "Cobre",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-44.webp"
+      },
+      "PL-45": {
+        "nombre": "Dorada al horno con patata y cebolla",
+        "nutrientes": [
+          "Yodo",
+          "Niacina"
+        ],
+        "foto": "img/platos/PL-45.webp"
+      },
+      "PL-46": {
+        "nombre": "Guiso de verduras con huevo escalfado",
+        "nutrientes": [
+          "Biotina",
+          "Vitamina A",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-46.webp"
+      },
+      "PL-47": {
+        "nombre": "Arroz integral con pollo y verduras",
+        "nutrientes": [
+          "Niacina",
+          "Zinc",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-47.webp"
+      },
+      "PL-48": {
+        "nombre": "Crema de lentejas rojas con zanahoria",
+        "nutrientes": [
+          "Zinc",
+          "Vitamina A",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-48.webp"
+      },
+      "PL-49": {
+        "nombre": "Boquerones al horno con ensalada",
+        "nutrientes": [
+          "Niacina",
+          "Yodo",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-49.webp"
+      },
+      "PL-50": {
+        "nombre": "Ensalada de lentejas con zanahoria y tomate",
+        "nutrientes": [
+          "Zinc",
+          "Vitamina A",
+          "Vitamina C",
+          "Cobre"
+        ],
+        "foto": "img/platos/PL-50.webp"
+      },
+      "PL-51": {
+        "nombre": "Revuelto de champiñones con tostada integral",
+        "nutrientes": [
+          "Biotina",
+          "Niacina"
+        ],
+        "foto": "img/platos/PL-51.webp"
+      },
+      "PL-52": {
+        "nombre": "Gazpacho con huevo duro",
+        "nutrientes": [
+          "Vitamina C",
+          "Biotina",
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-52.webp"
+      },
+      "PL-53": {
+        "nombre": "Berenjenas rellenas de verduras",
+        "nutrientes": [
+          "Vitamina C",
+          "Vitamina A"
+        ],
+        "foto": "img/platos/PL-53.webp"
+      },
+      "PL-54": {
+        "nombre": "Pimientos rellenos de arroz integral y verduras",
+        "nutrientes": [
+          "Vitamina C",
+          "Vitamina A",
+          "Niacina"
+        ],
+        "foto": "img/platos/PL-54.webp"
+      },
+      "PL-55": {
+        "nombre": "Ensalada templada de alubias blancas con tomate",
+        "nutrientes": [
+          "Zinc",
+          "Cobre",
+          "Vitamina C"
+        ],
+        "foto": "img/platos/PL-55.webp"
+      }
     },
     "por_tipo": {
-      "seca": { "dias": [
-        { "dia": "Lunes", "desayuno": "PL-04", "comida": "PL-13", "cena": "PL-23" },
-        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-10", "cena": "PL-35" },
-        { "dia": "Miércoles", "desayuno": "PL-03", "comida": "PL-11", "cena": "PL-27" },
-        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-46", "cena": "PL-49" },
-        { "dia": "Viernes", "desayuno": "PL-39", "comida": "PL-17", "cena": "PL-52" },
-        { "dia": "Sábado", "desayuno": "PL-01", "comida": "PL-18", "cena": "PL-24" },
-        { "dia": "Domingo", "desayuno": "PL-09", "comida": "PL-16", "cena": "PL-55" }
-      ]},
-      "grasa": { "dias": [
-        { "dia": "Lunes", "desayuno": "PL-08", "comida": "PL-14", "cena": "PL-25" },
-        { "dia": "Martes", "desayuno": "PL-05", "comida": "PL-19", "cena": "PL-30" },
-        { "dia": "Miércoles", "desayuno": "PL-01", "comida": "PL-15", "cena": "PL-33" },
-        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-42", "cena": "PL-50" },
-        { "dia": "Viernes", "desayuno": "PL-03", "comida": "PL-44", "cena": "PL-31" },
-        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-12", "cena": "PL-29" },
-        { "dia": "Domingo", "desayuno": "PL-36", "comida": "PL-22", "cena": "PL-54" }
-      ]},
-      "mixta": { "dias": [
-        { "dia": "Lunes", "desayuno": "PL-40", "comida": "PL-41", "cena": "PL-32" },
-        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-43", "cena": "PL-34" },
-        { "dia": "Miércoles", "desayuno": "PL-05", "comida": "PL-45", "cena": "PL-27" },
-        { "dia": "Jueves", "desayuno": "PL-38", "comida": "PL-47", "cena": "PL-53" },
-        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-48", "cena": "PL-26" },
-        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-20", "cena": "PL-50" },
-        { "dia": "Domingo", "desayuno": "PL-37", "comida": "PL-21", "cena": "PL-28" }
-      ]}
+      "seca": {
+        "dias": [
+          {
+            "dia": "Lunes",
+            "desayuno": "PL-04",
+            "comida": "PL-13",
+            "cena": "PL-23"
+          },
+          {
+            "dia": "Martes",
+            "desayuno": "PL-02",
+            "comida": "PL-10",
+            "cena": "PL-35"
+          },
+          {
+            "dia": "Miércoles",
+            "desayuno": "PL-03",
+            "comida": "PL-11",
+            "cena": "PL-27"
+          },
+          {
+            "dia": "Jueves",
+            "desayuno": "PL-07",
+            "comida": "PL-46",
+            "cena": "PL-49"
+          },
+          {
+            "dia": "Viernes",
+            "desayuno": "PL-39",
+            "comida": "PL-17",
+            "cena": "PL-52"
+          },
+          {
+            "dia": "Sábado",
+            "desayuno": "PL-01",
+            "comida": "PL-18",
+            "cena": "PL-24"
+          },
+          {
+            "dia": "Domingo",
+            "desayuno": "PL-09",
+            "comida": "PL-16",
+            "cena": "PL-55"
+          }
+        ]
+      },
+      "grasa": {
+        "dias": [
+          {
+            "dia": "Lunes",
+            "desayuno": "PL-08",
+            "comida": "PL-14",
+            "cena": "PL-25"
+          },
+          {
+            "dia": "Martes",
+            "desayuno": "PL-05",
+            "comida": "PL-19",
+            "cena": "PL-30"
+          },
+          {
+            "dia": "Miércoles",
+            "desayuno": "PL-01",
+            "comida": "PL-15",
+            "cena": "PL-33"
+          },
+          {
+            "dia": "Jueves",
+            "desayuno": "PL-07",
+            "comida": "PL-42",
+            "cena": "PL-50"
+          },
+          {
+            "dia": "Viernes",
+            "desayuno": "PL-03",
+            "comida": "PL-44",
+            "cena": "PL-31"
+          },
+          {
+            "dia": "Sábado",
+            "desayuno": "PL-06",
+            "comida": "PL-12",
+            "cena": "PL-29"
+          },
+          {
+            "dia": "Domingo",
+            "desayuno": "PL-36",
+            "comida": "PL-22",
+            "cena": "PL-54"
+          }
+        ]
+      },
+      "mixta": {
+        "dias": [
+          {
+            "dia": "Lunes",
+            "desayuno": "PL-40",
+            "comida": "PL-41",
+            "cena": "PL-32"
+          },
+          {
+            "dia": "Martes",
+            "desayuno": "PL-02",
+            "comida": "PL-43",
+            "cena": "PL-34"
+          },
+          {
+            "dia": "Miércoles",
+            "desayuno": "PL-05",
+            "comida": "PL-45",
+            "cena": "PL-27"
+          },
+          {
+            "dia": "Jueves",
+            "desayuno": "PL-38",
+            "comida": "PL-47",
+            "cena": "PL-53"
+          },
+          {
+            "dia": "Viernes",
+            "desayuno": "PL-09",
+            "comida": "PL-48",
+            "cena": "PL-26"
+          },
+          {
+            "dia": "Sábado",
+            "desayuno": "PL-06",
+            "comida": "PL-20",
+            "cena": "PL-50"
+          },
+          {
+            "dia": "Domingo",
+            "desayuno": "PL-37",
+            "comida": "PL-21",
+            "cena": "PL-28"
+          }
+        ]
+      }
     },
     "por_que_plato": {
       "seca": {
@@ -783,90 +1764,471 @@
       }
     },
     "ajustes_sensible": [
-      { "texto": "Si un plato lleva especias picantes, sírvelo sin ellas", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
-      { "texto": "Deja enfriar las bebidas calientes antes de tomarlas", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
-      { "texto": "Si algún alimento te provoca rojeces, anótalo y prueba a limitarlo", "niveles": ["C"], "fuentes": [] }
+      {
+        "texto": "Si un plato lleva especias picantes, sírvelo sin ellas",
+        "niveles": [
+          "B",
+          "C"
+        ],
+        "fuentes": [
+          "MARTINEZ-2016"
+        ]
+      },
+      {
+        "texto": "Deja enfriar las bebidas calientes antes de tomarlas",
+        "niveles": [
+          "B",
+          "C"
+        ],
+        "fuentes": [
+          "MARTINEZ-2016"
+        ]
+      },
+      {
+        "texto": "Si algún alimento te provoca rojeces, anótalo y prueba a limitarlo",
+        "niveles": [
+          "C"
+        ],
+        "fuentes": []
+      }
     ],
     "cambios_por_habito": [
-      { "pregunta": "Q-H1", "desde_puntos": 1, "texto": "Aumenta los alimentos ricos en vitamina C: más cítricos, pimiento, kiwi y fresas", "niveles": ["A", "P"], "fuentes": ["REG-432-2012"] },
-      { "pregunta": "Q-H6", "desde_puntos": 1, "texto": "Añade una ración extra de verdura en la comida y en la cena", "niveles": ["S", "P"], "fuentes": ["AESAN-2022"] },
-      { "pregunta": "Q-H7", "desde_puntos": 1, "texto": "Sustituye los postres dulces por fruta; cambia refrescos por agua", "niveles": ["B", "P"], "fuentes": ["ACNE-REV-2022"] },
-      { "pregunta": "Q-H9", "desde_puntos": 1, "texto": "Añade un vaso de agua en cada comida y entre horas", "niveles": ["B", "P"], "fuentes": ["AGUA-REV-2018"] }
+      {
+        "pregunta": "Q-H1",
+        "desde_puntos": 1,
+        "texto": "Aumenta los alimentos ricos en vitamina C: más cítricos, pimiento, kiwi y fresas",
+        "niveles": [
+          "A",
+          "P"
+        ],
+        "fuentes": [
+          "REG-432-2012"
+        ]
+      },
+      {
+        "pregunta": "Q-H6",
+        "desde_puntos": 1,
+        "texto": "Añade una ración extra de verdura en la comida y en la cena",
+        "niveles": [
+          "S",
+          "P"
+        ],
+        "fuentes": [
+          "AESAN-2022"
+        ]
+      },
+      {
+        "pregunta": "Q-H7",
+        "desde_puntos": 1,
+        "texto": "Sustituye los postres dulces por fruta; cambia refrescos por agua",
+        "niveles": [
+          "B",
+          "P"
+        ],
+        "fuentes": [
+          "ACNE-REV-2022"
+        ]
+      },
+      {
+        "pregunta": "Q-H9",
+        "desde_puntos": 1,
+        "texto": "Añade un vaso de agua en cada comida y entre horas",
+        "niveles": [
+          "B",
+          "P"
+        ],
+        "fuentes": [
+          "AGUA-REV-2018"
+        ]
+      }
     ]
   },
-
   "recomendaciones_por_tipo": {
     "seca": {
       "priorizar": [
-        { "alimento": "Pescado azul (sardinas, caballa, salmón)", "por_que": "El omega-3 se asocia con la función de barrera de la piel en algunos estudios", "niveles": ["P"], "fuentes": [] },
-        { "alimento": "Frutos secos y semillas", "por_que": "Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
-        { "alimento": "Aceite de oliva virgen extra", "por_que": "Grasa principal de la dieta mediterránea", "niveles": ["B"], "fuentes": ["MEDIT-2025"] },
-        { "alimento": "Alimentos ricos en vitamina A (zanahoria, boniato, espinacas)", "por_que": "«La vitamina A contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
-        { "alimento": "Agua", "por_que": "Puede aumentar un poco el contenido de agua de la capa más superficial de la piel", "niveles": ["B"], "fuentes": ["AGUA-REV-2018"] }
+        {
+          "alimento": "Pescado azul (sardinas, caballa, salmón)",
+          "por_que": "El omega-3 se asocia con la función de barrera de la piel en algunos estudios",
+          "niveles": [
+            "P"
+          ],
+          "fuentes": []
+        },
+        {
+          "alimento": "Frutos secos y semillas",
+          "por_que": "Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales»",
+          "niveles": [
+            "A"
+          ],
+          "fuentes": [
+            "REG-432-2012"
+          ],
+          "declaracion_literal": true
+        },
+        {
+          "alimento": "Aceite de oliva virgen extra",
+          "por_que": "Grasa principal de la dieta mediterránea",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "MEDIT-2025"
+          ]
+        },
+        {
+          "alimento": "Alimentos ricos en vitamina A (zanahoria, boniato, espinacas)",
+          "por_que": "«La vitamina A contribuye al mantenimiento de la piel en condiciones normales»",
+          "niveles": [
+            "A"
+          ],
+          "fuentes": [
+            "REG-432-2012"
+          ],
+          "declaracion_literal": true
+        },
+        {
+          "alimento": "Agua",
+          "por_que": "Puede aumentar un poco el contenido de agua de la capa más superficial de la piel",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "AGUA-REV-2018"
+          ]
+        }
       ],
       "moderar": [
-        { "alimento": "Alcohol", "por_que": "Sin consumo seguro; algunas fuentes lo asocian con deshidratación", "niveles": ["S"], "fuentes": ["SANIDAD-ALCOHOL"] }
+        {
+          "alimento": "Alcohol",
+          "por_que": "Sin consumo seguro; algunas fuentes lo asocian con deshidratación",
+          "niveles": [
+            "S"
+          ],
+          "fuentes": [
+            "SANIDAD-ALCOHOL"
+          ]
+        }
       ]
     },
     "grasa": {
       "priorizar": [
-        { "alimento": "Legumbres y cereales integrales", "por_que": "Carga glucémica baja; la carga glucémica alta se asocia con el acné y su gravedad", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
-        { "alimento": "Alimentos ricos en zinc (marisco, semillas, legumbres)", "por_que": "«El zinc contribuye al mantenimiento de la piel en condiciones normales». Algunas fuentes sugieren que niveles bajos de zinc se asocian con el acné", "niveles": ["A", "C"], "fuentes": ["REG-432-2012", "MARTINEZ-2016"], "declaracion_literal": true },
-        { "alimento": "Verduras y fruta", "por_que": "Vitaminas y antioxidantes de la dieta base", "niveles": ["A", "S"], "fuentes": ["REG-432-2012", "AESAN-2022"] }
+        {
+          "alimento": "Legumbres y cereales integrales",
+          "por_que": "Carga glucémica baja; la carga glucémica alta se asocia con el acné y su gravedad",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "ACNE-REV-2022"
+          ]
+        },
+        {
+          "alimento": "Alimentos ricos en zinc (marisco, semillas, legumbres)",
+          "por_que": "«El zinc contribuye al mantenimiento de la piel en condiciones normales». Algunas fuentes sugieren que niveles bajos de zinc se asocian con el acné",
+          "niveles": [
+            "A",
+            "C"
+          ],
+          "fuentes": [
+            "REG-432-2012",
+            "MARTINEZ-2016"
+          ],
+          "declaracion_literal": true
+        },
+        {
+          "alimento": "Verduras y fruta",
+          "por_que": "Vitaminas y antioxidantes de la dieta base",
+          "niveles": [
+            "A",
+            "S"
+          ],
+          "fuentes": [
+            "REG-432-2012",
+            "AESAN-2022"
+          ]
+        }
       ],
       "moderar": [
-        { "alimento": "Dulces, bollería, refrescos y ultraprocesados", "por_que": "Carga glucémica alta, asociada al acné", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
-        { "alimento": "Fritos y comida rápida", "por_que": "Relación con el acné, aunque con menos evidencia que el azúcar", "niveles": ["C"], "fuentes": ["MARTINEZ-2016"] }
+        {
+          "alimento": "Dulces, bollería, refrescos y ultraprocesados",
+          "por_que": "Carga glucémica alta, asociada al acné",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "ACNE-REV-2022"
+          ]
+        },
+        {
+          "alimento": "Fritos y comida rápida",
+          "por_que": "Relación con el acné, aunque con menos evidencia que el azúcar",
+          "niveles": [
+            "C"
+          ],
+          "fuentes": [
+            "MARTINEZ-2016"
+          ]
+        }
       ]
     },
     "mixta": {
       "priorizar": [
-        { "alimento": "Dieta base completa", "por_que": "No hay estudios de dieta por zonas de la cara", "niveles": ["P"], "fuentes": [] },
-        { "alimento": "Legumbres y cereales integrales", "por_que": "Carga glucémica baja, útil para la zona grasa", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
-        { "alimento": "Pescado azul", "por_que": "Omega-3 para la función de barrera de la piel, útil para la zona seca", "niveles": ["P"], "fuentes": [] }
+        {
+          "alimento": "Dieta base completa",
+          "por_que": "No hay estudios de dieta por zonas de la cara",
+          "niveles": [
+            "P"
+          ],
+          "fuentes": []
+        },
+        {
+          "alimento": "Legumbres y cereales integrales",
+          "por_que": "Carga glucémica baja, útil para la zona grasa",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "ACNE-REV-2022"
+          ]
+        },
+        {
+          "alimento": "Pescado azul",
+          "por_que": "Omega-3 para la función de barrera de la piel, útil para la zona seca",
+          "niveles": [
+            "P"
+          ],
+          "fuentes": []
+        }
       ],
       "moderar": [
-        { "alimento": "Dulces y ultraprocesados", "por_que": "Carga glucémica alta", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] }
+        {
+          "alimento": "Dulces y ultraprocesados",
+          "por_que": "Carga glucémica alta",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "ACNE-REV-2022"
+          ]
+        }
       ]
     },
     "sensible": {
       "priorizar": [],
       "moderar": [
-        { "alimento": "Comida picante", "por_que": "Descrito como desencadenante de rojeces en la rosácea", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
-        { "alimento": "Alcohol y tabaco", "por_que": "Desencadenantes de rojeces en la rosácea", "niveles": ["B"], "fuentes": ["MARTINEZ-2016"] },
-        { "alimento": "Bebidas muy calientes (té, café)", "por_que": "Descritas como desencadenantes de rojeces en la rosácea", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] }
+        {
+          "alimento": "Comida picante",
+          "por_que": "Descrito como desencadenante de rojeces en la rosácea",
+          "niveles": [
+            "B",
+            "C"
+          ],
+          "fuentes": [
+            "MARTINEZ-2016"
+          ]
+        },
+        {
+          "alimento": "Alcohol y tabaco",
+          "por_que": "Desencadenantes de rojeces en la rosácea",
+          "niveles": [
+            "B"
+          ],
+          "fuentes": [
+            "MARTINEZ-2016"
+          ]
+        },
+        {
+          "alimento": "Bebidas muy calientes (té, café)",
+          "por_que": "Descritas como desencadenantes de rojeces en la rosácea",
+          "niveles": [
+            "B",
+            "C"
+          ],
+          "fuentes": [
+            "MARTINEZ-2016"
+          ]
+        }
       ]
     }
   },
-
   "fuentes": {
-    "CLEVELAND": { "texto": "Cleveland Clinic, tipos de piel", "url": "https://health.clevelandclinic.org/understanding-skin-types", "europea": false },
-    "BAUMANN": { "texto": "J Cosmet Sci, sistema de Baumann", "url": "https://library.scconline.org/v075n05/86", "europea": false },
-    "UAB": { "texto": "Universidad de Alabama en Birmingham (UAB), cuidado según el tipo de piel", "url": "https://www.uab.edu/news/news-you-can-use/how-to-approach-skin-care-according-to-your-skin-type", "europea": false },
-    "TABACO-REV": { "texto": "Revisión sobre tabaco y piel", "url": "https://link.springer.com/doi/10.1007/s10227-005-0020-8" },
-    "ASH": { "texto": "ASH, cómo afecta el tabaco al aspecto (Reino Unido)", "url": "https://ash.org.uk/resources/view/how-smoking-affects-the-way-you-look" },
-    "SCHEER": { "texto": "Comité científico de la Comisión Europea (SCHEER), dictamen sobre camas solares", "url": "https://health.ec.europa.eu/scientific-committees/easy-read-summaries-scientific-opinions/7-conclusions_es", "europea": true },
-    "REG-1066-2013": { "texto": "Reglamento (UE) 1066/2013", "url": "https://www.legislation.gov.uk/eur/2013/1066/data.pdf", "europea": true },
-    "SUENO-2015": { "texto": "Estudio de 2015 sobre sueño y piel (encargado por una marca cosmética)", "url": "https://pubmed.ncbi.nlm.nih.gov/25266053/" },
-    "SUENO-2022": { "texto": "Estudio de 2022 sobre sueño y piel", "url": "https://pubmed.ncbi.nlm.nih.gov/34971928/" },
-    "SANIDAD-ALCOHOL": { "texto": "Ministerio de Sanidad, límites de consumo de alcohol", "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=5128", "europea": true },
-    "ALCOHOL-REV-2023": { "texto": "Revisión de 2023 sobre alcohol y piel", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759914/" },
-    "SANIDAD-AF": { "texto": "Ministerio de Sanidad, recomendaciones de actividad física (2022)", "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/recomendaciones.htm", "europea": true },
-    "JMIR-2024": { "texto": "JMIR Dermatology, 2024", "url": "https://pubmed.ncbi.nlm.nih.gov/38483460/" },
-    "CCID-2025": { "texto": "Clinical, Cosmetic and Investigational Dermatology, 2025", "url": "https://www.dovepress.com/the-effects-of-physical-activity-on-skin-health-a-narrative-review-peer-reviewed-fulltext-article-CCID" },
-    "AESAN-2022": { "texto": "AESAN, recomendaciones dietéticas (2022)", "url": "https://aesan.gob.es/actualidad/actualidad-noticias/recomendaciones_dieteticas", "europea": true },
-    "REG-432-2012": { "texto": "Reglamento (UE) 432/2012, versión consolidada en español (20.08.2025)", "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02012R0432-20250820", "europea": true },
-    "ACNE-REV-2022": { "texto": "Revisión de 2022 sobre dieta y acné", "url": "https://pubmed.ncbi.nlm.nih.gov/35373155/" },
-    "ACNE-ENSAYOS": { "texto": "Tabla de ensayos sobre dieta y acné", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8971946/table/tbl4" },
-    "MARTINEZ-2016": { "texto": "Martínez Suárez V, Méndez Sánchez A, Pérez Basterrechea B. La nutrición como condicionante de la salud de la piel. Más Dermatol. 2016;26:19-24", "url": "https://doi.org/10.5538/1887-5181.2016.26.19", "europea": true },
-    "AGUA-REV-2018": { "texto": "Revisión de 2018 sobre agua y piel", "url": "https://pubmed.ncbi.nlm.nih.gov/29392767/" },
-    "MEDIT-2025": { "texto": "Metaanálisis de 2025 sobre dieta mediterránea y acné", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12587681" }
+    "CLEVELAND": {
+      "texto": "Cleveland Clinic, tipos de piel",
+      "url": "https://health.clevelandclinic.org/understanding-skin-types",
+      "europea": false
+    },
+    "BAUMANN": {
+      "texto": "J Cosmet Sci, sistema de Baumann",
+      "url": "https://library.scconline.org/v075n05/86",
+      "europea": false
+    },
+    "UAB": {
+      "texto": "Universidad de Alabama en Birmingham (UAB), cuidado según el tipo de piel",
+      "url": "https://www.uab.edu/news/news-you-can-use/how-to-approach-skin-care-according-to-your-skin-type",
+      "europea": false
+    },
+    "TABACO-REV": {
+      "texto": "Revisión sobre tabaco y piel",
+      "url": "https://link.springer.com/doi/10.1007/s10227-005-0020-8"
+    },
+    "ASH": {
+      "texto": "ASH, cómo afecta el tabaco al aspecto (Reino Unido)",
+      "url": "https://ash.org.uk/resources/view/how-smoking-affects-the-way-you-look"
+    },
+    "SCHEER": {
+      "texto": "Comité científico de la Comisión Europea (SCHEER), dictamen sobre camas solares",
+      "url": "https://health.ec.europa.eu/scientific-committees/easy-read-summaries-scientific-opinions/7-conclusions_es",
+      "europea": true
+    },
+    "REG-1066-2013": {
+      "texto": "Reglamento (UE) 1066/2013",
+      "url": "https://www.legislation.gov.uk/eur/2013/1066/data.pdf",
+      "europea": true
+    },
+    "SUENO-2015": {
+      "texto": "Estudio de 2015 sobre sueño y piel (encargado por una marca cosmética)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25266053/"
+    },
+    "SUENO-2022": {
+      "texto": "Estudio de 2022 sobre sueño y piel",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34971928/"
+    },
+    "SANIDAD-ALCOHOL": {
+      "texto": "Ministerio de Sanidad, límites de consumo de alcohol",
+      "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=5128",
+      "europea": true
+    },
+    "ALCOHOL-REV-2023": {
+      "texto": "Revisión de 2023 sobre alcohol y piel",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759914/"
+    },
+    "SANIDAD-AF": {
+      "texto": "Ministerio de Sanidad, recomendaciones de actividad física (2022)",
+      "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/recomendaciones.htm",
+      "europea": true
+    },
+    "JMIR-2024": {
+      "texto": "JMIR Dermatology, 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38483460/"
+    },
+    "CCID-2025": {
+      "texto": "Clinical, Cosmetic and Investigational Dermatology, 2025",
+      "url": "https://www.dovepress.com/the-effects-of-physical-activity-on-skin-health-a-narrative-review-peer-reviewed-fulltext-article-CCID"
+    },
+    "AESAN-2022": {
+      "texto": "AESAN, recomendaciones dietéticas (2022)",
+      "url": "https://aesan.gob.es/actualidad/actualidad-noticias/recomendaciones_dieteticas",
+      "europea": true
+    },
+    "REG-432-2012": {
+      "texto": "Reglamento (UE) 432/2012, versión consolidada en español (20.08.2025)",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02012R0432-20250820",
+      "europea": true
+    },
+    "ACNE-REV-2022": {
+      "texto": "Revisión de 2022 sobre dieta y acné",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35373155/"
+    },
+    "ACNE-ENSAYOS": {
+      "texto": "Tabla de ensayos sobre dieta y acné",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8971946/table/tbl4"
+    },
+    "MARTINEZ-2016": {
+      "texto": "Martínez Suárez V, Méndez Sánchez A, Pérez Basterrechea B. La nutrición como condicionante de la salud de la piel. Más Dermatol. 2016;26:19-24",
+      "url": "https://doi.org/10.5538/1887-5181.2016.26.19",
+      "europea": true
+    },
+    "AGUA-REV-2018": {
+      "texto": "Revisión de 2018 sobre agua y piel",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29392767/"
+    },
+    "MEDIT-2025": {
+      "texto": "Metaanálisis de 2025 sobre dieta mediterránea y acné",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12587681"
+    }
   },
-
   "casos_prueba": [
-    { "id": "T1", "puntos": [0, 0, 0, 0, 0, 0, 0, 0, 0], "total": 0, "nivel": "N-1", "envejecimiento": "Bajo", "prioridades": [] },
-    { "id": "T2", "puntos": [3, 2, 1, 2, 1, 1, 1, 1, 0], "total": 12, "nivel": "N-3", "envejecimiento": "Alto", "prioridades": ["Q-H1", "Q-H2", "Q-H4"] },
-    { "id": "T3", "puntos": [0, 0, 2, 0, 2, 2, 2, 1, 1], "total": 10, "nivel": "N-3", "envejecimiento": "Medio", "prioridades": ["Q-H3", "Q-H6", "Q-H7"] },
-    { "id": "T4", "puntos": [3, 0, 0, 0, 0, 0, 0, 0, 0], "total": 3, "nivel": "N-2", "envejecimiento": "Medio", "prioridades": ["Q-H1"] }
+    {
+      "id": "T1",
+      "puntos": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "nivel": "N-1",
+      "envejecimiento": "Bajo",
+      "prioridades": []
+    },
+    {
+      "id": "T2",
+      "puntos": [
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "total": 12,
+      "nivel": "N-3",
+      "envejecimiento": "Alto",
+      "prioridades": [
+        "Q-H1",
+        "Q-H2",
+        "Q-H4"
+      ]
+    },
+    {
+      "id": "T3",
+      "puntos": [
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 10,
+      "nivel": "N-3",
+      "envejecimiento": "Medio",
+      "prioridades": [
+        "Q-H3",
+        "Q-H6",
+        "Q-H7"
+      ]
+    },
+    {
+      "id": "T4",
+      "puntos": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 3,
+      "nivel": "N-2",
+      "envejecimiento": "Medio",
+      "prioridades": [
+        "Q-H1"
+      ]
+    }
   ]
 }

@@ -1463,8 +1463,6 @@ function calcularResultado(estado, datos) {
         fotoPlato.alt = platoData.nombre;
         fotoPlato.className = 'menu-foto';
         fotoPlato.loading = 'lazy';
-        fotoPlato.width = 80;
-        fotoPlato.height = 80;
         fotoPlato.addEventListener('error', function () { this.hidden = true; });
         card.appendChild(fotoPlato);
       }
@@ -1489,7 +1487,9 @@ function calcularResultado(estado, datos) {
         declaracionEl.className = 'declaracion-chip';
         declaracionEl.hidden = true;
 
-        platoData.nutrientes.forEach(function (nombre) {
+        var maxChips = 3;
+        var nutrientesVisibles = platoData.nutrientes.slice(0, maxChips);
+        nutrientesVisibles.forEach(function (nombre) {
           var chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'chip-nutriente';
@@ -1656,6 +1656,7 @@ function calcularResultado(estado, datos) {
       anadirBadges(li, item.niveles);
       lista.appendChild(li);
     }
+    limitarItems(lista, 4);
     sec.appendChild(lista);
 
     var nota = document.createElement('p');
@@ -1671,6 +1672,27 @@ function calcularResultado(estado, datos) {
   function bloqueFuentes(ctn, fU, cascadaIdx) {
     var cl = crearSeccionPlegable(D.resultado.titulos_bloques.fuentes, false);
     var sec = cl.querySelector('.seccion-contenido');
+
+    var leyenda = document.createElement('div');
+    leyenda.className = 'leyenda-evidencia';
+    var claves = ['A', 'B', 'C', 'S', 'P'];
+    for (var le = 0; le < claves.length; le++) {
+      var clave = claves[le];
+      if (!D.niveles_evidencia[clave]) continue;
+      var fila = document.createElement('div');
+      fila.className = 'leyenda-fila';
+      var chip = document.createElement('span');
+      chip.className = 'evidencia evidencia-' + clave;
+      chip.textContent = clave;
+      fila.appendChild(chip);
+      var desc = document.createElement('span');
+      desc.className = 'leyenda-desc';
+      desc.textContent = D.niveles_evidencia[clave];
+      fila.appendChild(desc);
+      leyenda.appendChild(fila);
+    }
+    sec.appendChild(leyenda);
+
     var ul = document.createElement('ul');
     ul.className = 'lista-fuentes';
     for (var id in fU) {
@@ -1720,7 +1742,11 @@ function calcularResultado(estado, datos) {
       var n = niveles[i];
       var span = document.createElement('span');
       span.className = 'evidencia evidencia-' + n;
-      span.textContent = n + ' \u2014 ' + D.niveles_evidencia[n];
+      span.textContent = n;
+      span.setAttribute('title', D.niveles_evidencia[n]);
+      span.setAttribute('aria-label', n + ' \u2014 ' + D.niveles_evidencia[n]);
+      span.setAttribute('tabindex', '0');
+      span.setAttribute('role', 'note');
       parent.appendChild(span);
     }
   }
@@ -1728,6 +1754,26 @@ function calcularResultado(estado, datos) {
   function registrarFuentes(arr, fU) {
     if (!arr) return;
     for (var i = 0; i < arr.length; i++) fU[arr[i]] = true;
+  }
+
+  function limitarItems(parent, max) {
+    var hijos = parent.children;
+    if (hijos.length <= max) return;
+    for (var i = max; i < hijos.length; i++) {
+      hijos[i].classList.add('item-oculto');
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-ver-mas';
+    btn.textContent = D.textos_ui.ver_mas || 'Ver más';
+    btn.addEventListener('click', function () {
+      var items = parent.querySelectorAll('.item-oculto');
+      for (var j = 0; j < items.length; j++) {
+        items[j].classList.remove('item-oculto');
+      }
+      btn.hidden = true;
+    });
+    parent.appendChild(btn);
   }
 
   function pintarP4() {
