@@ -216,30 +216,8 @@ function calcularResultado(estado, datos) {
       })
       .then(function (d) {
         D = d;
-        return fetch('menu_ejemplo.json')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; })
-          .then(function (mej) {
-            if (mej && mej.menu_semanal && !D.menu_semanal) {
-              D.menu_semanal = mej.menu_semanal;
-              var idx = D.resultado.orden_bloques.indexOf('dieta_base');
-              if (idx >= 0) D.resultado.orden_bloques.splice(idx + 1, 0, 'menu_semanal');
-              for (var k in D.resultado.por_nivel) {
-                var ob = D.resultado.por_nivel[k].orden_bloques;
-                if (ob) {
-                  var ix = ob.indexOf('dieta_base');
-                  if (ix >= 0) ob.splice(ix + 1, 0, 'menu_semanal');
-                }
-              }
-            }
-            if (mej && mej.textos_ui_extra) {
-              for (var t in mej.textos_ui_extra) {
-                if (!D.textos_ui[t]) D.textos_ui[t] = mej.textos_ui_extra[t];
-              }
-            }
-            estado = crearEstado();
-            arrancar();
-          });
+        estado = crearEstado();
+        arrancar();
       })
       .catch(function () {
         document.getElementById('error-carga').hidden = false;
@@ -919,7 +897,7 @@ function calcularResultado(estado, datos) {
       else if (b === 'prioridades') cascadaIdx = bloquePrioridades(secCtn, resultado, fU, cascadaIdx);
       else if (b === 'otros_cambios') cascadaIdx = bloqueOtrosCambios(secCtn, resultado, fU, cascadaIdx);
       else if (b === 'dieta_base') cascadaIdx = bloqueDietaBase(secCtn, porNivel, fU, cascadaIdx);
-      else if (b === 'menu_semanal') cascadaIdx = bloqueMenuSemanal(secCtn, resultado, cascadaIdx);
+      else if (b === 'menu_semanal') cascadaIdx = bloqueMenuSemanal(secCtn, resultado, fU, cascadaIdx);
       else if (b === 'tipo_piel') cascadaIdx = bloqueTipoPiel(secCtn, fU, cascadaIdx);
       else if (b === 'que_limitar') cascadaIdx = bloqueQueLimitar(secCtn, fU, cascadaIdx);
       else if (b === 'fuentes') cascadaIdx = bloqueFuentes(secCtn, fU, cascadaIdx);
@@ -1286,9 +1264,12 @@ function calcularResultado(estado, datos) {
     return cascadaIdx + 1;
   }
 
-  function bloqueMenuSemanal(ctn, res, cascadaIdx) {
-    if (!D.menu_semanal) return cascadaIdx;
+  function bloqueMenuSemanal(ctn, res, fU, cascadaIdx) {
+    if (!D.menu_semanal || !D.menu_semanal.por_tipo) return cascadaIdx;
     var menu = D.menu_semanal;
+    var menuTipo = menu.por_tipo[estado.tipo];
+    if (!menuTipo) return cascadaIdx;
+    var dias = menuTipo.dias;
     var sec = document.createElement('div');
     sec.className = 'menu-semanal';
     ponerCascada(sec, cascadaIdx);
@@ -1309,31 +1290,49 @@ function calcularResultado(estado, datos) {
     tabs.setAttribute('role', 'tablist');
     var hoy = new Date().getDay();
     var hoyIdx = hoy === 0 ? 6 : hoy - 1;
-    if (hoyIdx >= menu.dias.length) hoyIdx = 0;
+    if (hoyIdx >= dias.length) hoyIdx = 0;
 
     var panelCtn = document.createElement('div');
     panelCtn.setAttribute('role', 'tabpanel');
 
-    menu.dias.forEach(function (dia, i) {
+    dias.forEach(function (dia, i) {
       var tab = document.createElement('button');
       tab.type = 'button';
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-selected', i === hoyIdx ? 'true' : 'false');
-      tab.textContent = dia.abreviatura || dia.dia.charAt(0);
+      tab.textContent = dia.dia.charAt(0);
       tab.setAttribute('aria-label', dia.dia);
       tab.addEventListener('click', function () {
         tabs.querySelectorAll('[role="tab"]').forEach(function (t) {
           t.setAttribute('aria-selected', 'false');
         });
         tab.setAttribute('aria-selected', 'true');
-        pintarDiaMenu(panelCtn, dia);
+        pintarDiaMenu(panelCtn, dia, menu.platos);
       });
       tabs.appendChild(tab);
     });
 
     sec.appendChild(tabs);
     sec.appendChild(panelCtn);
-    if (menu.dias[hoyIdx]) pintarDiaMenu(panelCtn, menu.dias[hoyIdx]);
+    if (dias[hoyIdx]) pintarDiaMenu(panelCtn, dias[hoyIdx], menu.platos);
+
+    if (estado.sensible && menu.ajustes_sensible) {
+      var ajSec = document.createElement('div');
+      ajSec.className = 'menu-cambios';
+      var ajTitulo = document.createElement('p');
+      ajTitulo.className = 'menu-cambios-titulo';
+      ajTitulo.textContent = D.bloques_tipo.sensible.nombre;
+      ajSec.appendChild(ajTitulo);
+      menu.ajustes_sensible.forEach(function (a) {
+        var p = document.createElement('p');
+        p.className = 'menu-cambio';
+        p.textContent = a.texto;
+        anadirBadges(p, a.niveles);
+        registrarFuentes(a.fuentes, fU);
+        ajSec.appendChild(p);
+      });
+      sec.appendChild(ajSec);
+    }
 
     if (menu.cambios_por_habito) {
       var activos = menu.cambios_por_habito.filter(function (c) {
@@ -1342,16 +1341,16 @@ function calcularResultado(estado, datos) {
       if (activos.length > 0) {
         var cambiosSec = document.createElement('div');
         cambiosSec.className = 'menu-cambios';
-        if (D.textos_ui.cambios_habito) {
-          var chTitulo = document.createElement('p');
-          chTitulo.className = 'menu-cambios-titulo';
-          chTitulo.textContent = D.textos_ui.cambios_habito;
-          cambiosSec.appendChild(chTitulo);
-        }
+        var chTitulo = document.createElement('p');
+        chTitulo.className = 'menu-cambios-titulo';
+        chTitulo.textContent = D.textos_ui.cambios_habito;
+        cambiosSec.appendChild(chTitulo);
         activos.forEach(function (c) {
           var p = document.createElement('p');
           p.className = 'menu-cambio';
           p.textContent = c.texto;
+          anadirBadges(p, c.niveles);
+          registrarFuentes(c.fuentes, fU);
           cambiosSec.appendChild(p);
         });
         sec.appendChild(cambiosSec);
@@ -1362,23 +1361,31 @@ function calcularResultado(estado, datos) {
     return cascadaIdx + 1;
   }
 
-  function pintarDiaMenu(ctn, dia) {
+  function pintarDiaMenu(ctn, dia, platos) {
     ctn.textContent = '';
-    dia.comidas.forEach(function (comida) {
+    var momentos = [
+      { clave: 'desayuno', nombre: 'Desayuno' },
+      { clave: 'comida', nombre: 'Comida' },
+      { clave: 'cena', nombre: 'Cena' }
+    ];
+    momentos.forEach(function (m) {
+      var platoId = dia[m.clave];
+      if (!platoId || !platos[platoId]) return;
+      var platoData = platos[platoId];
       var card = document.createElement('div');
       card.className = 'menu-comida';
 
       var momento = document.createElement('span');
       momento.className = 'menu-momento';
-      momento.textContent = comida.momento;
+      momento.textContent = m.nombre;
       card.appendChild(momento);
 
       var plato = document.createElement('p');
       plato.className = 'menu-plato';
-      plato.textContent = comida.plato;
+      plato.textContent = platoData.nombre;
       card.appendChild(plato);
 
-      if (comida.nutrientes && comida.nutrientes.length > 0) {
+      if (platoData.nutrientes && platoData.nutrientes.length > 0) {
         var chips = document.createElement('div');
         chips.className = 'menu-chips';
 
@@ -1386,7 +1393,7 @@ function calcularResultado(estado, datos) {
         declaracionEl.className = 'declaracion-chip';
         declaracionEl.hidden = true;
 
-        comida.nutrientes.forEach(function (nombre) {
+        platoData.nutrientes.forEach(function (nombre) {
           var chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'chip-nutriente';
@@ -1466,10 +1473,70 @@ function calcularResultado(estado, datos) {
       }
       registrarFuentes(bs.fuentes, fU);
     }
+    pintarRecomendacionesTipo(sec, fU);
     var det = cl.querySelector('details');
     ponerCascada(det, cascadaIdx);
     ctn.appendChild(cl);
     return cascadaIdx + 1;
+  }
+
+  function pintarRecomendacionesTipo(sec, fU) {
+    if (!D.recomendaciones_por_tipo) return;
+    var recs = D.recomendaciones_por_tipo[estado.tipo];
+    if (!recs) return;
+
+    var avisoEl = document.createElement('p');
+    avisoEl.className = 'aviso-inline';
+    avisoEl.textContent = D.textos_ui.aviso_recomendaciones_tipo;
+    sec.appendChild(avisoEl);
+
+    var tituloRec = document.createElement('h4');
+    tituloRec.textContent = D.textos_ui.recomendaciones_tipo;
+    sec.appendChild(tituloRec);
+
+    if (recs.priorizar && recs.priorizar.length > 0) {
+      var hP = document.createElement('p');
+      hP.className = 'rec-subtitulo rec-priorizar';
+      hP.textContent = D.textos_ui.priorizar;
+      sec.appendChild(hP);
+      pintarListaRecs(sec, recs.priorizar, fU);
+    }
+    if (recs.moderar && recs.moderar.length > 0) {
+      var hM = document.createElement('p');
+      hM.className = 'rec-subtitulo rec-moderar';
+      hM.textContent = D.textos_ui.moderar;
+      sec.appendChild(hM);
+      pintarListaRecs(sec, recs.moderar, fU);
+    }
+
+    if (estado.sensible) {
+      var recS = D.recomendaciones_por_tipo.sensible;
+      if (recS && recS.moderar && recS.moderar.length > 0) {
+        var hS = document.createElement('p');
+        hS.className = 'rec-subtitulo rec-moderar';
+        hS.textContent = D.textos_ui.moderar + ' (' + D.bloques_tipo.sensible.nombre + ')';
+        sec.appendChild(hS);
+        pintarListaRecs(sec, recS.moderar, fU);
+      }
+    }
+  }
+
+  function pintarListaRecs(sec, lista, fU) {
+    lista.forEach(function (r) {
+      var item = document.createElement('div');
+      item.className = 'rec-item';
+      var nombre = document.createElement('span');
+      nombre.className = 'rec-alimento';
+      nombre.textContent = r.alimento;
+      item.appendChild(nombre);
+      var porque = document.createElement('span');
+      porque.className = 'rec-porque';
+      porque.textContent = r.por_que;
+      item.appendChild(porque);
+      anadirBadges(item, r.niveles);
+      registrarFuentes(r.fuentes, fU);
+      sec.appendChild(item);
+    });
   }
 
   function bloqueQueLimitar(ctn, fU, cascadaIdx) {

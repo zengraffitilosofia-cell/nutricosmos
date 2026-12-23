@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "0.2",
-    "fecha": "2026-12-20",
-    "documentos": { "00": "0.4", "01": "0.2", "02": "0.4", "03": "0.4", "04": "0.4", "05": "0.3" },
+    "version": "0.3",
+    "fecha": "2026-12-23",
+    "documentos": { "00": "0.5", "01": "0.3", "02": "0.4", "03": "0.4", "04": "0.5", "05": "0.4" },
     "nota": "Los textos son borradores de los documentos 02, 03 y 04. Los campos 'pendiente' no se muestran en la web y deben estar vacíos antes de publicar."
   },
 
@@ -40,14 +40,21 @@
     "margen_mejora": "Margen de mejora",
     "puntos_de": "de",
     "sin_prioridades": "No hay prioridades: tus hábitos ya cuidan tu piel",
-    "alt_zona_t": "Cara con la zona T marcada: frente, nariz y barbilla"
+    "alt_zona_t": "Cara con la zona T marcada: frente, nariz y barbilla",
+    "tu_semana": "Tu semana",
+    "cambios_habito": "Cambios según tus hábitos",
+    "aviso_recomendaciones_tipo": "Estas recomendaciones por tipo de piel son orientativas. No hay estudios que demuestren que una dieta distinta para cada tipo de piel mejore su aspecto. No sustituyen el consejo de un profesional.",
+    "recomendaciones_tipo": "Recomendaciones para tu tipo de piel",
+    "priorizar": "Priorizar",
+    "moderar": "Moderar"
   },
 
   "niveles_evidencia": {
     "A": "Declaración autorizada por la UE",
     "B": "Estudios o revisiones",
     "C": "Fuente divulgativa o evidencia débil",
-    "S": "Recomendación oficial de salud pública"
+    "S": "Recomendación oficial de salud pública",
+    "P": "Propuesta de esta web, sin estudios"
   },
 
   "tipos": [
@@ -391,11 +398,11 @@
   },
 
   "resultado": {
-    "orden_bloques": ["avisos", "nivel", "prioridades", "otros_cambios", "dieta_base", "tipo_piel", "que_limitar", "fuentes"],
+    "orden_bloques": ["avisos", "nivel", "prioridades", "otros_cambios", "dieta_base", "menu_semanal", "tipo_piel", "que_limitar", "fuentes"],
     "por_nivel": {
       "N-1": {
         "entrada": "Tus hábitos ya cuidan tu piel. Aquí tienes cómo mantenerlos",
-        "orden_bloques": ["avisos", "nivel", "dieta_base", "tipo_piel", "prioridades", "otros_cambios", "que_limitar", "fuentes"]
+        "orden_bloques": ["avisos", "nivel", "dieta_base", "menu_semanal", "tipo_piel", "prioridades", "otros_cambios", "que_limitar", "fuentes"]
       },
       "N-2": {
         "entrada": "Tienes margen de mejora. Empieza por estos cambios"
@@ -411,6 +418,7 @@
       "otros_cambios": "Otros cambios",
       "dieta_base": "Dieta base",
       "tipo_piel": "Tu tipo de piel",
+      "menu_semanal": "Tu semana",
       "que_limitar": "Qué limitar",
       "fuentes": "Fuentes"
     }
@@ -612,6 +620,131 @@
     { "que": "Fritos y comida rápida", "por_que": "Relación con el acné menos sólida", "niveles": ["C"] }
   ],
   "nota_suplementos": "La web no recomienda suplementos, aunque alguna fuente los cite. La UE rechazó la declaración que relacionaba el ácido hialurónico con el agua de la piel (Reglamento (UE) 1066/2013)",
+
+  "menu_semanal": {
+    "aviso": "Estas recomendaciones por tipo de piel son orientativas. No hay estudios que demuestren que una dieta distinta para cada tipo de piel mejore su aspecto. No sustituyen el consejo de un profesional.",
+    "platos": {
+      "PL-01": { "nombre": "Tostada de pan integral con tomate rallado y aceite de oliva virgen extra", "nutrientes": ["Niacina", "Vitamina C"], "foto": "img/platos/PL-01.webp" },
+      "PL-02": { "nombre": "Yogur natural con nueces y kiwi", "nutrientes": ["Yodo", "Biotina", "Vitamina C", "Cobre"], "foto": "img/platos/PL-02.webp" },
+      "PL-03": { "nombre": "Porridge de avena con fresas y semillas de calabaza", "nutrientes": ["Zinc", "Vitamina C"], "foto": "img/platos/PL-03.webp" },
+      "PL-04": { "nombre": "Tostada de pan integral con aguacate", "nutrientes": ["Niacina", "Biotina"], "foto": "img/platos/PL-04.webp" },
+      "PL-05": { "nombre": "Yogur natural con arándanos y almendras", "nutrientes": ["Yodo", "Cobre", "Vitamina C"], "foto": "img/platos/PL-05.webp" },
+      "PL-06": { "nombre": "Pan integral con queso fresco y rodajas de tomate", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-06.webp" },
+      "PL-07": { "nombre": "Revuelto de huevo con espinacas", "nutrientes": ["Biotina", "Vitamina A", "Niacina"], "foto": "img/platos/PL-07.webp" },
+      "PL-08": { "nombre": "Tostada de pan integral con hummus", "nutrientes": ["Zinc", "Cobre"], "foto": "img/platos/PL-08.webp" },
+      "PL-09": { "nombre": "Bol de fruta de temporada con frutos secos", "nutrientes": ["Vitamina C", "Cobre"], "foto": "img/platos/PL-09.webp" },
+      "PL-10": { "nombre": "Lentejas estofadas con verduras", "nutrientes": ["Zinc", "Biotina", "Cobre", "Niacina"], "foto": "img/platos/PL-10.webp" },
+      "PL-11": { "nombre": "Salmón al horno con brócoli", "nutrientes": ["Niacina", "Vitamina C", "Yodo"], "foto": "img/platos/PL-11.webp" },
+      "PL-12": { "nombre": "Pechuga de pollo a la plancha con ensalada variada", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-12.webp" },
+      "PL-13": { "nombre": "Sardinas a la plancha con pimiento asado", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-13.webp" },
+      "PL-14": { "nombre": "Garbanzos salteados con espinacas", "nutrientes": ["Zinc", "Biotina", "Vitamina A", "Cobre"], "foto": "img/platos/PL-14.webp" },
+      "PL-15": { "nombre": "Merluza al horno con verduras", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-15.webp" },
+      "PL-16": { "nombre": "Alubias blancas con verduras", "nutrientes": ["Zinc", "Cobre", "Biotina"], "foto": "img/platos/PL-16.webp" },
+      "PL-17": { "nombre": "Caballa al horno con ensalada", "nutrientes": ["Niacina", "Yodo"], "foto": "img/platos/PL-17.webp" },
+      "PL-18": { "nombre": "Pollo al horno con boniato", "nutrientes": ["Niacina", "Vitamina A"], "foto": "img/platos/PL-18.webp" },
+      "PL-19": { "nombre": "Ensalada de legumbres con atún", "nutrientes": ["Zinc", "Niacina", "Yodo", "Biotina"], "foto": "img/platos/PL-19.webp" },
+      "PL-20": { "nombre": "Estofado de ternera con zanahoria", "nutrientes": ["Zinc", "Niacina", "Vitamina A"], "foto": "img/platos/PL-20.webp" },
+      "PL-21": { "nombre": "Tortilla de calabacín con ensalada", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-21.webp" },
+      "PL-22": { "nombre": "Paella de verduras", "nutrientes": ["Vitamina A", "Vitamina C"], "foto": "img/platos/PL-22.webp" },
+      "PL-23": { "nombre": "Crema de calabaza con semillas de calabaza", "nutrientes": ["Vitamina A", "Zinc", "Cobre"], "foto": "img/platos/PL-23.webp" },
+      "PL-24": { "nombre": "Tortilla francesa con ensalada verde", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-24.webp" },
+      "PL-25": { "nombre": "Merluza a la plancha con verduras al vapor", "nutrientes": ["Yodo", "Niacina", "Vitamina C"], "foto": "img/platos/PL-25.webp" },
+      "PL-26": { "nombre": "Ensalada de tomate, pepino y queso fresco", "nutrientes": ["Vitamina C", "Yodo"], "foto": "img/platos/PL-26.webp" },
+      "PL-27": { "nombre": "Crema de zanahoria", "nutrientes": ["Vitamina A"], "foto": "img/platos/PL-27.webp" },
+      "PL-28": { "nombre": "Revuelto de espárragos trigueros", "nutrientes": ["Biotina", "Vitamina C"], "foto": "img/platos/PL-28.webp" },
+      "PL-29": { "nombre": "Sopa de verduras con garbanzos", "nutrientes": ["Zinc", "Cobre", "Vitamina C", "Vitamina A"], "foto": "img/platos/PL-29.webp" },
+      "PL-30": { "nombre": "Pavo a la plancha con ensalada", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-30.webp" },
+      "PL-31": { "nombre": "Huevos al horno con pisto", "nutrientes": ["Biotina", "Vitamina A", "Vitamina C"], "foto": "img/platos/PL-31.webp" },
+      "PL-32": { "nombre": "Ensalada de quinoa con verduras", "nutrientes": ["Zinc", "Vitamina C", "Cobre"], "foto": "img/platos/PL-32.webp" },
+      "PL-33": { "nombre": "Crema de brócoli", "nutrientes": ["Vitamina C"], "foto": "img/platos/PL-33.webp" },
+      "PL-34": { "nombre": "Calabacín relleno de verduras y queso", "nutrientes": ["Vitamina A", "Yodo", "Vitamina C"], "foto": "img/platos/PL-34.webp" },
+      "PL-35": { "nombre": "Ensalada de espinacas con nueces y pasas", "nutrientes": ["Vitamina A", "Cobre", "Biotina"], "foto": "img/platos/PL-35.webp" }
+    },
+    "por_tipo": {
+      "seca": { "dias": [
+        { "dia": "Lunes", "desayuno": "PL-04", "comida": "PL-13", "cena": "PL-23" },
+        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-10", "cena": "PL-35" },
+        { "dia": "Miércoles", "desayuno": "PL-03", "comida": "PL-11", "cena": "PL-24" },
+        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-14", "cena": "PL-27" },
+        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-17", "cena": "PL-31" },
+        { "dia": "Sábado", "desayuno": "PL-01", "comida": "PL-18", "cena": "PL-29" },
+        { "dia": "Domingo", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-28" }
+      ]},
+      "grasa": { "dias": [
+        { "dia": "Lunes", "desayuno": "PL-08", "comida": "PL-14", "cena": "PL-25" },
+        { "dia": "Martes", "desayuno": "PL-05", "comida": "PL-19", "cena": "PL-30" },
+        { "dia": "Miércoles", "desayuno": "PL-01", "comida": "PL-15", "cena": "PL-24" },
+        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-10", "cena": "PL-33" },
+        { "dia": "Viernes", "desayuno": "PL-02", "comida": "PL-12", "cena": "PL-32" },
+        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-31" },
+        { "dia": "Domingo", "desayuno": "PL-09", "comida": "PL-22", "cena": "PL-29" }
+      ]},
+      "mixta": { "dias": [
+        { "dia": "Lunes", "desayuno": "PL-01", "comida": "PL-10", "cena": "PL-25" },
+        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-12", "cena": "PL-27" },
+        { "dia": "Miércoles", "desayuno": "PL-07", "comida": "PL-13", "cena": "PL-32" },
+        { "dia": "Jueves", "desayuno": "PL-03", "comida": "PL-14", "cena": "PL-34" },
+        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-20", "cena": "PL-21" },
+        { "dia": "Sábado", "desayuno": "PL-05", "comida": "PL-19", "cena": "PL-31" },
+        { "dia": "Domingo", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-26" }
+      ]}
+    },
+    "ajustes_sensible": [
+      { "texto": "Si un plato lleva especias picantes, sírvelo sin ellas", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
+      { "texto": "Deja enfriar las bebidas calientes antes de tomarlas", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
+      { "texto": "Si algún alimento te provoca rojeces, anótalo y prueba a limitarlo", "niveles": ["C"], "fuentes": [] }
+    ],
+    "cambios_por_habito": [
+      { "pregunta": "Q-H1", "desde_puntos": 1, "texto": "Aumenta los alimentos ricos en vitamina C: más cítricos, pimiento, kiwi y fresas", "niveles": ["A", "P"], "fuentes": ["REG-432-2012"] },
+      { "pregunta": "Q-H6", "desde_puntos": 1, "texto": "Añade una ración extra de verdura en la comida y en la cena", "niveles": ["S", "P"], "fuentes": ["AESAN-2022"] },
+      { "pregunta": "Q-H7", "desde_puntos": 1, "texto": "Sustituye los postres dulces por fruta; cambia refrescos por agua", "niveles": ["B", "P"], "fuentes": ["ACNE-REV-2022"] },
+      { "pregunta": "Q-H9", "desde_puntos": 1, "texto": "Añade un vaso de agua en cada comida y entre horas", "niveles": ["B", "P"], "fuentes": ["AGUA-REV-2018"] }
+    ]
+  },
+
+  "recomendaciones_por_tipo": {
+    "seca": {
+      "priorizar": [
+        { "alimento": "Pescado azul (sardinas, caballa, salmón)", "por_que": "El omega-3 se asocia con la función de barrera de la piel en algunos estudios", "niveles": ["C"], "fuentes": ["AGUA-REV-2018"] },
+        { "alimento": "Frutos secos y semillas", "por_que": "Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
+        { "alimento": "Aceite de oliva virgen extra", "por_que": "Grasa principal de la dieta mediterránea", "niveles": ["B"], "fuentes": ["MEDIT-2025"] },
+        { "alimento": "Alimentos ricos en vitamina A (zanahoria, boniato, espinacas)", "por_que": "«La vitamina A contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
+        { "alimento": "Agua", "por_que": "Puede aumentar un poco el contenido de agua de la capa más superficial de la piel", "niveles": ["B"], "fuentes": ["AGUA-REV-2018"] }
+      ],
+      "moderar": [
+        { "alimento": "Alcohol", "por_que": "Sin consumo seguro; algunas fuentes lo asocian con deshidratación", "niveles": ["S"], "fuentes": ["SANIDAD-ALCOHOL"] }
+      ]
+    },
+    "grasa": {
+      "priorizar": [
+        { "alimento": "Legumbres y cereales integrales", "por_que": "Carga glucémica baja; la carga glucémica alta se asocia con el acné y su gravedad", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
+        { "alimento": "Alimentos ricos en zinc (marisco, semillas, legumbres)", "por_que": "«El zinc contribuye al mantenimiento de la piel en condiciones normales». Algunas fuentes sugieren que niveles bajos de zinc se asocian con el acné", "niveles": ["A", "C"], "fuentes": ["REG-432-2012", "MARTINEZ-2016"], "declaracion_literal": true },
+        { "alimento": "Verduras y fruta", "por_que": "Vitaminas y antioxidantes de la dieta base", "niveles": ["A", "S"], "fuentes": ["REG-432-2012", "AESAN-2022"] }
+      ],
+      "moderar": [
+        { "alimento": "Dulces, bollería, refrescos y ultraprocesados", "por_que": "Carga glucémica alta, asociada al acné", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
+        { "alimento": "Fritos y comida rápida", "por_que": "Relación con el acné, aunque con menos evidencia que el azúcar", "niveles": ["C"], "fuentes": ["MARTINEZ-2016"] }
+      ]
+    },
+    "mixta": {
+      "priorizar": [
+        { "alimento": "Dieta base completa", "por_que": "No hay estudios de dieta por zonas de la cara", "niveles": ["P"], "fuentes": [] },
+        { "alimento": "Legumbres y cereales integrales", "por_que": "Carga glucémica baja, útil para la zona grasa", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
+        { "alimento": "Pescado azul", "por_que": "Omega-3 para la función de barrera de la piel, útil para la zona seca", "niveles": ["C"], "fuentes": ["AGUA-REV-2018"] }
+      ],
+      "moderar": [
+        { "alimento": "Dulces y ultraprocesados", "por_que": "Carga glucémica alta", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] }
+      ]
+    },
+    "sensible": {
+      "priorizar": [],
+      "moderar": [
+        { "alimento": "Comida picante", "por_que": "Descrito como desencadenante de rojeces en la rosácea", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
+        { "alimento": "Alcohol y tabaco", "por_que": "Desencadenantes de rojeces en la rosácea", "niveles": ["B"], "fuentes": ["MARTINEZ-2016"] },
+        { "alimento": "Bebidas muy calientes (té, café)", "por_que": "Descritas como desencadenantes de rojeces en la rosácea", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] }
+      ]
+    }
+  },
 
   "fuentes": {
     "CLEVELAND": { "texto": "Cleveland Clinic, tipos de piel", "url": "https://health.clevelandclinic.org/understanding-skin-types", "europea": false },
