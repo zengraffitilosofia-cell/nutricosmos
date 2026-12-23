@@ -183,6 +183,10 @@ function calcularResultado(estado, datos) {
     sensible: 'img/tipo-sensible.svg'
   };
 
+  var FOTOS_TIPO = {
+    seca: 'img/piel_seca.webp', grasa: 'img/piel_grasa.webp', mixta: 'img/piel_mixta.webp'
+  };
+
   var ETAPAS = {
     p1: 'piel', p1a: 'piel', p2: 'piel',
     p3: 'seguridad',
@@ -926,6 +930,14 @@ function calcularResultado(estado, datos) {
     var wrap = document.createElement('div');
     wrap.className = 'resultado-portada';
 
+    if (FOTOS_TIPO[estado.tipo]) {
+      var fotoPortada = document.createElement('img');
+      fotoPortada.src = FOTOS_TIPO[estado.tipo];
+      fotoPortada.alt = buscarTipoNombre(estado.tipo);
+      fotoPortada.className = 'portada-foto-tipo';
+      wrap.appendChild(fotoPortada);
+    }
+
     var tipoRow = document.createElement('div');
     tipoRow.className = 'portada-tipo';
     if (ICONOS_TIPO[estado.tipo]) {
@@ -1380,6 +1392,18 @@ function calcularResultado(estado, datos) {
       momento.textContent = m.nombre;
       card.appendChild(momento);
 
+      if (platoData.foto) {
+        var fotoPlato = document.createElement('img');
+        fotoPlato.src = platoData.foto;
+        fotoPlato.alt = platoData.nombre;
+        fotoPlato.className = 'menu-foto';
+        fotoPlato.loading = 'lazy';
+        fotoPlato.width = 80;
+        fotoPlato.height = 80;
+        fotoPlato.addEventListener('error', function () { this.hidden = true; });
+        card.appendChild(fotoPlato);
+      }
+
       var plato = document.createElement('p');
       plato.className = 'menu-plato';
       plato.textContent = platoData.nombre;
@@ -1735,6 +1759,14 @@ function calcularResultado(estado, datos) {
       icono.hidden = false;
     } else {
       icono.hidden = true;
+    }
+    var foto = document.getElementById('foto-tipo-p2');
+    if (FOTOS_TIPO[clave]) {
+      foto.src = FOTOS_TIPO[clave];
+      foto.alt = t.nombre;
+      foto.hidden = false;
+    } else {
+      foto.hidden = true;
     }
     var zonaT = document.getElementById('zona-t-p2');
     if (zonaT) zonaT.remove();

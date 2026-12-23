@@ -31,6 +31,10 @@
   <section id="pantalla-p0" class="pantalla portada">
     <div class="pantalla-contenido centro">
       <img src="logo.svg" alt="" class="logo" width="64" height="64">
+      <img src="img/portada.webp"
+           srcset="img/portada.webp 720w, img/portada-1440.webp 1440w"
+           sizes="(max-width: 720px) 100vw, 720px"
+           alt="" class="portada-foto" width="720" height="539">
       <h1 id="titulo-web"></h1>
       <p id="subtitulo-web" class="subtitulo"></p>
       <div id="pasos-portada" class="pasos-portada"></div>
@@ -70,6 +74,7 @@
       <button id="btn-atras-p2" type="button" class="btn-atras"></button>
       <h2 id="titulo-p2" tabindex="-1"></h2>
       <div class="tarjeta-tipo-p2">
+        <img id="foto-tipo-p2" src="" alt="" class="foto-tipo-p2" hidden>
         <img id="icono-tipo-p2" src="" alt="" class="icono-tipo-p2" hidden>
         <div id="info-tipo-nombre" class="tipo-nombre"></div>
         <p id="info-tipo-desc"></p>
