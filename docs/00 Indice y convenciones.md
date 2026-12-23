@@ -1,6 +1,6 @@
 # 00 Índice y convenciones
 
-Versión 0.4 · 2026-12-18 · @PANDAHUANO · Depende de: —
+Versión 0.5 · 2026-12-23 · @PANDAHUANO · Depende de: —
 
 Reglas comunes a todos los documentos del proyecto. Las instrucciones del proyecto prevalecen sobre cualquier documento.
 
@@ -49,6 +49,7 @@ Definidos en las instrucciones del proyecto (A, B, C y S) y aplicados en el docu
 | D8 | Menores de 18: solo aviso (AV-MENOR), sin bloqueo | 2026-12-18 |
 | D9 | Si el autotest o la foto no encuentran un tipo, la persona elige entre los tres | 2026-12-18 |
 | D5 | Pesos y cortes del nivel del documento 03 como punto de partida; se revisan con los casos de prueba | 2026-12-18 |
+| D10 | Dieta distinta por tipo de piel: cada tipo tiene sus recomendaciones de alimentos y su propio menú semanal, con honestidad visible sobre la evidencia (ver documento 04, secciones 8 y 9) | 2026-12-23 |
 
 ## Pendientes que bloquean publicar
 
@@ -70,3 +71,4 @@ Proyecto que sustituye a «web interactiva consejos nutricion estéticos». De �
 - 0.2 · 2026-12-18 · Decisiones D1, D3 y D4 tomadas. Se actualizan los documentos 01, 02 y 04.
 - 0.3 · 2026-12-18 · Decisiones D2, D7, D8 y D9 tomadas. Cerrados los pendientes de EUR-Lex, nivel S y fuente del sol. Se actualizan los documentos 02, 04 y 05.
 - 0.4 · 2026-12-18 · Decisión D5 tomada. Q-H1 incluye el vapeo (documentos 03 y 04).
+- 0.5 · 2026-12-23 · Decisión D10: dieta distinta por tipo de piel (documento 04). «Menú semanal» sale de «Fuera de la versión 1» (documento 01).

@@ -1,6 +1,6 @@
 # 04 Dieta y consejos
 
-Versión 0.4 · 2026-12-18 · @PANDAHUANO · Depende de: 00 v0.4, 02 v0.3, 03 v0.3
+Versión 0.5 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5, 02 v0.3, 03 v0.3
 
 Qué muestra el resultado, avisos (AV-*), consejos por hábito (C-*), dieta base y bloques por tipo de piel (B-*). Los textos son borradores para la web.
 
@@ -13,7 +13,8 @@ Qué muestra el resultado, avisos (AV-*), consejos por hábito (C-*), dieta base
 | 3 | Tus prioridades: consejos C-* de las preguntas que marca N-PRIO | Si hay alguna |
 | 4 | Otros cambios: consejos C-* del resto de preguntas con puntos | Si hay alguna |
 | 5 | Dieta base (B-BASE) | Siempre |
-| 6 | Tu tipo de piel: bloque B-* del tipo, y B-SENSIBLE si está marcada | Siempre |
+| 5b | Tu semana: menú semanal del tipo de piel, con ajustes de sensible y cambios por hábito | Siempre |
+| 6 | Tu tipo de piel: bloque B-* del tipo, recomendaciones por tipo (sección 8) y B-SENSIBLE si está marcada | Siempre |
 | 7 | Qué limitar | Siempre |
 | 8 | Fuentes y «Empezar de nuevo» | Siempre |
 
@@ -111,9 +112,215 @@ Nivel A significa que el nutriente contribuye al mantenimiento de la piel normal
 | Martínez Suárez V, Méndez Sánchez A, Pérez Basterrechea B. La nutrición como condicionante de la salud de la piel. Más Dermatol. 2016;26:19-24. doi:10.5538/1887-5181.2016.26.19 | Acné y carga glucémica, grasas y acné, desencadenantes de rojeces en la rosácea | Leído entero. Revisión narrativa española, de 2016. Solo se usa como nivel B o C. Su licencia autoriza el uso académico o docente: se cita y se resume, nunca se copian sus tablas. Las enfermedades y los suplementos que menciona quedan fuera |
 | Resto de estudios y revisiones de este documento | Niveles B | Leídos solo en resumen. La mayoría no son europeos |
 
+## 8. Recomendaciones por tipo de piel (D10)
+
+**Aviso obligatorio** (encima de las recomendaciones en la web):
+
+> Estas recomendaciones por tipo de piel son orientativas. No hay estudios que demuestren que una dieta distinta para cada tipo de piel mejore su aspecto. No sustituyen el consejo de un profesional.
+
+Decisión D10: cada tipo de piel tiene sus propias recomendaciones de alimentos, con honestidad visible sobre la evidencia. Las declaraciones de nivel A de la UE siguen literales y no se adaptan por tipo. Ninguna recomendación dice que un alimento cura, elimina, trata, garantiza, hidrata o repara la piel.
+
+Nivel nuevo: **P** = «Propuesta de esta web, sin estudios». Se muestra como etiqueta visible, igual que A, B, C y S.
+
+### Piel seca
+
+| Alimento | Priorizar / Moderar | Por qué | Nivel | Fuente |
+| --- | --- | --- | --- | --- |
+| Pescado azul (sardinas, caballa, salmón) | Priorizar | El omega-3 se asocia con la función de barrera de la piel en algunos estudios | C | [Revisión de 2018](https://pubmed.ncbi.nlm.nih.gov/29392767/) |
+| Frutos secos y semillas | Priorizar | Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales» (literal) | A | Reglamento (UE) 432/2012 |
+| Aceite de oliva virgen extra | Priorizar | Grasa principal de la dieta mediterránea | B | Metaanálisis de 2025 (ya en sección 4) |
+| Alimentos ricos en vitamina A (zanahoria, boniato, espinacas) | Priorizar | «La vitamina A contribuye al mantenimiento de la piel en condiciones normales» (literal) | A | Reglamento (UE) 432/2012 |
+| Agua | Priorizar | Puede aumentar un poco el contenido de agua de la capa más superficial de la piel | B | [Revisión de 2018](https://pubmed.ncbi.nlm.nih.gov/29392767/) |
+| Alcohol | Moderar | Sin consumo seguro; algunas fuentes lo asocian con deshidratación | S | Ministerio de Sanidad |
+
+### Piel grasa
+
+| Alimento | Priorizar / Moderar | Por qué | Nivel | Fuente |
+| --- | --- | --- | --- | --- |
+| Legumbres y cereales integrales | Priorizar | Carga glucémica baja; la carga glucémica alta se asocia con el acné y su gravedad | B | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
+| Alimentos ricos en zinc (marisco, semillas, legumbres) | Priorizar | «El zinc contribuye al mantenimiento de la piel en condiciones normales» (literal). Algunas fuentes sugieren que niveles bajos de zinc se asocian con el acné | A y C | Reglamento (UE) 432/2012; Martínez Suárez y otros, 2016 |
+| Verduras y fruta | Priorizar | Vitaminas y antioxidantes de la dieta base | A y S | Reglamento (UE) 432/2012; AESAN, 2022 |
+| Dulces, bollería, refrescos y ultraprocesados | Moderar | Carga glucémica alta, asociada al acné | B | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
+| Fritos y comida rápida | Moderar | Relación con el acné, aunque con menos evidencia que el azúcar | C | Martínez Suárez y otros, 2016 |
+| Lácteos | Sin cambio | Resultados mixtos: no se presentan como causa del acné | B | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
+
+### Piel mixta
+
+| Alimento | Priorizar / Moderar | Por qué | Nivel | Fuente |
+| --- | --- | --- | --- | --- |
+| Dieta base completa | Priorizar | No hay estudios de dieta por zonas de la cara | P | — |
+| Legumbres y cereales integrales | Priorizar | Carga glucémica baja, útil para la zona grasa | B (para la zona grasa) | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
+| Pescado azul | Priorizar | Omega-3 para la función de barrera de la piel, útil para la zona seca | C (para la zona seca) | [Revisión de 2018](https://pubmed.ncbi.nlm.nih.gov/29392767/) |
+| Dulces y ultraprocesados | Moderar | Carga glucémica alta | B | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
+
+### Ajuste sensible (se suma al tipo)
+
+| Alimento | Priorizar / Moderar | Por qué | Nivel | Fuente |
+| --- | --- | --- | --- | --- |
+| Comida picante | Moderar | Descrito como desencadenante de rojeces en la rosácea | B (rosácea) / C (piel sensible) | Martínez Suárez y otros, 2016 |
+| Alcohol y tabaco | Moderar | Desencadenantes de rojeces en la rosácea | B | Martínez Suárez y otros, 2016 |
+| Bebidas muy calientes (té, café) | Moderar | Descritas como desencadenantes de rojeces en la rosácea | B (rosácea) / C (piel sensible) | Martínez Suárez y otros, 2016 |
+
+## 9. Menú semanal
+
+### Frecuencias de referencia
+
+Según AESAN (Recomendaciones dietéticas saludables y sostenibles, 2022) [PENDIENTE: verificar frecuencias exactas en el documento AESAN 2022 descargable]:
+
+| Grupo | Frecuencia |
+| --- | --- |
+| Frutas | ≥ 3 raciones/día |
+| Verduras y hortalizas | ≥ 2 raciones/día |
+| Legumbres | ≥ 4 raciones/semana |
+| Pescado | 3–4 raciones/semana |
+| Carnes magras | 3–4 raciones/semana |
+| Carnes rojas | ≤ 2 raciones/semana |
+| Huevos | 3–4 unidades/semana |
+| Frutos secos | 3–7 raciones/semana |
+| Lácteos | 2–3 raciones/día |
+| Cereales (preferiblemente integrales) | Base de cada comida |
+| Aceite de oliva virgen extra | Grasa culinaria principal |
+
+Los menús respetan estas frecuencias. Las frutas (≥ 3/día) y los lácteos (2–3/día) se consumen entre horas y no se detallan en cada comida. Agua como bebida principal.
+
+### Catálogo de platos
+
+Cada plato tiene un ID, su nombre y los nutrientes de la dieta base que aporta (sección 4). Listar un nutriente no promete ningún efecto: solo indica que el plato contiene alimentos que son fuente de ese nutriente según el Reglamento (UE) 432/2012. Nivel de los platos: **P** (propuesta de esta web).
+
+**Desayunos**
+
+| ID | Plato | Nutrientes |
+| --- | --- | --- |
+| PL-01 | Tostada de pan integral con tomate rallado y aceite de oliva virgen extra | Niacina, Vitamina C |
+| PL-02 | Yogur natural con nueces y kiwi | Yodo, Biotina, Vitamina C, Cobre |
+| PL-03 | Porridge de avena con fresas y semillas de calabaza | Zinc, Vitamina C |
+| PL-04 | Tostada de pan integral con aguacate | Niacina, Biotina |
+| PL-05 | Yogur natural con arándanos y almendras | Yodo, Cobre, Vitamina C |
+| PL-06 | Pan integral con queso fresco y rodajas de tomate | Yodo, Niacina, Vitamina C |
+| PL-07 | Revuelto de huevo con espinacas | Biotina, Vitamina A, Niacina |
+| PL-08 | Tostada de pan integral con hummus | Zinc, Cobre |
+| PL-09 | Bol de fruta de temporada con frutos secos | Vitamina C, Cobre |
+
+**Comidas**
+
+| ID | Plato | Nutrientes |
+| --- | --- | --- |
+| PL-10 | Lentejas estofadas con verduras | Zinc, Biotina, Cobre, Niacina |
+| PL-11 | Salmón al horno con brócoli | Niacina, Vitamina C, Yodo |
+| PL-12 | Pechuga de pollo a la plancha con ensalada variada | Niacina, Zinc, Vitamina C |
+| PL-13 | Sardinas a la plancha con pimiento asado | Niacina, Yodo, Vitamina C |
+| PL-14 | Garbanzos salteados con espinacas | Zinc, Biotina, Vitamina A, Cobre |
+| PL-15 | Merluza al horno con verduras | Yodo, Niacina, Vitamina C |
+| PL-16 | Alubias blancas con verduras | Zinc, Cobre, Biotina |
+| PL-17 | Caballa al horno con ensalada | Niacina, Yodo |
+| PL-18 | Pollo al horno con boniato | Niacina, Vitamina A |
+| PL-19 | Ensalada de legumbres con atún | Zinc, Niacina, Yodo, Biotina |
+| PL-20 | Estofado de ternera con zanahoria | Zinc, Niacina, Vitamina A |
+| PL-21 | Tortilla de calabacín con ensalada | Biotina, Vitamina C |
+| PL-22 | Paella de verduras | Vitamina A, Vitamina C |
+
+**Cenas**
+
+| ID | Plato | Nutrientes |
+| --- | --- | --- |
+| PL-23 | Crema de calabaza con semillas de calabaza | Vitamina A, Zinc, Cobre |
+| PL-24 | Tortilla francesa con ensalada verde | Biotina, Vitamina C |
+| PL-25 | Merluza a la plancha con verduras al vapor | Yodo, Niacina, Vitamina C |
+| PL-26 | Ensalada de tomate, pepino y queso fresco | Vitamina C, Yodo |
+| PL-27 | Crema de zanahoria | Vitamina A |
+| PL-28 | Revuelto de espárragos trigueros | Biotina, Vitamina C |
+| PL-29 | Sopa de verduras con garbanzos | Zinc, Cobre, Vitamina C, Vitamina A |
+| PL-30 | Pavo a la plancha con ensalada | Niacina, Zinc, Vitamina C |
+| PL-31 | Huevos al horno con pisto | Biotina, Vitamina A, Vitamina C |
+| PL-32 | Ensalada de quinoa con verduras | Zinc, Vitamina C, Cobre |
+| PL-33 | Crema de brócoli | Vitamina C |
+| PL-34 | Calabacín relleno de verduras y queso | Vitamina A, Yodo, Vitamina C |
+| PL-35 | Ensalada de espinacas con nueces y pasas | Vitamina A, Cobre, Biotina |
+
+Total: 35 platos. Cada uno tiene foto en `img/platos/PL-XX.webp`.
+
+### Menú seca
+
+Prioriza el pescado azul (3/semana, todos azules: sardinas, salmón, caballa) y alimentos ricos en vitamina A y grasas saludables. Solo 1 carne.
+
+| Día | Desayuno | Comida | Cena |
+| --- | --- | --- | --- |
+| Lunes | PL-04 Tostada con aguacate | PL-13 Sardinas con pimiento | PL-23 Crema de calabaza |
+| Martes | PL-02 Yogur con nueces y kiwi | PL-10 Lentejas con verduras | PL-35 Ensalada de espinacas |
+| Miércoles | PL-03 Porridge con fresas | PL-11 Salmón con brócoli | PL-24 Tortilla con ensalada |
+| Jueves | PL-07 Revuelto con espinacas | PL-14 Garbanzos con espinacas | PL-27 Crema de zanahoria |
+| Viernes | PL-09 Fruta con frutos secos | PL-17 Caballa con ensalada | PL-31 Huevos con pisto |
+| Sábado | PL-01 Tostada con tomate | PL-18 Pollo con boniato | PL-29 Sopa con garbanzos |
+| Domingo | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-28 Revuelto de espárragos |
+
+Frecuencias: legumbres 4, pescado 3 (azul), carnes 1, huevos 4, frutos secos 4.
+
+### Menú grasa
+
+Prioriza legumbres (5/semana) y cereales integrales para mantener la carga glucémica baja. Más zinc. Pescado blanco y atún.
+
+| Día | Desayuno | Comida | Cena |
+| --- | --- | --- | --- |
+| Lunes | PL-08 Tostada con hummus | PL-14 Garbanzos con espinacas | PL-25 Merluza con verduras |
+| Martes | PL-05 Yogur con arándanos | PL-19 Ensalada de legumbres con atún | PL-30 Pavo con ensalada |
+| Miércoles | PL-01 Tostada con tomate | PL-15 Merluza con verduras | PL-24 Tortilla con ensalada |
+| Jueves | PL-07 Revuelto con espinacas | PL-10 Lentejas con verduras | PL-33 Crema de brócoli |
+| Viernes | PL-02 Yogur con nueces y kiwi | PL-12 Pollo con ensalada | PL-32 Quinoa con verduras |
+| Sábado | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-31 Huevos con pisto |
+| Domingo | PL-09 Fruta con frutos secos | PL-22 Paella de verduras | PL-29 Sopa con garbanzos |
+
+Frecuencias: legumbres 5, pescado 3, carnes 2, huevos 3, frutos secos 3.
+
+### Menú mixta
+
+Equilibrio entre ambos enfoques: pescado azul y blanco, legumbres estándar, variedad de proteínas.
+
+| Día | Desayuno | Comida | Cena |
+| --- | --- | --- | --- |
+| Lunes | PL-01 Tostada con tomate | PL-10 Lentejas con verduras | PL-25 Merluza con verduras |
+| Martes | PL-02 Yogur con nueces y kiwi | PL-12 Pollo con ensalada | PL-27 Crema de zanahoria |
+| Miércoles | PL-07 Revuelto con espinacas | PL-13 Sardinas con pimiento | PL-32 Quinoa con verduras |
+| Jueves | PL-03 Porridge con fresas | PL-14 Garbanzos con espinacas | PL-34 Calabacín relleno |
+| Viernes | PL-09 Fruta con frutos secos | PL-20 Estofado de ternera | PL-21 Tortilla de calabacín |
+| Sábado | PL-05 Yogur con arándanos | PL-19 Ensalada de legumbres con atún | PL-31 Huevos con pisto |
+| Domingo | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-26 Ensalada con queso |
+
+Frecuencias: legumbres 4, pescado 3 (1 azul, 2 blanco/atún), carnes 2 (1 blanca, 1 roja), huevos 3, frutos secos 4.
+
+### Diferencias entre los menús
+
+| Aspecto | Seca | Grasa | Mixta |
+| --- | --- | --- | --- |
+| Pescado azul | 3 (todos) | 0 | 1 |
+| Legumbres | 4 (estándar) | 5 (más, por baja carga glucémica) | 4 (estándar) |
+| Platos exclusivos | PL-04 (aguacate), PL-11 (salmón), PL-17 (caballa), PL-23 (crema calabaza), PL-35 (espinacas con nueces) | PL-08 (hummus), PL-15 (merluza horno), PL-22 (paella), PL-30 (pavo), PL-33 (crema brócoli) | PL-20 (ternera), PL-21 (tortilla calabacín), PL-34 (calabacín relleno) |
+| Énfasis | Omega-3, vitamina A, grasas saludables | Baja carga glucémica, zinc | Equilibrio de ambos |
+
+### Ajustes para «sensible» (se suman al menú del tipo)
+
+Los ajustes de sensible modifican los platos del menú del tipo que tenga la persona:
+
+| Ajuste | Por qué | Nivel | Fuente |
+| --- | --- | --- | --- |
+| Si un plato lleva especias picantes, servirlo sin ellas | Desencadenante de rojeces en la rosácea | B (rosácea) / C (piel sensible) | Martínez Suárez y otros, 2016 |
+| Dejar enfriar las bebidas calientes antes de tomarlas | Desencadenante de rojeces en la rosácea | B (rosácea) / C (piel sensible) | Martínez Suárez y otros, 2016 |
+| Si algún alimento provoca rojeces, anotarlo y probarlo a limitarlo | Cada persona puede tener desencadenantes distintos | C | [CRITERIO PROPIO] |
+
+### Cambios por hábito
+
+Si una pregunta del test de hábitos tiene puntos (es decir, el hábito necesita mejorar), se muestra el cambio correspondiente debajo del menú:
+
+| Pregunta | Desde | Cambio en el menú | Nivel |
+| --- | --- | --- | --- |
+| Q-H1 (tabaco) | ≥ 1 pto | Aumenta los alimentos ricos en vitamina C: más cítricos, pimiento, kiwi y fresas | A (declaración UE de vitamina C) y P |
+| Q-H6 (fruta y verdura) | ≥ 1 pto | Añade una ración extra de verdura en la comida y en la cena | S (AESAN) y P |
+| Q-H7 (azúcar) | ≥ 1 pto | Sustituye los postres dulces por fruta; cambia refrescos por agua | B y P |
+| Q-H9 (agua) | ≥ 1 pto | Añade un vaso de agua en cada comida y entre horas | B y P |
+
 ## Registro de cambios
 
 - 0.1 · 2026-12-18 · Primera versión. Reaprovecha los documentos 02, 03 y 05 y la base de conocimiento de piel seca del proyecto anterior, y añade el artículo de Martínez Suárez y otros (2016).
 - 0.2 · 2026-12-18 · Se quita B-NORMAL (decisión D1). Confirmados la dieta por grupos (D4) y el aviso de alergias sin filtrar alimentos (D3).
 - 0.3 · 2026-12-18 · Declaraciones de nivel A comprobadas en EUR-Lex. Fuentes de C-H2 (SCHEER, nivel B), C-H5 (Sanidad) y C-H6 (AESAN). C-H6 pasa de «cinco al día» a la cifra de AESAN. AV-INICIO avisa de que las recomendaciones pueden no ser exactas.
 - 0.4 · 2026-12-18 · C-H1 menciona el vapeo (Q-H1 lo incluye).
+- 0.5 · 2026-12-23 · Decisión D10: recomendaciones por tipo de piel (sección 8) y menú semanal con 35 platos (sección 9). Nuevo nivel P. «Tu semana» en la estructura del resultado.

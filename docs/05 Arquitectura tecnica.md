@@ -1,6 +1,6 @@
 # 05 Arquitectura técnica
 
-Versión 0.3 · 2026-12-20 · @PANDAHUANO · Depende de: 00 v0.4, 01 v0.2, 02 v0.4, 03 v0.4, 04 v0.4
+Versión 0.4 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5, 01 v0.3, 02 v0.4, 03 v0.4, 04 v0.5
 
 Cómo se construye la web con lo mínimo que funcione. No contiene código ni define contenidos.
 
@@ -22,8 +22,11 @@ Cómo se construye la web con lo mínimo que funcione. No contiene código ni de
 | `foto.js` | Cámara, captura y análisis de la foto. Se carga solo si la persona elige la foto | < 8 KB |
 | `datos.json` | Tipos, preguntas, puntos, reglas de nivel, avisos, consejos, bloques y fuentes de los documentos 02, 03 y 04 | < 30 KB |
 | `logo.svg` | Logo (decisión D6) | < 10 KB |
+| `img/portada.webp` | Foto de portada (720 y 1440 px de ancho con `srcset`) | < 150 KB (el grande) |
+| `img/piel_seca.webp`, `piel_grasa.webp`, `piel_mixta.webp` | Fotos de los tipos de piel para P1, P2 y portada del resultado | < 50 KB cada una |
+| `img/platos/PL-XX.webp` | Fotos de los 35 platos del menú semanal. `loading="lazy"` | < 40 KB cada una |
 
-Objetivo total: menos de 100 KB sin contar el logo [CRITERIO PROPIO].
+Objetivo total: menos de 150 KB sin `img/`; `img/` sin platos con menos de 300 KB; cada foto de plato con menos de 40 KB [CRITERIO PROPIO]. Los platos no visibles no se descargan gracias a `loading="lazy"`.
 
 En el repositorio, además: `CLAUDE.md` (pautas para Claude Code) y `docs/` (copia de los documentos 00 a 05). No se publican como parte de la web.
 
@@ -82,3 +85,4 @@ El alojamiento ve la visita (dirección IP y páginas pedidas), aunque no las re
 - 0.1 · 2026-12-18 · Primera versión.
 - 0.2 · 2026-12-18 · Alojamiento en GitHub Pages (decisión D7).
 - 0.3 · 2026-12-20 · Prueba de palabras prohibidas solo como promesa. En F2 no se ofrece la foto. Ficheros del repositorio que no se publican.
+- 0.4 · 2026-12-23 · Pesos de las fotos: portada, tipos de piel y platos del menú (D10).

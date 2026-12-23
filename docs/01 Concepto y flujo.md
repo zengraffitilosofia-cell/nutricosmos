@@ -1,6 +1,6 @@
 # 01 Concepto y flujo
 
-Versión 0.2 · 2026-12-18 · @PANDAHUANO · Depende de: 00 v0.2
+Versión 0.3 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5
 
 Qué hace la web y en qué orden. No define preguntas (documentos 02 y 03) ni consejos (documento 04).
 
@@ -19,7 +19,7 @@ Sabes qué piel tienes, haces un test de hábitos, ves tu nivel y te llevas una 
 | P2 | Tu piel | Descripción del tipo (y de «sensible» si se marca). Si viene del autotest o la foto: «Es una estimación. ¿Es tu piel?» con opción de cambiarlo | Documento 02 |
 | P3 | Antes de empezar | Preguntas de seguridad. Si hay trastorno de la conducta alimentaria, salta a la pantalla de bloqueo | Documento 03 |
 | P4 | Tus hábitos | Test de hábitos | Documento 03 |
-| P5 | Tu resultado | Avisos, nivel, riesgo de envejecimiento por hábitos, tus prioridades, dieta base, consejos de tu tipo, qué limitar y fuentes. Botón «Empezar de nuevo» | Documentos 03 y 04 |
+| P5 | Tu resultado | Avisos, nivel, riesgo de envejecimiento por hábitos, tus prioridades, dieta base, «Tu semana» (menú semanal del tipo de piel), recomendaciones de tu tipo, qué limitar y fuentes. Botón «Empezar de nuevo» | Documentos 03 y 04 |
 | PX | Bloqueo | Solo el mensaje de trastorno de la conducta alimentaria y «Empezar de nuevo» | Documento 04 (AV-TCA) |
 
 En todas las pantallas: botón «Atrás», y un enlace fijo «Aviso legal y fuentes».
@@ -32,9 +32,10 @@ En todas las pantallas: botón «Atrás», y un enlace fijo «Aviso legal y fuen
 
 ## Fuera de la versión 1
 
-Pelo y cuero cabelludo, cuentas, guardar o compartir el resultado, menú semanal, desglose de nutrientes por 100 g (decisión D4), filtrado de alimentos por alergias (decisión D3) y otros idiomas.
+Pelo y cuero cabelludo, cuentas, guardar o compartir el resultado, desglose de nutrientes por 100 g (decisión D4), filtrado de alimentos por alergias (decisión D3) y otros idiomas.
 
 ## Registro de cambios
 
 - 0.1 · 2026-12-18 · Primera versión.
 - 0.2 · 2026-12-18 · Sin tipo «normal» (decisión D1).
+- 0.3 · 2026-12-23 · «Menú semanal» sale de «Fuera de la versión 1» y se añade «Tu semana» a P5 (decisión D10).
