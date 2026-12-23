@@ -635,7 +635,11 @@ details.seccion-resultado .seccion-contenido {
   object-fit: cover; margin-bottom: 0.5rem;
 }
 .menu-plato {
-  font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem;
+  font-size: 1.05rem; font-weight: 500; margin-bottom: 0.25rem;
+}
+.menu-porque {
+  font-size: 0.85rem; color: #666; margin-bottom: 0.5rem;
+  font-style: italic;
 }
 .menu-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .chip-nutriente {

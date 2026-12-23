@@ -660,36 +660,127 @@
       "PL-32": { "nombre": "Ensalada de quinoa con verduras", "nutrientes": ["Zinc", "Vitamina C", "Cobre"], "foto": "img/platos/PL-32.webp" },
       "PL-33": { "nombre": "Crema de brócoli", "nutrientes": ["Vitamina C"], "foto": "img/platos/PL-33.webp" },
       "PL-34": { "nombre": "Calabacín relleno de verduras y queso", "nutrientes": ["Vitamina A", "Yodo", "Vitamina C"], "foto": "img/platos/PL-34.webp" },
-      "PL-35": { "nombre": "Ensalada de espinacas con nueces y pasas", "nutrientes": ["Vitamina A", "Cobre", "Biotina"], "foto": "img/platos/PL-35.webp" }
+      "PL-35": { "nombre": "Ensalada de espinacas con nueces y pasas", "nutrientes": ["Vitamina A", "Cobre", "Biotina"], "foto": "img/platos/PL-35.webp" },
+      "PL-36": { "nombre": "Tostada integral con crema de cacahuete y plátano", "nutrientes": ["Niacina", "Zinc"], "foto": "img/platos/PL-36.webp" },
+      "PL-37": { "nombre": "Gachas de avena con manzana rallada y canela", "nutrientes": ["Niacina", "Zinc"], "foto": "img/platos/PL-37.webp" },
+      "PL-38": { "nombre": "Yogur natural con granada y pipas de girasol", "nutrientes": ["Yodo", "Vitamina C", "Zinc"], "foto": "img/platos/PL-38.webp" },
+      "PL-39": { "nombre": "Tortitas de avena con fresas", "nutrientes": ["Zinc", "Vitamina C"], "foto": "img/platos/PL-39.webp" },
+      "PL-40": { "nombre": "Tostada integral con ricotta y rodajas de pera", "nutrientes": ["Yodo", "Biotina"], "foto": "img/platos/PL-40.webp" },
+      "PL-41": { "nombre": "Atún a la plancha con pimientos asados", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-41.webp" },
+      "PL-42": { "nombre": "Estofado de alubias rojas con verduras", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-42.webp" },
+      "PL-43": { "nombre": "Trucha al horno con espárragos", "nutrientes": ["Niacina", "Vitamina C", "Biotina"], "foto": "img/platos/PL-43.webp" },
+      "PL-44": { "nombre": "Ensalada de garbanzos con pimiento y pepino", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-44.webp" },
+      "PL-45": { "nombre": "Dorada al horno con patata y cebolla", "nutrientes": ["Yodo", "Niacina"], "foto": "img/platos/PL-45.webp" },
+      "PL-46": { "nombre": "Guiso de verduras con huevo escalfado", "nutrientes": ["Biotina", "Vitamina A", "Vitamina C"], "foto": "img/platos/PL-46.webp" },
+      "PL-47": { "nombre": "Arroz integral con pollo y verduras", "nutrientes": ["Niacina", "Zinc", "Vitamina C"], "foto": "img/platos/PL-47.webp" },
+      "PL-48": { "nombre": "Crema de lentejas rojas con zanahoria", "nutrientes": ["Zinc", "Vitamina A", "Cobre"], "foto": "img/platos/PL-48.webp" },
+      "PL-49": { "nombre": "Boquerones al horno con ensalada", "nutrientes": ["Niacina", "Yodo", "Vitamina C"], "foto": "img/platos/PL-49.webp" },
+      "PL-50": { "nombre": "Ensalada de lentejas con zanahoria y tomate", "nutrientes": ["Zinc", "Vitamina A", "Vitamina C", "Cobre"], "foto": "img/platos/PL-50.webp" },
+      "PL-51": { "nombre": "Revuelto de champiñones con tostada integral", "nutrientes": ["Biotina", "Niacina"], "foto": "img/platos/PL-51.webp" },
+      "PL-52": { "nombre": "Gazpacho con huevo duro", "nutrientes": ["Vitamina C", "Biotina", "Vitamina A"], "foto": "img/platos/PL-52.webp" },
+      "PL-53": { "nombre": "Berenjenas rellenas de verduras", "nutrientes": ["Vitamina C", "Vitamina A"], "foto": "img/platos/PL-53.webp" },
+      "PL-54": { "nombre": "Pimientos rellenos de arroz integral y verduras", "nutrientes": ["Vitamina C", "Vitamina A", "Niacina"], "foto": "img/platos/PL-54.webp" },
+      "PL-55": { "nombre": "Ensalada templada de alubias blancas con tomate", "nutrientes": ["Zinc", "Cobre", "Vitamina C"], "foto": "img/platos/PL-55.webp" }
     },
     "por_tipo": {
       "seca": { "dias": [
         { "dia": "Lunes", "desayuno": "PL-04", "comida": "PL-13", "cena": "PL-23" },
         { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-10", "cena": "PL-35" },
-        { "dia": "Miércoles", "desayuno": "PL-03", "comida": "PL-11", "cena": "PL-24" },
-        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-14", "cena": "PL-27" },
-        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-17", "cena": "PL-31" },
-        { "dia": "Sábado", "desayuno": "PL-01", "comida": "PL-18", "cena": "PL-29" },
-        { "dia": "Domingo", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-28" }
+        { "dia": "Miércoles", "desayuno": "PL-03", "comida": "PL-11", "cena": "PL-27" },
+        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-46", "cena": "PL-49" },
+        { "dia": "Viernes", "desayuno": "PL-39", "comida": "PL-17", "cena": "PL-52" },
+        { "dia": "Sábado", "desayuno": "PL-01", "comida": "PL-18", "cena": "PL-24" },
+        { "dia": "Domingo", "desayuno": "PL-09", "comida": "PL-16", "cena": "PL-55" }
       ]},
       "grasa": { "dias": [
         { "dia": "Lunes", "desayuno": "PL-08", "comida": "PL-14", "cena": "PL-25" },
         { "dia": "Martes", "desayuno": "PL-05", "comida": "PL-19", "cena": "PL-30" },
-        { "dia": "Miércoles", "desayuno": "PL-01", "comida": "PL-15", "cena": "PL-24" },
-        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-10", "cena": "PL-33" },
-        { "dia": "Viernes", "desayuno": "PL-02", "comida": "PL-12", "cena": "PL-32" },
-        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-31" },
-        { "dia": "Domingo", "desayuno": "PL-09", "comida": "PL-22", "cena": "PL-29" }
+        { "dia": "Miércoles", "desayuno": "PL-01", "comida": "PL-15", "cena": "PL-33" },
+        { "dia": "Jueves", "desayuno": "PL-07", "comida": "PL-42", "cena": "PL-50" },
+        { "dia": "Viernes", "desayuno": "PL-03", "comida": "PL-44", "cena": "PL-31" },
+        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-12", "cena": "PL-29" },
+        { "dia": "Domingo", "desayuno": "PL-36", "comida": "PL-22", "cena": "PL-54" }
       ]},
       "mixta": { "dias": [
-        { "dia": "Lunes", "desayuno": "PL-01", "comida": "PL-10", "cena": "PL-25" },
-        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-12", "cena": "PL-27" },
-        { "dia": "Miércoles", "desayuno": "PL-07", "comida": "PL-13", "cena": "PL-32" },
-        { "dia": "Jueves", "desayuno": "PL-03", "comida": "PL-14", "cena": "PL-34" },
-        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-20", "cena": "PL-21" },
-        { "dia": "Sábado", "desayuno": "PL-05", "comida": "PL-19", "cena": "PL-31" },
-        { "dia": "Domingo", "desayuno": "PL-06", "comida": "PL-16", "cena": "PL-26" }
+        { "dia": "Lunes", "desayuno": "PL-40", "comida": "PL-41", "cena": "PL-32" },
+        { "dia": "Martes", "desayuno": "PL-02", "comida": "PL-43", "cena": "PL-34" },
+        { "dia": "Miércoles", "desayuno": "PL-05", "comida": "PL-45", "cena": "PL-27" },
+        { "dia": "Jueves", "desayuno": "PL-38", "comida": "PL-47", "cena": "PL-53" },
+        { "dia": "Viernes", "desayuno": "PL-09", "comida": "PL-48", "cena": "PL-26" },
+        { "dia": "Sábado", "desayuno": "PL-06", "comida": "PL-20", "cena": "PL-50" },
+        { "dia": "Domingo", "desayuno": "PL-37", "comida": "PL-21", "cena": "PL-28" }
       ]}
+    },
+    "por_que_plato": {
+      "seca": {
+        "PL-04": "Grasa saludable de la dieta mediterránea",
+        "PL-02": "Frutos secos con cobre; vitamina C del kiwi",
+        "PL-03": "Zinc de las semillas de calabaza",
+        "PL-07": "Vitamina A de las espinacas",
+        "PL-39": "Vitamina C de las fresas",
+        "PL-01": "Vitamina C del tomate",
+        "PL-09": "Vitamina C de la fruta y cobre de los frutos secos",
+        "PL-13": "Omega-3 asociado con la función de barrera de la piel",
+        "PL-10": "Zinc y biotina de las lentejas",
+        "PL-11": "Omega-3 asociado con la función de barrera de la piel",
+        "PL-46": "Vitamina A de las verduras y biotina del huevo",
+        "PL-17": "Omega-3 asociado con la función de barrera de la piel",
+        "PL-18": "Vitamina A del boniato",
+        "PL-16": "Zinc y cobre de las alubias",
+        "PL-23": "Vitamina A de la calabaza y zinc de las semillas",
+        "PL-35": "Vitamina A de las espinacas y cobre de las nueces",
+        "PL-27": "Vitamina A de la zanahoria",
+        "PL-49": "Omega-3 asociado con la función de barrera de la piel",
+        "PL-52": "Vitamina C del tomate y biotina del huevo",
+        "PL-24": "Biotina del huevo",
+        "PL-55": "Zinc y cobre de las alubias"
+      },
+      "grasa": {
+        "PL-08": "Zinc y cobre del hummus; carga glucémica baja",
+        "PL-05": "Vitamina C de los arándanos",
+        "PL-01": "Vitamina C del tomate",
+        "PL-07": "Vitamina A de las espinacas",
+        "PL-03": "Zinc de las semillas de calabaza; avena de bajo índice glucémico",
+        "PL-06": "Vitamina C del tomate",
+        "PL-36": "Zinc del cacahuete; carga glucémica baja",
+        "PL-14": "Zinc de los garbanzos; carga glucémica baja",
+        "PL-19": "Legumbres de baja carga glucémica con zinc",
+        "PL-15": "Pescado blanco: proteína sin carga glucémica alta",
+        "PL-42": "Carga glucémica baja; zinc y cobre de las alubias",
+        "PL-44": "Zinc de los garbanzos; carga glucémica baja",
+        "PL-12": "Zinc del pollo; proteína magra",
+        "PL-22": "Vitaminas y antioxidantes de las verduras",
+        "PL-25": "Pescado blanco: proteína sin carga glucémica alta",
+        "PL-30": "Zinc del pavo; proteína magra",
+        "PL-33": "Vitamina C del brócoli",
+        "PL-50": "Zinc de las lentejas; carga glucémica baja",
+        "PL-31": "Biotina del huevo; vitamina A del pisto",
+        "PL-29": "Zinc de los garbanzos; carga glucémica baja",
+        "PL-54": "Vitamina C del pimiento; carga glucémica baja"
+      },
+      "mixta": {
+        "PL-40": "Biotina de la ricotta; variedad de la dieta base",
+        "PL-02": "Cobre de las nueces; vitamina C del kiwi",
+        "PL-05": "Vitamina C de los arándanos",
+        "PL-38": "Zinc de las pipas; vitamina C de la granada",
+        "PL-09": "Vitamina C de la fruta; cobre de los frutos secos",
+        "PL-06": "Vitamina C del tomate",
+        "PL-37": "Zinc de la avena; carga glucémica baja para la zona grasa",
+        "PL-41": "Yodo del atún; vitamina C del pimiento",
+        "PL-43": "Omega-3 de la trucha para la zona seca",
+        "PL-45": "Yodo de la dorada; variedad de la dieta base",
+        "PL-47": "Zinc del arroz integral; proteína del pollo",
+        "PL-48": "Zinc y vitamina A de las lentejas rojas; carga glucémica baja para la zona grasa",
+        "PL-20": "Zinc de la ternera; vitamina A de la zanahoria",
+        "PL-21": "Biotina del huevo; vitamina C del calabacín",
+        "PL-32": "Zinc de la quinoa; vitamina C de las verduras",
+        "PL-34": "Vitamina A de las verduras; yodo del queso",
+        "PL-27": "Vitamina A de la zanahoria para la zona seca",
+        "PL-53": "Vitamina A y C de las verduras",
+        "PL-26": "Vitamina C del tomate; yodo del queso",
+        "PL-50": "Zinc de las lentejas; carga glucémica baja para la zona grasa",
+        "PL-28": "Biotina del huevo; vitamina C de los espárragos"
+      }
     },
     "ajustes_sensible": [
       { "texto": "Si un plato lleva especias picantes, sírvelo sin ellas", "niveles": ["B", "C"], "fuentes": ["MARTINEZ-2016"] },
@@ -707,7 +798,7 @@
   "recomendaciones_por_tipo": {
     "seca": {
       "priorizar": [
-        { "alimento": "Pescado azul (sardinas, caballa, salmón)", "por_que": "El omega-3 se asocia con la función de barrera de la piel en algunos estudios", "niveles": ["C"], "fuentes": ["AGUA-REV-2018"] },
+        { "alimento": "Pescado azul (sardinas, caballa, salmón)", "por_que": "El omega-3 se asocia con la función de barrera de la piel en algunos estudios", "niveles": ["P"], "fuentes": [] },
         { "alimento": "Frutos secos y semillas", "por_que": "Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
         { "alimento": "Aceite de oliva virgen extra", "por_que": "Grasa principal de la dieta mediterránea", "niveles": ["B"], "fuentes": ["MEDIT-2025"] },
         { "alimento": "Alimentos ricos en vitamina A (zanahoria, boniato, espinacas)", "por_que": "«La vitamina A contribuye al mantenimiento de la piel en condiciones normales»", "niveles": ["A"], "fuentes": ["REG-432-2012"], "declaracion_literal": true },
@@ -732,7 +823,7 @@
       "priorizar": [
         { "alimento": "Dieta base completa", "por_que": "No hay estudios de dieta por zonas de la cara", "niveles": ["P"], "fuentes": [] },
         { "alimento": "Legumbres y cereales integrales", "por_que": "Carga glucémica baja, útil para la zona grasa", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] },
-        { "alimento": "Pescado azul", "por_que": "Omega-3 para la función de barrera de la piel, útil para la zona seca", "niveles": ["C"], "fuentes": ["AGUA-REV-2018"] }
+        { "alimento": "Pescado azul", "por_que": "Omega-3 para la función de barrera de la piel, útil para la zona seca", "niveles": ["P"], "fuentes": [] }
       ],
       "moderar": [
         { "alimento": "Dulces y ultraprocesados", "por_que": "Carga glucémica alta", "niveles": ["B"], "fuentes": ["ACNE-REV-2022"] }

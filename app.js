@@ -1346,6 +1346,7 @@ function calcularResultado(estado, datos) {
     var menuTipo = menu.por_tipo[estado.tipo];
     if (!menuTipo) return cascadaIdx;
     var dias = menuTipo.dias;
+    var porQueTipo = menu.por_que_plato && menu.por_que_plato[estado.tipo] || null;
     var sec = document.createElement('div');
     sec.className = 'menu-semanal';
     ponerCascada(sec, cascadaIdx);
@@ -1383,14 +1384,14 @@ function calcularResultado(estado, datos) {
           t.setAttribute('aria-selected', 'false');
         });
         tab.setAttribute('aria-selected', 'true');
-        pintarDiaMenu(panelCtn, dia, menu.platos);
+        pintarDiaMenu(panelCtn, dia, menu.platos, porQueTipo);
       });
       tabs.appendChild(tab);
     });
 
     sec.appendChild(tabs);
     sec.appendChild(panelCtn);
-    if (dias[hoyIdx]) pintarDiaMenu(panelCtn, dias[hoyIdx], menu.platos);
+    if (dias[hoyIdx]) pintarDiaMenu(panelCtn, dias[hoyIdx], menu.platos, porQueTipo);
 
     if (estado.sensible && menu.ajustes_sensible) {
       var ajSec = document.createElement('div');
@@ -1437,7 +1438,7 @@ function calcularResultado(estado, datos) {
     return cascadaIdx + 1;
   }
 
-  function pintarDiaMenu(ctn, dia, platos) {
+  function pintarDiaMenu(ctn, dia, platos, porQueTipo) {
     ctn.textContent = '';
     var momentos = [
       { clave: 'desayuno', nombre: 'Desayuno' },
@@ -1472,6 +1473,13 @@ function calcularResultado(estado, datos) {
       plato.className = 'menu-plato';
       plato.textContent = platoData.nombre;
       card.appendChild(plato);
+
+      if (porQueTipo && porQueTipo[platoId]) {
+        var porQue = document.createElement('p');
+        porQue.className = 'menu-porque';
+        porQue.textContent = porQueTipo[platoId];
+        card.appendChild(porQue);
+      }
 
       if (platoData.nutrientes && platoData.nutrientes.length > 0) {
         var chips = document.createElement('div');

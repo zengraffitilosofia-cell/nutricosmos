@@ -1,6 +1,6 @@
 # 04 Dieta y consejos
 
-Versión 0.5 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5, 02 v0.3, 03 v0.3
+Versión 0.6 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5, 02 v0.3, 03 v0.3
 
 Qué muestra el resultado, avisos (AV-*), consejos por hábito (C-*), dieta base y bloques por tipo de piel (B-*). Los textos son borradores para la web.
 
@@ -126,7 +126,7 @@ Nivel nuevo: **P** = «Propuesta de esta web, sin estudios». Se muestra como et
 
 | Alimento | Priorizar / Moderar | Por qué | Nivel | Fuente |
 | --- | --- | --- | --- | --- |
-| Pescado azul (sardinas, caballa, salmón) | Priorizar | El omega-3 se asocia con la función de barrera de la piel en algunos estudios | C | [Revisión de 2018](https://pubmed.ncbi.nlm.nih.gov/29392767/) |
+| Pescado azul (sardinas, caballa, salmón) | Priorizar | El omega-3 se asocia con la función de barrera de la piel en algunos estudios | P | [PENDIENTE: buscar fuente de omega-3 y función de barrera cutánea. AGUA-REV-2018 es sobre agua, no sobre omega-3] |
 | Frutos secos y semillas | Priorizar | Aportan zinc y cobre: «El zinc contribuye al mantenimiento de la piel en condiciones normales» (literal) | A | Reglamento (UE) 432/2012 |
 | Aceite de oliva virgen extra | Priorizar | Grasa principal de la dieta mediterránea | B | Metaanálisis de 2025 (ya en sección 4) |
 | Alimentos ricos en vitamina A (zanahoria, boniato, espinacas) | Priorizar | «La vitamina A contribuye al mantenimiento de la piel en condiciones normales» (literal) | A | Reglamento (UE) 432/2012 |
@@ -150,7 +150,7 @@ Nivel nuevo: **P** = «Propuesta de esta web, sin estudios». Se muestra como et
 | --- | --- | --- | --- | --- |
 | Dieta base completa | Priorizar | No hay estudios de dieta por zonas de la cara | P | — |
 | Legumbres y cereales integrales | Priorizar | Carga glucémica baja, útil para la zona grasa | B (para la zona grasa) | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
-| Pescado azul | Priorizar | Omega-3 para la función de barrera de la piel, útil para la zona seca | C (para la zona seca) | [Revisión de 2018](https://pubmed.ncbi.nlm.nih.gov/29392767/) |
+| Pescado azul | Priorizar | Omega-3 para la función de barrera de la piel, útil para la zona seca | P (para la zona seca) | [PENDIENTE: misma fuente que seca] |
 | Dulces y ultraprocesados | Moderar | Carga glucémica alta | B | [Revisión de 2022](https://pubmed.ncbi.nlm.nih.gov/35373155/) |
 
 ### Ajuste sensible (se suma al tipo)
@@ -200,6 +200,11 @@ Cada plato tiene un ID, su nombre y los nutrientes de la dieta base que aporta (
 | PL-07 | Revuelto de huevo con espinacas | Biotina, Vitamina A, Niacina |
 | PL-08 | Tostada de pan integral con hummus | Zinc, Cobre |
 | PL-09 | Bol de fruta de temporada con frutos secos | Vitamina C, Cobre |
+| PL-36 | Tostada integral con crema de cacahuete y plátano | Niacina, Zinc |
+| PL-37 | Gachas de avena con manzana rallada y canela | Niacina, Zinc |
+| PL-38 | Yogur natural con granada y pipas de girasol | Yodo, Vitamina C, Zinc |
+| PL-39 | Tortitas de avena con fresas | Zinc, Vitamina C |
+| PL-40 | Tostada integral con ricotta y rodajas de pera | Yodo, Biotina |
 
 **Comidas**
 
@@ -218,6 +223,14 @@ Cada plato tiene un ID, su nombre y los nutrientes de la dieta base que aporta (
 | PL-20 | Estofado de ternera con zanahoria | Zinc, Niacina, Vitamina A |
 | PL-21 | Tortilla de calabacín con ensalada | Biotina, Vitamina C |
 | PL-22 | Paella de verduras | Vitamina A, Vitamina C |
+| PL-41 | Atún a la plancha con pimientos asados | Niacina, Yodo, Vitamina C |
+| PL-42 | Estofado de alubias rojas con verduras | Zinc, Cobre, Vitamina C |
+| PL-43 | Trucha al horno con espárragos | Niacina, Vitamina C, Biotina |
+| PL-44 | Ensalada de garbanzos con pimiento y pepino | Zinc, Cobre, Vitamina C |
+| PL-45 | Dorada al horno con patata y cebolla | Yodo, Niacina |
+| PL-46 | Guiso de verduras con huevo escalfado | Biotina, Vitamina A, Vitamina C |
+| PL-47 | Arroz integral con pollo y verduras | Niacina, Zinc, Vitamina C |
+| PL-48 | Crema de lentejas rojas con zanahoria | Zinc, Vitamina A, Cobre |
 
 **Cenas**
 
@@ -236,65 +249,163 @@ Cada plato tiene un ID, su nombre y los nutrientes de la dieta base que aporta (
 | PL-33 | Crema de brócoli | Vitamina C |
 | PL-34 | Calabacín relleno de verduras y queso | Vitamina A, Yodo, Vitamina C |
 | PL-35 | Ensalada de espinacas con nueces y pasas | Vitamina A, Cobre, Biotina |
+| PL-49 | Boquerones al horno con ensalada | Niacina, Yodo, Vitamina C |
+| PL-50 | Ensalada de lentejas con zanahoria y tomate | Zinc, Vitamina A, Vitamina C, Cobre |
+| PL-51 | Revuelto de champiñones con tostada integral | Biotina, Niacina |
+| PL-52 | Gazpacho con huevo duro | Vitamina C, Biotina, Vitamina A |
+| PL-53 | Berenjenas rellenas de verduras | Vitamina C, Vitamina A |
+| PL-54 | Pimientos rellenos de arroz integral y verduras | Vitamina C, Vitamina A, Niacina |
+| PL-55 | Ensalada templada de alubias blancas con tomate | Zinc, Cobre, Vitamina C |
 
-Total: 35 platos. Cada uno tiene foto en `img/platos/PL-XX.webp`.
+Total: 55 platos (14 desayunos, 21 comidas, 20 cenas). Cada uno tiene foto en `img/platos/PL-XX.webp`.
 
 ### Menú seca
 
-Prioriza el pescado azul (3/semana, todos azules: sardinas, salmón, caballa) y alimentos ricos en vitamina A y grasas saludables. Solo 1 carne.
+Prioriza el pescado azul (4/semana: sardinas, salmón, caballa, boquerones) y alimentos ricos en vitamina A y grasas saludables. 3 legumbres, 1 carne.
 
 | Día | Desayuno | Comida | Cena |
 | --- | --- | --- | --- |
 | Lunes | PL-04 Tostada con aguacate | PL-13 Sardinas con pimiento | PL-23 Crema de calabaza |
 | Martes | PL-02 Yogur con nueces y kiwi | PL-10 Lentejas con verduras | PL-35 Ensalada de espinacas |
-| Miércoles | PL-03 Porridge con fresas | PL-11 Salmón con brócoli | PL-24 Tortilla con ensalada |
-| Jueves | PL-07 Revuelto con espinacas | PL-14 Garbanzos con espinacas | PL-27 Crema de zanahoria |
-| Viernes | PL-09 Fruta con frutos secos | PL-17 Caballa con ensalada | PL-31 Huevos con pisto |
-| Sábado | PL-01 Tostada con tomate | PL-18 Pollo con boniato | PL-29 Sopa con garbanzos |
-| Domingo | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-28 Revuelto de espárragos |
+| Miércoles | PL-03 Porridge con fresas | PL-11 Salmón con brócoli | PL-27 Crema de zanahoria |
+| Jueves | PL-07 Revuelto con espinacas | PL-46 Guiso de verduras con huevo | PL-49 Boquerones con ensalada |
+| Viernes | PL-39 Tortitas de avena con fresas | PL-17 Caballa con ensalada | PL-52 Gazpacho con huevo |
+| Sábado | PL-01 Tostada con tomate | PL-18 Pollo con boniato | PL-24 Tortilla con ensalada |
+| Domingo | PL-09 Fruta con frutos secos | PL-16 Alubias con verduras | PL-55 Alubias blancas con tomate |
 
-Frecuencias: legumbres 4, pescado 3 (azul), carnes 1, huevos 4, frutos secos 4.
+Frecuencias: pescado azul 4, legumbres 3 (bajo AESAN ≥4, compensado con más pescado azul), carnes 1, huevos 4, frutos secos 4.
+
+**Por qué para tu piel (seca):**
+
+| Plato | Por qué | Nivel |
+| --- | --- | --- |
+| PL-04 | Grasa saludable de la dieta mediterránea | B |
+| PL-02 | Frutos secos con cobre; vitamina C del kiwi | A |
+| PL-03 | Zinc de las semillas de calabaza | A |
+| PL-07 | Vitamina A de las espinacas: «contribuye al mantenimiento de la piel en condiciones normales» | A |
+| PL-39 | Vitamina C de las fresas: «contribuye a la formación normal de colágeno para el funcionamiento normal de la piel» | A |
+| PL-01 | Vitamina C del tomate | A |
+| PL-09 | Vitamina C de la fruta y cobre de los frutos secos | A |
+| PL-13 | Omega-3 asociado con la función de barrera de la piel | P |
+| PL-10 | Zinc y biotina de las lentejas | A |
+| PL-11 | Omega-3 asociado con la función de barrera de la piel | P |
+| PL-46 | Vitamina A de las verduras y biotina del huevo | A |
+| PL-17 | Omega-3 asociado con la función de barrera de la piel | P |
+| PL-18 | Vitamina A del boniato: «contribuye al mantenimiento de la piel en condiciones normales» | A |
+| PL-16 | Zinc y cobre de las alubias | A |
+| PL-23 | Vitamina A de la calabaza y zinc de las semillas | A |
+| PL-35 | Vitamina A de las espinacas y cobre de las nueces | A |
+| PL-27 | Vitamina A de la zanahoria | A |
+| PL-49 | Omega-3 asociado con la función de barrera de la piel | P |
+| PL-52 | Vitamina C del tomate y biotina del huevo | A |
+| PL-24 | Biotina del huevo | A |
+| PL-55 | Zinc y cobre de las alubias | A |
 
 ### Menú grasa
 
-Prioriza legumbres (5/semana) y cereales integrales para mantener la carga glucémica baja. Más zinc. Pescado blanco y atún.
+Prioriza legumbres (6/semana) y cereales integrales para mantener la carga glucémica baja. Más zinc. Pescado blanco y atún, sin pescado azul.
 
 | Día | Desayuno | Comida | Cena |
 | --- | --- | --- | --- |
 | Lunes | PL-08 Tostada con hummus | PL-14 Garbanzos con espinacas | PL-25 Merluza con verduras |
 | Martes | PL-05 Yogur con arándanos | PL-19 Ensalada de legumbres con atún | PL-30 Pavo con ensalada |
-| Miércoles | PL-01 Tostada con tomate | PL-15 Merluza con verduras | PL-24 Tortilla con ensalada |
-| Jueves | PL-07 Revuelto con espinacas | PL-10 Lentejas con verduras | PL-33 Crema de brócoli |
-| Viernes | PL-02 Yogur con nueces y kiwi | PL-12 Pollo con ensalada | PL-32 Quinoa con verduras |
-| Sábado | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-31 Huevos con pisto |
-| Domingo | PL-09 Fruta con frutos secos | PL-22 Paella de verduras | PL-29 Sopa con garbanzos |
+| Miércoles | PL-01 Tostada con tomate | PL-15 Merluza con verduras | PL-33 Crema de brócoli |
+| Jueves | PL-07 Revuelto con espinacas | PL-42 Alubias rojas con verduras | PL-50 Ensalada de lentejas |
+| Viernes | PL-03 Porridge con fresas | PL-44 Ensalada de garbanzos | PL-31 Huevos con pisto |
+| Sábado | PL-06 Pan con queso y tomate | PL-12 Pollo con ensalada | PL-29 Sopa con garbanzos |
+| Domingo | PL-36 Tostada con cacahuete y plátano | PL-22 Paella de verduras | PL-54 Pimientos rellenos |
 
-Frecuencias: legumbres 5, pescado 3, carnes 2, huevos 3, frutos secos 3.
+Frecuencias: pescado blanco/atún 3, legumbres 6 (refuerzo de baja carga glucémica), carnes 2, huevos 1, frutos secos 2.
+
+**Por qué para tu piel (grasa):**
+
+| Plato | Por qué | Nivel |
+| --- | --- | --- |
+| PL-08 | Zinc y cobre del hummus; carga glucémica baja | A, B |
+| PL-05 | Vitamina C de los arándanos | A |
+| PL-01 | Vitamina C del tomate | A |
+| PL-07 | Vitamina A de las espinacas | A |
+| PL-03 | Zinc de las semillas de calabaza; avena de bajo índice glucémico | A, B |
+| PL-06 | Vitamina C del tomate | A |
+| PL-36 | Zinc del cacahuete; carga glucémica baja | A, B |
+| PL-14 | Zinc de los garbanzos; carga glucémica baja | A, B |
+| PL-19 | Legumbres de baja carga glucémica con zinc | A, B |
+| PL-15 | Pescado blanco: proteína sin carga glucémica alta | P |
+| PL-42 | Carga glucémica baja; zinc y cobre de las alubias | A, B |
+| PL-44 | Zinc de los garbanzos; carga glucémica baja | A, B |
+| PL-12 | Zinc del pollo; proteína magra | A |
+| PL-22 | Vitaminas y antioxidantes de las verduras | A, S |
+| PL-25 | Pescado blanco: proteína sin carga glucémica alta | P |
+| PL-30 | Zinc del pavo; proteína magra | A |
+| PL-33 | Vitamina C del brócoli | A |
+| PL-50 | Zinc de las lentejas; carga glucémica baja | A, B |
+| PL-31 | Biotina del huevo; vitamina A del pisto | A |
+| PL-29 | Zinc de los garbanzos; carga glucémica baja | A, B |
+| PL-54 | Vitamina C del pimiento; carga glucémica baja | A, B |
 
 ### Menú mixta
 
-Equilibrio entre ambos enfoques: pescado azul y blanco, legumbres estándar, variedad de proteínas.
+Equilibrio entre ambos enfoques: 1 pescado azul y 2 blanco/atún, 2 legumbres, variedad de proteínas.
 
 | Día | Desayuno | Comida | Cena |
 | --- | --- | --- | --- |
-| Lunes | PL-01 Tostada con tomate | PL-10 Lentejas con verduras | PL-25 Merluza con verduras |
-| Martes | PL-02 Yogur con nueces y kiwi | PL-12 Pollo con ensalada | PL-27 Crema de zanahoria |
-| Miércoles | PL-07 Revuelto con espinacas | PL-13 Sardinas con pimiento | PL-32 Quinoa con verduras |
-| Jueves | PL-03 Porridge con fresas | PL-14 Garbanzos con espinacas | PL-34 Calabacín relleno |
-| Viernes | PL-09 Fruta con frutos secos | PL-20 Estofado de ternera | PL-21 Tortilla de calabacín |
-| Sábado | PL-05 Yogur con arándanos | PL-19 Ensalada de legumbres con atún | PL-31 Huevos con pisto |
-| Domingo | PL-06 Pan con queso y tomate | PL-16 Alubias con verduras | PL-26 Ensalada con queso |
+| Lunes | PL-40 Tostada con ricotta y pera | PL-41 Atún con pimientos | PL-32 Quinoa con verduras |
+| Martes | PL-02 Yogur con nueces y kiwi | PL-43 Trucha con espárragos | PL-34 Calabacín relleno |
+| Miércoles | PL-05 Yogur con arándanos | PL-45 Dorada con patata | PL-27 Crema de zanahoria |
+| Jueves | PL-38 Yogur con granada y pipas | PL-47 Arroz con pollo y verduras | PL-53 Berenjenas rellenas |
+| Viernes | PL-09 Fruta con frutos secos | PL-48 Crema de lentejas rojas | PL-26 Ensalada con queso |
+| Sábado | PL-06 Pan con queso y tomate | PL-20 Estofado de ternera | PL-50 Ensalada de lentejas |
+| Domingo | PL-37 Gachas de avena con manzana | PL-21 Tortilla de calabacín | PL-28 Revuelto de espárragos |
 
-Frecuencias: legumbres 4, pescado 3 (1 azul, 2 blanco/atún), carnes 2 (1 blanca, 1 roja), huevos 3, frutos secos 4.
+Frecuencias: pescado 3 (1 azul, 2 blanco/atún), legumbres 2, carnes 2 (1 blanca, 1 roja), huevos 3, frutos secos 3.
+
+**Por qué para tu piel (mixta):**
+
+| Plato | Por qué | Nivel |
+| --- | --- | --- |
+| PL-40 | Biotina de la ricotta; variedad de la dieta base | A |
+| PL-02 | Cobre de las nueces; vitamina C del kiwi | A |
+| PL-05 | Vitamina C de los arándanos | A |
+| PL-38 | Zinc de las pipas; vitamina C de la granada | A |
+| PL-09 | Vitamina C de la fruta; cobre de los frutos secos | A |
+| PL-06 | Vitamina C del tomate | A |
+| PL-37 | Zinc de la avena; carga glucémica baja para la zona grasa | A, B |
+| PL-41 | Yodo del atún; vitamina C del pimiento | A |
+| PL-43 | Omega-3 de la trucha para la zona seca | P |
+| PL-45 | Yodo de la dorada; variedad de la dieta base | A |
+| PL-47 | Zinc del arroz integral; proteína del pollo | A |
+| PL-48 | Zinc y vitamina A de las lentejas rojas; carga glucémica baja para la zona grasa | A, B |
+| PL-20 | Zinc de la ternera; vitamina A de la zanahoria | A |
+| PL-21 | Biotina del huevo; vitamina C del calabacín | A |
+| PL-32 | Zinc de la quinoa; vitamina C de las verduras | A |
+| PL-34 | Vitamina A de las verduras; yodo del queso | A |
+| PL-27 | Vitamina A de la zanahoria para la zona seca | A |
+| PL-53 | Vitamina A y C de las verduras | A |
+| PL-26 | Vitamina C del tomate; yodo del queso | A |
+| PL-50 | Zinc de las lentejas; carga glucémica baja para la zona grasa | A, B |
+| PL-28 | Biotina del huevo; vitamina C de los espárragos | A |
 
 ### Diferencias entre los menús
 
 | Aspecto | Seca | Grasa | Mixta |
 | --- | --- | --- | --- |
-| Pescado azul | 3 (todos) | 0 | 1 |
-| Legumbres | 4 (estándar) | 5 (más, por baja carga glucémica) | 4 (estándar) |
-| Platos exclusivos | PL-04 (aguacate), PL-11 (salmón), PL-17 (caballa), PL-23 (crema calabaza), PL-35 (espinacas con nueces) | PL-08 (hummus), PL-15 (merluza horno), PL-22 (paella), PL-30 (pavo), PL-33 (crema brócoli) | PL-20 (ternera), PL-21 (tortilla calabacín), PL-34 (calabacín relleno) |
-| Énfasis | Omega-3, vitamina A, grasas saludables | Baja carga glucémica, zinc | Equilibrio de ambos |
+| Pescado azul | 4 (todos) | 0 | 1 |
+| Pescado blanco/atún | 0 | 3 | 2 |
+| Legumbres | 3 | 6 (refuerzo baja carga glucémica) | 2 |
+| Carnes | 1 | 2 | 2 |
+| Huevos | 4 | 1 | 3 |
+| Frutos secos | 4 | 2 | 3 |
+| Platos exclusivos | 11 | 11 | 10 |
+| Énfasis | Omega-3, vitamina A, grasas saludables | Baja carga glucémica, zinc, legumbres | Equilibrio de ambos enfoques |
+
+**Platos compartidos** (máximo 3 por par de tipos):
+
+| Par | Platos compartidos | Total |
+| --- | --- | --- |
+| Seca ∩ Grasa | PL-01, PL-03, PL-07 (desayunos) | 3 |
+| Seca ∩ Mixta | PL-02, PL-09 (desayunos), PL-27 (cena) | 3 |
+| Grasa ∩ Mixta | PL-05, PL-06 (desayunos), PL-50 (cena) | 3 |
+| Los tres | Ninguno | 0 |
 
 ### Ajustes para «sensible» (se suman al menú del tipo)
 
@@ -324,3 +435,4 @@ Si una pregunta del test de hábitos tiene puntos (es decir, el hábito necesita
 - 0.3 · 2026-12-18 · Declaraciones de nivel A comprobadas en EUR-Lex. Fuentes de C-H2 (SCHEER, nivel B), C-H5 (Sanidad) y C-H6 (AESAN). C-H6 pasa de «cinco al día» a la cifra de AESAN. AV-INICIO avisa de que las recomendaciones pueden no ser exactas.
 - 0.4 · 2026-12-18 · C-H1 menciona el vapeo (Q-H1 lo incluye).
 - 0.5 · 2026-12-23 · Decisión D10: recomendaciones por tipo de piel (sección 8) y menú semanal con 35 platos (sección 9). Nuevo nivel P. «Tu semana» en la estructura del resultado.
+- 0.6 · 2026-12-23 · Etapa 2: catálogo ampliado a 55 platos (20 nuevos). Menús rediseñados con máximo 3 platos compartidos por par de tipos. «Por qué para tu piel» por plato y tipo. Corregida fuente de omega-3 (AGUA-REV-2018 no es válida para omega-3; marcada como P pendiente de fuente).
