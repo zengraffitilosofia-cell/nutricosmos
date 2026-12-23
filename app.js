@@ -935,6 +935,8 @@ function calcularResultado(estado, datos) {
       fotoPortada.src = FOTOS_TIPO[estado.tipo];
       fotoPortada.alt = buscarTipoNombre(estado.tipo);
       fotoPortada.className = 'portada-foto-tipo';
+      if (res.nivel.id === 'N-2') fotoPortada.classList.add('foto-dano-n2');
+      if (res.nivel.id === 'N-3') fotoPortada.classList.add('foto-dano-n3');
       wrap.appendChild(fotoPortada);
     }
 

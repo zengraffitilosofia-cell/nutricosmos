@@ -2,9 +2,9 @@
 [hidden] { display: none !important; }
 
 :root {
-  --pri: #2d6a4f;
-  --pri-h: #1b4332;
-  --pri-l: #e8f5e9;
+  --pri: #E8765F;
+  --pri-h: #D4604B;
+  --pri-l: #fef0ed;
   --bg: #fafaf8;
   --sup: #ffffff;
   --tx: #1a1a1a;
@@ -308,7 +308,7 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 }
 .tarjeta-tipo-p2:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
 .foto-tipo-p2 {
-  display: block; width: 8rem; height: 10rem; margin: 0 auto 0.75rem;
+  display: block; width: 8rem; height: auto; margin: 0 auto 0.75rem;
   border-radius: 0.75rem; object-fit: cover;
 }
 .icono-tipo-p2 {
@@ -348,10 +348,14 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 /* Portada del resultado */
 .resultado-portada { text-align: center; margin-bottom: 2rem; }
 .portada-foto-tipo {
-  display: block; width: 7rem; height: 9rem; margin: 0 auto 1rem;
+  display: block; width: 7rem; height: auto; margin: 0 auto 1rem;
   border-radius: 0.75rem; object-fit: cover;
   box-shadow: var(--sombra);
 }
+
+/* Degradación visual según nivel de daño */
+.foto-dano-n2 { filter: saturate(0.7) brightness(0.95) contrast(1.05); }
+.foto-dano-n3 { filter: saturate(0.4) brightness(0.85) contrast(1.1) sepia(0.15); }
 .portada-tipo {
   display: flex; align-items: center; justify-content: center;
   gap: 0.75rem; margin-bottom: 0.5rem;
@@ -627,20 +631,20 @@ details.seccion-resultado .seccion-contenido {
 .menu-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .chip-nutriente {
   display: inline-block; padding: 0.2rem 0.6rem;
-  border-radius: 1rem; background: #e8f5e9;
-  border: 1px solid #c8e6c9; cursor: pointer;
-  font: inherit; font-size: 0.8rem; color: #2e7d32;
+  border-radius: 1rem; background: var(--pri-l);
+  border: 1px solid rgba(232, 118, 95, 0.25); cursor: pointer;
+  font: inherit; font-size: 0.8rem; color: var(--pri-h);
   transition: background var(--trans), color var(--trans);
 }
-.chip-nutriente:hover { background: #c8e6c9; }
+.chip-nutriente:hover { background: rgba(232, 118, 95, 0.2); }
 .chip-nutriente:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
 .chip-nutriente.activo {
   background: var(--pri); color: #fff; border-color: var(--pri);
 }
 .declaracion-chip {
   margin-top: 0.5rem; padding: 0.5rem 0.75rem;
-  background: #d1fae5; border-radius: var(--r-sm);
-  font-size: 0.85rem; font-style: italic; color: #065f46;
+  background: var(--pri-l); border-radius: var(--r-sm);
+  font-size: 0.85rem; font-style: italic; color: var(--pri-h);
 }
 .menu-cambios {
   margin-top: 1rem; padding-top: 0.75rem;
