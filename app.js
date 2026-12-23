@@ -348,11 +348,13 @@ function calcularResultado(estado, datos) {
     var entraClass = direccion === 'adelante' ? 'entra-der' : 'entra-izq';
     var duracion = prefersReducedMotion() ? 0 : 300;
 
+    avanzando = true;
     contenedor.classList.add(saleClass);
     setTimeout(function () {
       contenedor.classList.remove(saleClass);
       callback();
       contenedor.classList.add(entraClass);
+      avanzando = false;
       setTimeout(function () {
         contenedor.classList.remove(entraClass);
       }, duracion);
@@ -409,6 +411,23 @@ function calcularResultado(estado, datos) {
 
     document.getElementById('btn-reiniciar-px').addEventListener('click', empezarDeNuevo);
     document.getElementById('btn-reiniciar-p5').addEventListener('click', empezarDeNuevo);
+
+    document.getElementById('btn-atras-p5').addEventListener('click', function () {
+      atras();
+    });
+
+    document.getElementById('btn-revisar-p5').addEventListener('click', function () {
+      indicePregunta.habitos = 0;
+      if (estado.historial[estado.historial.length - 1] === 'p5') {
+        estado.historial.pop();
+      }
+      mostrarPantalla('p4');
+      pintarPreguntaHabito();
+    });
+
+    document.getElementById('btn-atras-px').addEventListener('click', function () {
+      atras();
+    });
 
     document.getElementById('enlace-aviso-legal').addEventListener('click', irALegal);
     document.getElementById('btn-volver-legal').addEventListener('click', volverDeLegal);
@@ -567,6 +586,7 @@ function calcularResultado(estado, datos) {
     document.getElementById('enlace-aviso-legal').textContent = D.textos_ui.aviso_legal;
     document.getElementById('btn-reiniciar-px').textContent = D.textos_ui.empezar_de_nuevo;
     document.getElementById('btn-reiniciar-p5').textContent = D.textos_ui.empezar_de_nuevo;
+    document.getElementById('btn-revisar-p5').textContent = D.textos_ui.revisar_respuestas;
   }
 
   function pintarP0() {
@@ -693,11 +713,32 @@ function calcularResultado(estado, datos) {
     }
     contenedor.appendChild(fieldset);
 
+    var btnSig = document.createElement('button');
+    btnSig.type = 'button';
+    btnSig.className = 'btn-siguiente-pregunta';
+    btnSig.textContent = D.textos_ui.siguiente;
+    btnSig.hidden = !estado.autotest[p.id];
+    contenedor.appendChild(btnSig);
+
     fieldset.addEventListener('change', function (e) {
       if (e.target.type === 'radio') {
         estado.autotest[e.target.name] = e.target.value;
+        btnSig.hidden = false;
         programarAutoAvance(avanzarAutotest);
       }
+    });
+
+    fieldset.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== fieldset && el.type !== 'radio') el = el.parentElement;
+      if (!el || el.type !== 'radio') return;
+      if (estado.autotest[el.name] === el.value) {
+        programarAutoAvance(avanzarAutotest);
+      }
+    });
+
+    btnSig.addEventListener('click', function () {
+      if (estado.autotest[p.id]) programarAutoAvance(avanzarAutotest);
     });
 
     actualizarProgreso('p1a', idx, preguntas.length);
@@ -839,11 +880,32 @@ function calcularResultado(estado, datos) {
         avanzarSeguridad();
       });
     } else {
+      var btnSigS = document.createElement('button');
+      btnSigS.type = 'button';
+      btnSigS.className = 'btn-siguiente-pregunta';
+      btnSigS.textContent = D.textos_ui.siguiente;
+      btnSigS.hidden = !estado.seguridad[q.id];
+      contenedor.appendChild(btnSigS);
+
       fieldset.addEventListener('change', function (e) {
         if (e.target.type === 'radio') {
           estado.seguridad[e.target.name] = e.target.value;
+          btnSigS.hidden = false;
           programarAutoAvance(avanzarSeguridad);
         }
+      });
+
+      fieldset.addEventListener('click', function (e) {
+        var el = e.target;
+        while (el && el !== fieldset && el.type !== 'radio') el = el.parentElement;
+        if (!el || el.type !== 'radio') return;
+        if (estado.seguridad[el.name] === el.value) {
+          programarAutoAvance(avanzarSeguridad);
+        }
+      });
+
+      btnSigS.addEventListener('click', function () {
+        if (estado.seguridad[q.id]) programarAutoAvance(avanzarSeguridad);
       });
     }
 
@@ -1702,11 +1764,32 @@ function calcularResultado(estado, datos) {
     }
     contenedor.appendChild(fieldset);
 
+    var btnSigH = document.createElement('button');
+    btnSigH.type = 'button';
+    btnSigH.className = 'btn-siguiente-pregunta';
+    btnSigH.textContent = D.textos_ui.siguiente;
+    btnSigH.hidden = (estado.habitos[q.id] == null);
+    contenedor.appendChild(btnSigH);
+
     fieldset.addEventListener('change', function (e) {
       if (e.target.type === 'radio') {
         estado.habitos[e.target.name] = Number(e.target.value);
+        btnSigH.hidden = false;
         programarAutoAvance(avanzarHabito);
       }
+    });
+
+    fieldset.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== fieldset && el.type !== 'radio') el = el.parentElement;
+      if (!el || el.type !== 'radio') return;
+      if (estado.habitos[el.name] === Number(el.value)) {
+        programarAutoAvance(avanzarHabito);
+      }
+    });
+
+    btnSigH.addEventListener('click', function () {
+      if (estado.habitos[q.id] != null) programarAutoAvance(avanzarHabito);
     });
 
     actualizarProgreso('p4', idx, D.habitos.length);

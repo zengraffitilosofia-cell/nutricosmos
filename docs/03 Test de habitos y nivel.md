@@ -13,7 +13,7 @@ Preguntas de seguridad (Q-S), preguntas de hábitos (Q-H), puntos y cálculo del
 | Q-S1 | ¿Qué edad tienes? | Menos de 18 · 18 o más | Menos de 18 → AV-MENOR (decisión D8) |
 | Q-S2 | ¿Estás embarazada o en lactancia? | Sí · No · No aplica | Sí → AV-EMB |
 | Q-S3 | ¿Tienes o has tenido un trastorno de la conducta alimentaria? | Sí · No | Sí → bloqueo AV-TCA. No se muestra nada más |
-| Q-S4 | ¿Te han diagnosticado algún problema de piel? | Ninguno · Dermatitis atópica · Psoriasis · Rosácea · Acné moderado o grave · Otro | Cualquiera salvo «Ninguno» → AV-DIAG |
+| Q-S4 | ¿Te han diagnosticado algún problema de piel? (varias) | Ninguno · Dermatitis atópica · Psoriasis · Rosácea · Acné moderado o grave · Otro | «Ninguno» es excluyente. Cualquiera salvo «Ninguno» → AV-DIAG (una sola vez) |
 | Q-S5 | ¿Tomas alguna medicación de forma habitual? | Sí · No | Sí → AV-MED |
 | Q-S6 | ¿Tienes alguna de estas señales? (varias) | Un lunar o una lesión que cambia, sangra o no cura · Picor intenso que no te deja dormir · Rojeces o granos que aparecieron de golpe o empeoran rápido · Ninguna | Cualquiera → AV-ALARMA |
 | Q-S7 | ¿Algo de esto en tu alimentación? (varias) | Alergia o intolerancia · Celiaquía · Dieta vegetariana · Dieta vegana · Nada | Alergia, intolerancia o celiaquía → AV-ALERG. Vegetariana o vegana → AV-VEG (decisión D3) |

@@ -277,6 +277,15 @@ legend { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.125rem; display:
 .btn-continuar-pregunta:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
 .btn-continuar-pregunta:disabled { opacity: 0.4; cursor: not-allowed; }
 
+.btn-siguiente-pregunta {
+  display: block; width: 100%; padding: 0.75rem 1.5rem;
+  background: var(--sup); color: var(--pri); border: 2px solid var(--pri); border-radius: var(--r);
+  font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  margin-top: 1rem; transition: background var(--trans), color var(--trans);
+}
+.btn-siguiente-pregunta:hover { background: var(--pri); color: #fff; }
+.btn-siguiente-pregunta:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+
 /* Icono en opciones de tipo */
 .opcion-con-icono {
   flex-direction: column; align-items: center; text-align: center;

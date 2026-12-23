@@ -46,7 +46,9 @@
     "aviso_recomendaciones_tipo": "Estas recomendaciones por tipo de piel son orientativas. No hay estudios que demuestren que una dieta distinta para cada tipo de piel mejore su aspecto. No sustituyen el consejo de un profesional.",
     "recomendaciones_tipo": "Recomendaciones para tu tipo de piel",
     "priorizar": "Priorizar",
-    "moderar": "Moderar"
+    "moderar": "Moderar",
+    "siguiente": "Siguiente",
+    "revisar_respuestas": "Revisar respuestas"
   },
 
   "niveles_evidencia": {
@@ -212,9 +214,9 @@
     {
       "id": "Q-S4",
       "texto": "¿Te han diagnosticado algún problema de piel?",
-      "multiple": false,
+      "multiple": true,
       "respuestas": [
-        { "id": "ninguno", "texto": "Ninguno" },
+        { "id": "ninguno", "texto": "Ninguno", "excluyente": true },
         { "id": "dermatitis", "texto": "Dermatitis atópica", "aviso": "AV-DIAG" },
         { "id": "psoriasis", "texto": "Psoriasis", "aviso": "AV-DIAG" },
         { "id": "rosacea", "texto": "Rosácea", "aviso": "AV-DIAG" },
