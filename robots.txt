@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zengraffitilosofia-cell.github.io/nutricosmos/sitemap.xml
