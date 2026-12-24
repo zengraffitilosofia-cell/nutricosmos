@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nutricosmética</title>
+  <title>Test de piel: tipo, hábitos y alimentación</title>
+  <meta name="description" content="Descubre tu tipo de piel, revisa nueve hábitos y recibe consejos de alimentación y un menú semanal orientativo. Gratis, sin registro y con fuentes.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
 </head>
@@ -13,7 +14,7 @@
   <p>No se ha podido cargar la página. Comprueba tu conexión y recarga.</p>
 </div>
 
-<main id="app" hidden>
+<main id="app">
 
   <div id="barra-progreso" class="progreso" hidden>
     <div class="progreso-etapas">
@@ -34,12 +35,27 @@
       <img src="img/portada.webp"
            srcset="img/portada.webp 720w, img/portada-1440.webp 1440w"
            sizes="(max-width: 720px) 100vw, 720px"
-           alt="" class="portada-foto" width="720" height="539">
-      <h1 id="titulo-web"></h1>
-      <p id="subtitulo-web" class="subtitulo"></p>
-      <div id="pasos-portada" class="pasos-portada"></div>
-      <div id="aviso-inicio" class="aviso" role="note"></div>
-      <button id="btn-empezar" type="button" class="btn-primario"></button>
+           alt="Rostro con rodajas de fruta: kiwi, plátano y fresa" class="portada-foto" width="720" height="539">
+      <h1 id="titulo-web">Test de piel, hábitos y alimentación</h1>
+      <p id="subtitulo-web" class="subtitulo">Descubre cómo tus hábitos afectan a tu piel</p>
+      <div id="pasos-portada" class="pasos-portada">
+        <div class="paso-portada"><span class="paso-numero">1</span><p>Conoce tu tipo de piel</p></div>
+        <div class="paso-portada"><span class="paso-numero">2</span><p>Evalúa tus hábitos</p></div>
+        <div class="paso-portada"><span class="paso-numero">3</span><p>Recibe consejos con evidencia</p></div>
+      </div>
+      <div id="aviso-inicio" class="aviso" role="note">
+        <span class="aviso-icono" aria-hidden="true">&#x2139;</span>
+        <p>Esta web da información orientativa sobre alimentación y hábitos para el aspecto de la piel. Son recomendaciones generales y pueden no ser exactas para tu caso. No es consejo médico ni sustituye a un profesional sanitario</p>
+      </div>
+      <button id="btn-empezar" type="button" class="btn-primario" disabled>Empezar</button>
+      <nav class="enlaces-portada" aria-label="Contenido">
+        <a href="tipos-de-piel/">Tipos de piel</a>
+        <a href="habitos-y-piel/">Hábitos y piel</a>
+        <a href="piel-seca/">Piel seca</a>
+        <a href="piel-grasa/">Piel grasa</a>
+        <a href="piel-mixta/">Piel mixta</a>
+        <a href="como-funciona/">Cómo funciona</a>
+      </nav>
     </div>
   </section>
 
@@ -158,12 +174,23 @@
 
 </main>
 
-<footer id="pie" hidden>
-  <button id="enlace-aviso-legal" type="button" class="enlace-pie"></button>
+<footer id="pie">
+  <button id="enlace-aviso-legal" type="button" class="enlace-pie">Aviso legal y fuentes</button>
 </footer>
 
 <noscript>
-  <p class="noscript">Esta web necesita JavaScript para funcionar.</p>
+  <div class="noscript">
+    <p>El test necesita JavaScript para funcionar. Puedes activarlo en los ajustes de tu navegador.</p>
+    <p>Mientras tanto, puedes leer sobre los temas del test:</p>
+    <ul>
+      <li><a href="tipos-de-piel/">Cómo saber qué tipo de piel tienes</a></li>
+      <li><a href="habitos-y-piel/">Hábitos que influyen en el aspecto de la piel</a></li>
+      <li><a href="piel-seca/">Qué comer si tienes la piel seca</a></li>
+      <li><a href="piel-grasa/">Qué comer si tienes la piel grasa</a></li>
+      <li><a href="piel-mixta/">Qué comer si tienes la piel mixta</a></li>
+      <li><a href="como-funciona/">Cómo funciona este test</a></li>
+    </ul>
+  </div>
 </noscript>
 
 <template id="tpl-aviso-resultado">

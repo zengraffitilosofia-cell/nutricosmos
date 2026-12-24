@@ -229,12 +229,11 @@ function calcularResultado(estado, datos) {
   }
 
   function arrancar() {
-    document.getElementById('app').hidden = false;
-    document.getElementById('pie').hidden = false;
     pintarTextosFijos();
     pintarP0();
     pintarLegal();
     configurarEventos();
+    document.getElementById('btn-empezar').disabled = false;
     irA('p0');
   }
 
