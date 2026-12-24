@@ -196,6 +196,10 @@
 
 <footer id="pie">
   <button id="enlace-aviso-legal" type="button" class="enlace-pie">Aviso legal y fuentes</button>
+  <span class="pie-sep"> · </span>
+  <a href="privacidad/" class="enlace-pie" style="text-decoration:underline">Privacidad</a>
+  <span class="pie-sep"> · </span>
+  <a href="#" data-cookies="reconfigurar" class="enlace-pie" style="text-decoration:underline">Configurar cookies</a>
 </footer>
 
 <noscript>
@@ -261,6 +265,15 @@
   </div>
 </template>
 
+<div id="banner-cookies" class="banner-cookies" hidden role="dialog" aria-label="Aviso de cookies">
+  <p>Esta web usa cookies de Google Analytics para medir páginas vistas (nunca tus respuestas al test). Puedes aceptar o rechazar.</p>
+  <div class="banner-cookies-btns">
+    <button id="cookies-aceptar" type="button" class="btn-primario">Aceptar</button>
+    <button id="cookies-rechazar" type="button" class="btn-secundario">Rechazar</button>
+  </div>
+</div>
+
+<script src="medicion.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
