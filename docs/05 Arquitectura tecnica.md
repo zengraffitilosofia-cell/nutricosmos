@@ -1,6 +1,6 @@
 # 05 Arquitectura técnica
 
-Versión 0.4 · 2026-12-23 · @PANDAHUANO · Depende de: 00 v0.5, 01 v0.3, 02 v0.4, 03 v0.4, 04 v0.5
+Versión 0.5 · 2026-12-24 · @PANDAHUANO · Depende de: 00 v0.5, 01 v0.3, 02 v0.4, 03 v0.4, 04 v0.6
 
 Cómo se construye la web con lo mínimo que funcione. No contiene código ni define contenidos.
 
@@ -8,7 +8,7 @@ Cómo se construye la web con lo mínimo que funcione. No contiene código ni de
 
 1. **Lo más ligero posible:** HTML, CSS y JavaScript del navegador. Sin frameworks, sin paso de build, sin npm, sin dependencias externas.
 2. **Sin servidor:** web estática. Todo se calcula en el navegador.
-3. **Nada sale del navegador:** ni las respuestas ni la foto. Sin cookies, sin analítica, sin fuentes, scripts o iconos de otros sitios.
+3. **Nada del test sale del navegador:** ni las respuestas ni la foto. **Excepción autorizada:** Google Tag Manager y Analytics 4 se cargan tras aceptar cookies. Solo se envían eventos de navegación (`test_empezado`, `resultado_visto`, etc.), nunca respuestas, tipo de piel, nivel ni datos de salud. Se permite un enlace a Google Forms para opinión, sin pasar datos del test.
 4. **Las reglas en datos, no en código:** preguntas, puntos, avisos y consejos viven en un JSON. Cambiar un texto o un peso no exige tocar el código.
 5. **Cualquier librería** necesita justificación y aprobación.
 
@@ -24,15 +24,26 @@ Cómo se construye la web con lo mínimo que funcione. No contiene código ni de
 | `logo.svg` | Logo (decisión D6) | < 10 KB |
 | `img/portada.webp` | Foto de portada (720 y 1440 px de ancho con `srcset`) | < 150 KB (el grande) |
 | `img/piel_seca.webp`, `piel_grasa.webp`, `piel_mixta.webp` | Fotos de los tipos de piel para P1, P2 y portada del resultado | < 50 KB cada una |
-| `img/platos/PL-XX.webp` | Fotos de los 35 platos del menú semanal. `loading="lazy"` | < 40 KB cada una |
+| `img/platos/PL-XX.webp` | Fotos de los 55 platos del menú semanal. `loading="lazy"` | < 40 KB cada una |
+| `medicion.js` | Consent Mode v2, aviso de cookies, carga de Tag Manager y eventos al `dataLayer` | < 5 KB |
+| `tipos-de-piel/index.html` | Página de contenido con texto en HTML | — |
+| `piel-seca/index.html` | Página de contenido con texto en HTML | — |
+| `piel-grasa/index.html` | Página de contenido con texto en HTML | — |
+| `piel-mixta/index.html` | Página de contenido con texto en HTML | — |
+| `habitos-y-piel/index.html` | Página de contenido con texto en HTML | — |
+| `como-funciona/index.html` | Página de contenido con texto en HTML | — |
+| `privacidad/index.html` | Privacidad, cookies y aviso legal | — |
+| `sitemap.xml` | Mapa del sitio para buscadores | — |
+| `404.html` | Página de error | — |
 
 Objetivo total: menos de 150 KB sin `img/`; `img/` sin platos con menos de 300 KB; cada foto de plato con menos de 40 KB [CRITERIO PROPIO]. Los platos no visibles no se descargan gracias a `loading="lazy"`.
 
-En el repositorio, además: `CLAUDE.md` (pautas para Claude Code) y `docs/` (copia de los documentos 00 a 05). No se publican como parte de la web.
+En el repositorio, además: `CLAUDE.md` (pautas para Claude Code) y `docs/` (copia de los documentos 00 a 05). Se excluyen de la web publicada con `_config.yml`.
 
 ## 3. Funcionamiento
 
-- **Estado:** un único objeto en memoria con las respuestas. No se usa `localStorage` ni `sessionStorage`: recargar o cerrar la pestaña lo borra todo. «Empezar de nuevo» vacía el objeto.
+- **Estado del test:** un único objeto en memoria con las respuestas. No se usa `localStorage` ni `sessionStorage` para el test: recargar o cerrar la pestaña lo borra todo. «Empezar de nuevo» vacía el objeto.
+- **Cookies (excepción autorizada):** `localStorage` se usa únicamente para guardar la elección de cookies y su fecha, con un máximo de 24 meses.
 - **Cálculo:** una función pura recibe las respuestas y `datos.json` y devuelve el resultado: tipo, avisos, bloqueo, nivel, riesgo de envejecimiento, áreas, prioridades y bloques a mostrar. Con las mismas respuestas, siempre el mismo resultado.
 - **Pintado:** el resultado se pinta con plantillas `<template>` del HTML. Los textos se insertan como texto, nunca como HTML.
 - **URL:** las respuestas nunca van en la URL.
@@ -66,7 +77,7 @@ El alojamiento ve la visita (dirección IP y páginas pedidas), aunque no las re
 - **Autotest:** un caso por tipo y uno por cada regla de empate del documento 02.
 - **Bloqueo:** con Q-S3 = Sí solo aparece AV-TCA.
 - **Textos:** ninguna de las palabras prohibidas (cura, elimina, trata, garantiza, hidrata, repara) usada como promesa en lo que se pinta. Se admiten «no cura» (Q-S6) y «tratamiento» (AV-DIAG y B-GRASA). Ningún `[PENDIENTE]` ni campo `pendiente` en la versión publicada.
-- **Privacidad:** en las herramientas del navegador no aparece ninguna petición a otros sitios, y no queda nada en el almacenamiento tras recargar.
+- **Privacidad:** sin aceptar cookies o tras rechazarlas, no aparece ninguna petición a otros sitios. Tras aceptar, solo Tag Manager y Analytics 4. Lo único que puede quedar en `localStorage` es la elección de cookies. Nunca se envían respuestas del test, tipo de piel, nivel ni datos de salud.
 - **Foto:** fotos con poca luz, con flash, borrosas y de distintos tonos de piel. Las malas se rechazan.
 
 ## 8. Fases
@@ -86,3 +97,4 @@ El alojamiento ve la visita (dirección IP y páginas pedidas), aunque no las re
 - 0.2 · 2026-12-18 · Alojamiento en GitHub Pages (decisión D7).
 - 0.3 · 2026-12-20 · Prueba de palabras prohibidas solo como promesa. En F2 no se ofrece la foto. Ficheros del repositorio que no se publican.
 - 0.4 · 2026-12-23 · Pesos de las fotos: portada, tipos de piel y platos del menú (D10).
+- 0.5 · 2026-12-24 · Excepciones autorizadas: cookies (GTM/GA4 con consentimiento), localStorage para cookies, enlace a Google Forms, páginas de contenido con texto en HTML. Ficheros nuevos: medicion.js, páginas de contenido, sitemap.xml, 404.html. Platos actualizados a 55.

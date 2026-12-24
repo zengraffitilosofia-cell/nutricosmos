@@ -4,7 +4,7 @@ Web estática que estima el tipo de piel (elección directa o autotest), evalúa
 
 ## Fuente de verdad
 
-1. `datos.json`: todos los textos, preguntas, puntos, reglas, avisos, consejos y fuentes. **Ningún texto visible se escribe en el HTML ni en el JS**: sale de aquí. Los únicos textos que pueden ir en el HTML son los que no dependen del contenido (por ejemplo, el mensaje para navegadores sin JavaScript).
+1. `datos.json`: todos los textos, preguntas, puntos, reglas, avisos, consejos y fuentes. **En la aplicación del test**, ningún texto visible se escribe en el HTML ni en el JS: sale de aquí. **Excepción:** las páginas de contenido (`tipos-de-piel/`, `piel-seca/`, etc.) y la portada llevan su texto en el HTML para que se lean sin JavaScript. Los textos que ya existen en `datos.json` se copian literales.
 2. `docs/`: documentos 00 a 05 del proyecto. 01 = flujo y pantallas, 02 = tipos y autotest, 03 = test de hábitos y nivel, 04 = resultado, 05 = arquitectura técnica.
 3. Si `datos.json` y un documento no coinciden, **para y avísame**. No elijas tú.
 
@@ -13,9 +13,12 @@ No inventes textos, datos, cifras, fuentes ni funciones. Si falta algo, dilo.
 ## Tecnología (no negociable)
 
 - HTML, CSS y JavaScript del navegador. Sin frameworks, sin build, sin npm, sin dependencias externas.
-- Sin servidor. Sin cookies, sin analítica, sin `localStorage` ni `sessionStorage`. Ninguna petición a otros dominios (ni fuentes, ni iconos, ni scripts).
+- Sin servidor.
+- **Cookies y medición (excepción autorizada):** se permiten Google Tag Manager y Google Analytics 4, que se cargan **solo después de que la persona acepte** en el aviso de cookies. Sin aceptar, cero peticiones a otros dominios.
+- **Formulario de opinión (excepción autorizada):** se permite un enlace a un formulario externo de Google Forms. No se incrusta ni se le pasan datos del test.
+- **Almacenamiento (excepción autorizada):** se permite `localStorage` **únicamente** para recordar la elección de cookies y su fecha (máximo 24 meses). Sin `sessionStorage`.
 - Cualquier librería necesita mi aprobación antes de añadirla.
-- Las respuestas viven en un único objeto en memoria. Recargar o cerrar la pestaña lo borra todo. Nunca van en la URL.
+- Las respuestas del test viven en un único objeto en memoria. Recargar o cerrar la pestaña lo borra todo. Nunca van en la URL. Nunca se envían a Analytics ni a ningún servicio externo.
 - Los textos se insertan con `textContent` o en `<template>`, **nunca con `innerHTML`**.
 - Móvil primero, tipografía del sistema. Accesibilidad WCAG 2.2 AA: etiquetas en los formularios, uso completo con teclado, contraste suficiente, avisos con icono y texto (no solo color).
 - `datos.json` se carga con `fetch`, así que en local hace falta un servidor sencillo: `python3 -m http.server`. Con `file://` no funciona.
@@ -27,11 +30,21 @@ No inventes textos, datos, cifras, fuentes ni funciones. Si falta algo, dilo.
 | `index.html` | Una sola página. Cada pantalla es una sección que se muestra u oculta |
 | `estilos.css` | Estilos |
 | `app.js` | Navegación, autotest, test de hábitos, cálculo y pintado del resultado |
+| `medicion.js` | Consent Mode v2, aviso de cookies, carga de Tag Manager y eventos al `dataLayer` |
 | `foto.js` | Fase F3. **No crear todavía** |
 | `datos.json` | Contenido |
 | `logo.svg` | Logo provisional sencillo (el definitivo está pendiente, decisión D6) |
+| `tipos-de-piel/index.html` | Página de contenido: tipos de piel |
+| `piel-seca/index.html` | Página de contenido: piel seca |
+| `piel-grasa/index.html` | Página de contenido: piel grasa |
+| `piel-mixta/index.html` | Página de contenido: piel mixta |
+| `habitos-y-piel/index.html` | Página de contenido: hábitos y piel |
+| `como-funciona/index.html` | Página de contenido: cómo funciona el test |
+| `privacidad/index.html` | Privacidad, cookies y aviso legal |
+| `sitemap.xml` | Mapa del sitio para buscadores |
+| `404.html` | Página de error |
 
-Objetivo: menos de 100 KB en total sin el logo.
+Objetivo: menos de 100 KB en total sin el logo ni las páginas de contenido.
 
 ## Pantallas (documento 01)
 
@@ -92,7 +105,8 @@ Cada recomendación muestra su **nivel de evidencia** visible (A, B, C o S, con 
 - Los `casos_prueba` de `datos.json` (T1 a T4) deben dar exactamente su total, su nivel, su riesgo de envejecimiento y sus prioridades.
 - Autotest: un caso por tipo y uno por cada regla de empate.
 - Con `Q-S3` = Sí solo aparece `AV-TCA`.
-- En las herramientas del navegador no aparece ninguna petición a otros dominios, y tras recargar no queda nada guardado.
+- Sin aceptar cookies o tras rechazarlas, no aparece ninguna petición a otros dominios. Tras aceptar, solo Tag Manager y Analytics.
+- Tras recargar, lo único que puede quedar en `localStorage` es la elección de cookies.
 - Navegación completa solo con teclado.
 
 ## Cómo trabajar conmigo
@@ -101,5 +115,5 @@ Cada recomendación muestra su **nivel de evidencia** visible (A, B, C o S, con 
 - No cambies `datos.json` ni `docs/` sin preguntarme. Propón: «Sugerencia: ¿cambiar X por Y?».
 - Ante la duda, pregunta antes de programar.
 - Commits pequeños, con mensajes claros en español.
-- No publiques en GitHub Pages hasta que yo lo diga.
+- No publiques en GitHub Pages hasta que yo diga «publica».
 - Trabaja por fases (documento 05). Al acabar una fase, para, dime qué has hecho y cómo probarlo, y espera.
